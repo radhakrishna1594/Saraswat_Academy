@@ -738,5 +738,15 @@
     "description": "Learn to transform sentences between simple, compound and complex forms while preserving meaning, with examples, common errors and exercises.",
     "url": "/knowledge-vault/articles/sentence-transformation-english-grammar.html",
     "keywords": "sentence transformation simple compound complex sentences rules examples exercises"
+  },
+  {
+    "title": "The World of Algorithms: From Divisors to GCD",
+    "category": "Mathematics",
+    "subcategory": "Mathematics • Algorithms and Number Theory",
+    "level": "Classes 9–12",
+    "icon": "⚙️",
+    "description": "Discover algorithms through divisors and GCD, with a first GCD method, data structures, Euclid's subtraction theorem and Aryabhata's division algorithm explained through worked examples.",
+    "url": "/knowledge-vault/articles/the-world-of-algorithms.html",
+    "keywords": "world of algorithms divisors factors gcd hcf greatest common divisor euclid subtraction theorem aryabhata division algorithm data structures quotient remainder"
   }
 ]
