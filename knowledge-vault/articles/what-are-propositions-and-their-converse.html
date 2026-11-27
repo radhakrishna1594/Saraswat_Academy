@@ -87,7 +87,8 @@
 
 <section class="kva-section">
 <h2>2. What Is a Conditional Statement?</h2>
-<p>A conditional statement connects a condition with a conclusion. It is commonly written as <strong>“If p, then q”</strong>, where p is the hypothesis (condition) and q is the conclusion.</p>
+<p>A conditional statement connects a condition with a conclusion. It is commonly written as <strong>“If p, then q”</strong>, where p is the hypothesis (condition) and q is the conclusion. In this chapter, p and q stand for complete statements that already have definite truth values.</p>
+<p>For example, “If a number is a multiple of 5, then its last digit is 0 or 5” is a conditional proposition. The condition is not a question; it is a statement that can be checked.</p>
 <div class="kva-formula"><p><strong>Conditional statement:</strong> If p, then q.</p><p><strong>Symbolic form:</strong> p → q</p></div>
 <p>For example:</p>
 <blockquote><p><strong>If a number is divisible by 4, then it is even.</strong></p></blockquote>
@@ -96,11 +97,25 @@
 <li><strong>Conclusion (q):</strong> The number is even.</li>
 </ul>
 <p>This statement is true for integers because every integer divisible by 4 is also divisible by 2.</p>
+<h3>When is an “if–then” statement false?</h3>
+<p>A conditional statement “If p, then q” is false only in one situation: p is true but q is false. In every other situation, the conditional statement is true.</p>
+<div class="table-responsive">
+<table>
+<thead><tr><th>Condition (p)</th><th>Conclusion (q)</th><th>“If p, then q”</th></tr></thead>
+<tbody>
+<tr><td>True</td><td>True</td><td>True</td></tr>
+<tr><td>True</td><td>False</td><td>False</td></tr>
+<tr><td>False</td><td>True</td><td>True</td></tr>
+<tr><td>False</td><td>False</td><td>True</td></tr>
+</tbody>
+</table>
+</div>
+<p>One way to remember this: a promise such as “If it rains, I will carry an umbrella” is broken only if it rains and I do not carry one. If it does not rain, the promise has not been broken.</p>
 </section>
 
 <section class="kva-section">
 <h2>3. What Is the Converse of a Proposition?</h2>
-<p>The <strong>converse</strong> of “If p, then q” is obtained by swapping p and q. It becomes “If q, then p.”</p>
+<p>The <strong>converse</strong> of a conditional statement “If p, then q” is obtained by swapping the condition and the conclusion. It becomes “If q, then p.” Notice that we are reversing the two parts; we are not simply changing a few words in the sentence.</p>
 <div class="kva-formula"><p><strong>Original:</strong> If p, then q. (p → q)</p><p><strong>Converse:</strong> If q, then p. (q → p)</p></div>
 <p>For the example above:</p>
 <ul>
@@ -108,7 +123,11 @@
 <li><strong>Converse:</strong> If a number is even, then it is divisible by 4.</li>
 </ul>
 <p>The original statement is true, but its converse is <strong>false</strong>. For example, 6 is even but is not divisible by 4. A single valid counterexample is enough to show that a universal statement is false.</p>
-<div class="kva-important"><strong>Important:</strong> A statement and its converse do not automatically have the same truth value. Always check the converse separately.</div>
+<div class="kva-important"><strong>Important:</strong> A statement and its converse do not automatically have the same truth value. Always check the converse separately. The converse is a new conditional statement, so it must be tested on its own.</div>
+<h3>A case where both are true</h3>
+<p>Original: If a whole number is divisible by 10, then it is divisible by 5.</p>
+<p>Converse: If a whole number is divisible by 5 and is even, then it is divisible by 10.</p>
+<p>Both statements are true. This does not mean every true conditional has a true converse; it simply means that the converse happens to be true in this example.</p>
 </section>
 
 <section class="kva-section">
@@ -158,16 +177,28 @@
 </tbody>
 </table>
 </div>
-<p><strong>Key fact:</strong> A conditional statement is logically equivalent to its contrapositive. The converse is logically equivalent to the inverse. The original and converse may have different truth values.</p>
+<p><strong>Key facts:</strong></p>
+<ul>
+<li>The original statement and its contrapositive always have the same truth value.</li>
+<li>The converse and the inverse always have the same truth value.</li>
+<li>The original statement and its converse may have different truth values.</li>
+</ul>
+<p>Do not confuse a converse with a <strong>“if and only if”</strong> statement. “p if and only if q” means both p → q and q → p are true. In other words, each condition is sufficient for the other and each is also necessary for the other.</p>
 </section>
 
 <section class="kva-section">
-<h2>7. Everyday-Life Example</h2>
+<h2>7. A Simple Everyday-Life Example</h2>
 <p>Suppose someone says:</p>
 <blockquote><p>“If a person is a mother, then that person is a parent.”</p></blockquote>
 <p>This is true. Its converse is:</p>
 <blockquote><p>“If a person is a parent, then that person is a mother.”</p></blockquote>
 <p>This is false because a parent may be a father. The example shows why reversing a true statement can produce a false one.</p>
+<p>Here is another familiar example:</p>
+<ul>
+<li><strong>Original:</strong> If a vehicle is a car, then it has wheels.</li>
+<li><strong>Converse:</strong> If a vehicle has wheels, then it is a car.</li>
+</ul>
+<p>The original is true in the usual meaning of “car”, but the converse is false: a bicycle, bus or motorcycle has wheels too. The converse often fails because the original condition is more specific than its conclusion.</p>
 </section>
 
 <section class="kva-section">
