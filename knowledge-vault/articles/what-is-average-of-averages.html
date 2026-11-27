@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Is Average of Averages? Formula, Examples and Weighted Mean | Saraswat Academy</title>
+<meta name="description" content="Understand the average of averages, when simple averaging works, why group sizes matter, and how to calculate the correct combined average using weighted mean with solved examples.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Saraswat Academy">
+<meta name="theme-color" content="#17365d">
+<link rel="canonical" href="https://www.saraswatacademy.in/knowledge-vault/articles/what-is-average-of-averages.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Saraswat Academy">
+<meta property="og:title" content="What Is Average of Averages?">
+<meta property="og:description" content="Learn when averages can be averaged directly and when a weighted average is needed, with clear classroom examples.">
+<meta property="og:url" content="https://www.saraswatacademy.in/knowledge-vault/articles/what-is-average-of-averages.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="What Is Average of Averages?">
+<meta name="twitter:description" content="Simple average vs weighted average, explained with solved examples.">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/header.css">
+<link rel="stylesheet" href="/knowledge-vault/articles/articles.css">
+<script src="/config.js"></script>
+<script src="/header.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org","@type":"Article",
+ "@id":"https://www.saraswatacademy.in/knowledge-vault/articles/what-is-average-of-averages.html#article",
+ "mainEntityOfPage":{"@type":"WebPage","@id":"https://www.saraswatacademy.in/knowledge-vault/articles/what-is-average-of-averages.html"},
+ "headline":"What Is Average of Averages? Formula, Examples and Weighted Mean",
+ "description":"A student-friendly explanation of averaging group averages, the importance of group sizes and the weighted mean.",
+ "author":{"@type":"Organization","name":"Saraswat Academy","url":"https://www.saraswatacademy.in/"},
+ "publisher":{"@type":"Organization","name":"Saraswat Academy","url":"https://www.saraswatacademy.in/"},
+ "isPartOf":{"@type":"CollectionPage","name":"Knowledge Vault","url":"https://www.saraswatacademy.in/knowledge-vault/"},
+ "learningResourceType":"Educational article","inLanguage":"en-IN"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"Home","item":"https://www.saraswatacademy.in/"},
+ {"@type":"ListItem","position":2,"name":"Knowledge Vault","item":"https://www.saraswatacademy.in/knowledge-vault/"},
+ {"@type":"ListItem","position":3,"name":"Average of Averages","item":"https://www.saraswatacademy.in/knowledge-vault/articles/what-is-average-of-averages.html"}
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"What is the average of averages?","acceptedAnswer":{"@type":"Answer","text":"It is an average calculated from the averages of two or more groups. It gives the overall average directly only when the groups have equal sizes, or when the group averages are appropriately weighted."}},
+ {"@type":"Question","name":"Can we always take the average of group averages?","acceptedAnswer":{"@type":"Answer","text":"No. If groups contain different numbers of observations, their averages must be weighted by their group sizes to find the combined average."}},
+ {"@type":"Question","name":"What is the formula for combined average?","acceptedAnswer":{"@type":"Answer","text":"Combined average = (n1 times x1-bar + n2 times x2-bar + ...)/(n1+n2+...), where ni is each group's size and x-bar is its mean."}},
+ {"@type":"Question","name":"When is the simple average of averages correct?","acceptedAnswer":{"@type":"Answer","text":"When all groups contain the same number of observations, the simple average of their means equals the overall mean."}}
+ ]
+}
+</script>
+</head>
+<body>
+<div id="header"></div>
+<div class="breadcrumb">
+<a href="/">Home</a> →
+<a href="/knowledge-vault/">Knowledge Vault</a> →
+<span class="current">Average of Averages</span>
+</div>
+
+<main class="kva-page">
+<article class="kva-article">
+<header class="kva-hero">
+<div class="kva-hero-inner">
+<span class="kva-eyebrow">Mathematics • Statistics • Averages</span>
+<h1>What Is Average of Averages? Meaning, Formula and Solved Examples</h1>
+<p class="kva-hero-description">We often calculate the average marks of one class, then another class, or the average sales of different shops. But can we simply take the average of those averages to find one overall average? Sometimes yes, sometimes no. The size of each group makes all the difference.</p>
+</div>
+</header>
+
+<section class="kva-section">
+<div class="kva-lead"><strong>Start with a simple question:</strong> Class A has an average of 60 marks and Class B has an average of 80 marks. Is the overall average always 70? It is 70 if both classes have the same number of students. If their sizes are different, we need more information.</div>
+<h2>1. What Does Average of Averages Mean?</h2>
+<p>The <strong>average of averages</strong> means finding an average by using the averages already calculated for two or more groups. It is useful when information is presented group by group rather than as one long list of individual values.</p>
+<p>For example, a school may tell us the average marks of Class 9A, 9B and 9C. We may want to combine these figures to find the average marks of all students in Class 9.</p>
+<p>There is one important point to remember: <strong>an average represents a group, and the number of people or items in that group matters.</strong> A class of 10 students and a class of 50 students should not automatically have the same influence on the combined average.</p>
+</section>
+
+<section class="kva-section">
+<h2>2. When Can We Simply Average the Averages?</h2>
+<p>We can take the simple average of group averages when <strong>all groups contain the same number of observations</strong>.</p>
+<h3>Example 1: Two classes with equal strength</h3>
+<p>Suppose two classes have the following average marks:</p>
+<div class="kva-table-wrap">
+<table>
+<thead><tr><th>Class</th><th>Number of students</th><th>Average marks</th></tr></thead>
+<tbody>
+<tr><td>Class A</td><td>20</td><td>60</td></tr>
+<tr><td>Class B</td><td>20</td><td>80</td></tr>
+</tbody>
+</table>
+</div>
+<p>Both classes have 20 students. So each class contributes equally to the combined group.</p>
+<div class="kva-math-display" data-math="\text{Combined average}=\frac{60+80}{2}=70"></div>
+<p>Therefore, the average marks of all 40 students is <strong>70</strong>.</p>
+<div class="kva-example"><strong>Why does this work?</strong> Each class has exactly the same number of students. Neither class is a bigger group, so giving both class averages equal weight is fair.</div>
+</section>
+
+<section class="kva-section">
+<h2>3. Why Does the Size of Each Group Matter?</h2>
+<p>Now imagine that the two classes do not have the same number of students.</p>
+<h3>Example 2: Two classes with different strengths</h3>
+<div class="kva-table-wrap">
+<table>
+<thead><tr><th>Class</th><th>Number of students</th><th>Average marks</th></tr></thead>
+<tbody>
+<tr><td>Class A</td><td>10</td><td>60</td></tr>
+<tr><td>Class B</td><td>30</td><td>80</td></tr>
+</tbody>
+</table>
+</div>
+<p>If we simply average 60 and 80, we get 70. But this is not the correct combined average because Class B has three times as many students as Class A.</p>
+<p>Let us calculate the total marks represented by each class average:</p>
+<ul>
+<li>Class A: 10 × 60 = 600 marks</li>
+<li>Class B: 30 × 80 = 2,400 marks</li>
+<li>Total marks = 600 + 2,400 = 3,000</li>
+<li>Total students = 10 + 30 = 40</li>
+</ul>
+<div class="kva-math-display" data-math="\text{Combined average}=\frac{3000}{40}=75"></div>
+<p>The correct combined average is <strong>75 marks</strong>, not 70.</p>
+<div class="kva-important"><strong>Remember:</strong> A group with more observations should generally have more influence on the combined average. This is why we use a weighted average when group sizes differ.</div>
+</section>
+
+<section class="kva-section">
+<h2>4. Formula for the Average of Averages (Weighted Mean)</h2>
+<p>Suppose there are two groups:</p>
+<ul>
+<li>First group has <strong>n₁</strong> observations and average <strong>x̄₁</strong>.</li>
+<li>Second group has <strong>n₂</strong> observations and average <strong>x̄₂</strong>.</li>
+</ul>
+<p>The combined average is:</p>
+<div class="kva-math-display" data-math="\bar{x}=\frac{n_1\bar{x}_1+n_2\bar{x}_2}{n_1+n_2}"></div>
+<p>For three or more groups, the same idea extends naturally:</p>
+<div class="kva-math-display" data-math="\bar{x}=\frac{n_1\bar{x}_1+n_2\bar{x}_2+\cdots+n_k\bar{x}_k}{n_1+n_2+\cdots+n_k}"></div>
+<p>Here, <strong>n</strong> is the number of observations in a group and <strong>x̄</strong> is that group's average. The group size acts as its weight.</p>
+<p>You can also remember the method in words:</p>
+<div class="kva-lead"><strong>Combined average = Total of all group totals ÷ Total number of observations.</strong></div>
+</section>
+
+<section class="kva-section">
+<h2>5. Solved Example: Average Marks of Three Sections</h2>
+<p>A school has three sections of Class 10. Their strengths and average marks are given below. Find the average marks of all students together.</p>
+<div class="kva-table-wrap">
+<table>
+<thead><tr><th>Section</th><th>Students (n)</th><th>Average marks (x̄)</th><th>n × x̄</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>20</td><td>50</td><td>1,000</td></tr>
+<tr><td>B</td><td>30</td><td>60</td><td>1,800</td></tr>
+<tr><td>C</td><td>50</td><td>70</td><td>3,500</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>100</strong></td><td>—</td><td><strong>6,300</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Step 1:</strong> Multiply each section's average by the number of students to find its total marks.</p>
+<p><strong>Step 2:</strong> Add the section totals: 1,000 + 1,800 + 3,500 = 6,300.</p>
+<p><strong>Step 3:</strong> Add the number of students: 20 + 30 + 50 = 100.</p>
+<div class="kva-math-display" data-math="\text{Combined average}=\frac{6300}{100}=63"></div>
+<p>Therefore, the average marks of all 100 students is <strong>63</strong>.</p>
+</section>
+
+<section class="kva-section">
+<h2>6. A Quick Comparison: Simple Average vs Weighted Average</h2>
+<div class="kva-table-wrap">
+<table>
+<thead><tr><th>Simple average of averages</th><th>Weighted average</th></tr></thead>
+<tbody>
+<tr><td>Gives each group average equal weight.</td><td>Gives each group weight according to its number of observations (or another justified weight).</td></tr>
+<tr><td>Correct for equal-sized groups.</td><td>Suitable when group sizes differ.</td></tr>
+<tr><td>Example: (60 + 80) ÷ 2 = 70.</td><td>Example: (10 × 60 + 30 × 80) ÷ 40 = 75.</td></tr>
+<tr><td>Can give a misleading result when group sizes are unequal.</td><td>Produces the combined mean when group totals and sizes are correctly known.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="kva-section">
+<h2>7. Real-Life Uses of Average of Averages</h2>
+<h3>School results</h3>
+<p>A school can combine the average marks of different sections. The number of students in each section must be considered if section strengths differ.</p>
+<h3>Shops and businesses</h3>
+<p>A company may know the average daily sales of several branches. To calculate the average sale per day across all branches, the number of days represented by each branch's average must be considered. If every branch reports the same number of days, a simple average of branch averages works.</p>
+<h3>Employee salaries</h3>
+<p>If departments have different numbers of employees, averaging department salary averages directly will generally not give the average salary of all employees. Department sizes are the weights.</p>
+<h3>Sports and performance</h3>
+<p>If players have played different numbers of matches, taking a simple average of their per-match averages does not necessarily give the overall per-match average. The number of matches and the exact statistic being combined matter.</p>
+</section>
+
+<section class="kva-section">
+<h2>8. Common Mistakes to Avoid</h2>
+<ul>
+<li><strong>Assuming the simple average is always correct:</strong> First check whether all groups have equal sizes.</li>
+<li><strong>Ignoring group strength:</strong> A group of 40 students contributes more observations than a group of 10 students.</li>
+<li><strong>Adding averages instead of totals:</strong> Multiply each average by its group size to recover the group total, then combine.</li>
+<li><strong>Mixing different units:</strong> Do not combine averages measured in different units, such as kilograms and metres.</li>
+<li><strong>Combining unlike rates blindly:</strong> Averages of percentages, speeds, ratios or rates may need different weights or a different calculation. Identify what the average represents before combining it.</li>
+</ul>
+</section>
+
+<section class="kva-section">
+<h2>9. Important Exam Points</h2>
+<ul>
+<li>The average of group means is the overall mean only when the groups have equal sizes, if each group is given equal weight.</li>
+<li>For unequal group sizes, use the weighted mean.</li>
+<li>The weight of each group is its number of observations when combining ordinary arithmetic means.</li>
+<li>For a combined mean, multiply each group mean by its group size, add these products, and divide by the total group size.</li>
+<li>If all group sizes are equal, the weighted mean reduces to the simple average of the group means.</li>
+</ul>
+</section>
+
+<section class="kva-section">
+<h2>10. Practice Questions</h2>
+<p>Try these questions yourself before checking the answers.</p>
+<ol>
+<li>Two sections have 25 students each. Their average marks are 64 and 76. Find the combined average.</li>
+<li>Group A has 15 students with an average of 40. Group B has 25 students with an average of 60. Find the combined average.</li>
+<li>Three groups contain 10, 20 and 30 observations. Their averages are 5, 7 and 9 respectively. Find the overall average.</li>
+<li>Can the simple average of two group averages be used if one group has 12 students and the other has 48 students? Explain why.</li>
+</ol>
+<h3>Answers with working</h3>
+<p><strong>1.</strong> Equal group sizes, so the simple average is (64 + 76) ÷ 2 = <strong>70</strong>.</p>
+<p><strong>2.</strong> (15 × 40 + 25 × 60) ÷ (15 + 25) = (600 + 1,500) ÷ 40 = <strong>52.5</strong>.</p>
+<p><strong>3.</strong> (10 × 5 + 20 × 7 + 30 × 9) ÷ 60 = (50 + 140 + 270) ÷ 60 = <strong>7⅔</strong>.</p>
+<p><strong>4.</strong> No. The groups have different sizes, so their averages should be weighted by 12 and 48 respectively.</p>
+</section>
+
+<section class="kva-section">
+<h2>Quick Revision</h2>
+<ul>
+<li><strong>Average of averages:</strong> An average calculated from the averages of separate groups.</li>
+<li><strong>Equal group sizes:</strong> The simple average of group averages gives the combined average.</li>
+<li><strong>Unequal group sizes:</strong> Use the weighted average.</li>
+<li><strong>Weighted mean:</strong> Multiply each group average by its group size, add the products, and divide by the total number of observations.</li>
+</ul>
+<div class="kva-lead"><strong>The one rule worth remembering:</strong> Never combine group averages without checking how many observations each average represents.</div>
+</section>
+
+<section class="kva-section kva-faq">
+<h2>Frequently Asked Questions</h2>
+<h3>Is the average of averages always equal to the overall average?</h3>
+<p>No. It is equal when all groups have the same number of observations, or when the group averages are combined using the correct weights.</p>
+<h3>What is the difference between average and weighted average?</h3>
+<p>A simple average gives each value equal importance. A weighted average gives values different importance according to their weights. When combining group means, group sizes are usually the weights.</p>
+<h3>Why do we multiply each average by the group size?</h3>
+<p>Because average × number of observations gives the total of that group. Adding these totals and dividing by the total number of observations gives the combined average.</p>
+<h3>What if the groups have equal sizes?</h3>
+<p>Then each group has equal weight, so you can simply add the group averages and divide by the number of groups.</p>
+<h3>Can we average percentages directly?</h3>
+<p>Only in suitable cases, such as when the percentages are based on equal-sized groups or equal denominators. If the denominators differ, use a weighted calculation based on the underlying counts.</p>
+</section>
+
+<footer class="kva-article-footer">
+<p><strong>Saraswat Academy</strong> — simple explanations that make learning easier.</p>
+<p><a href="/knowledge-vault/">Explore more topics in the Knowledge Vault</a></p>
+</footer>
+</article>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("[data-math]").forEach(function(el) {
+    if (window.katex) {
+      katex.render(el.getAttribute("data-math"), el, {
+        throwOnError: false,
+        displayMode: el.classList.contains("kva-math-display")
+      });
+    }
+  });
+});
+</script>
+<script src="/loader.js"></script>
+</body>
+</html>
