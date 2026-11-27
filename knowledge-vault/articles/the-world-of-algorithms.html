@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The World of Algorithms: Divisors, GCD, Euclid and Aryabhata | Saraswat Academy</title>
+<meta name="description" content="Explore algorithms through divisors and GCD. Learn a first GCD algorithm, Euclid's subtraction theorem, Aryabhata's division algorithm and a basic introduction to data structures with worked examples.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Saraswat Academy">
+<meta name="theme-color" content="#17365d">
+<link rel="canonical" href="https://www.saraswatacademy.in/knowledge-vault/articles/the-world-of-algorithms.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Saraswat Academy">
+<meta property="og:title" content="The World of Algorithms: From Divisors to GCD">
+<meta property="og:description" content="Understand algorithms, divisors, GCD, Euclid's subtraction theorem, Aryabhata's division algorithm and data structures.">
+<meta property="og:url" content="https://www.saraswatacademy.in/knowledge-vault/articles/the-world-of-algorithms.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The World of Algorithms">
+<meta name="twitter:description" content="A student-friendly introduction to divisors, GCD and classic algorithms.">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/header.css">
+<link rel="stylesheet" href="/knowledge-vault/articles/articles.css">
+<script src="/config.js"></script>
+<script src="/header.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org","@type":"Article",
+ "@id":"https://www.saraswatacademy.in/knowledge-vault/articles/the-world-of-algorithms.html#article",
+ "mainEntityOfPage":{"@type":"WebPage","@id":"https://www.saraswatacademy.in/knowledge-vault/articles/the-world-of-algorithms.html"},
+ "headline":"The World of Algorithms: Divisors, GCD, Euclid and Aryabhata",
+ "description":"A student-friendly introduction to algorithms through divisors and GCD, including Euclid's subtraction theorem, Aryabhata's division algorithm and data structures.",
+ "author":{"@type":"Organization","name":"Saraswat Academy","url":"https://www.saraswatacademy.in/"},
+ "publisher":{"@type":"Organization","name":"Saraswat Academy","url":"https://www.saraswatacademy.in/"},
+ "isPartOf":{"@type":"CollectionPage","name":"Knowledge Vault","url":"https://www.saraswatacademy.in/knowledge-vault/"},
+ "learningResourceType":"Educational article","inLanguage":"en-IN"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"Home","item":"https://www.saraswatacademy.in/"},
+ {"@type":"ListItem","position":2,"name":"Knowledge Vault","item":"https://www.saraswatacademy.in/knowledge-vault/"},
+ {"@type":"ListItem","position":3,"name":"The World of Algorithms","item":"https://www.saraswatacademy.in/knowledge-vault/articles/the-world-of-algorithms.html"}
+ ]
+}
+</script>
+</head>
+<body>
+<div id="header"></div>
+<div class="breadcrumb">
+<a href="/">Home</a> →
+<a href="/knowledge-vault/">Knowledge Vault</a> →
+<span class="current">The World of Algorithms</span>
+</div>
+
+<main class="kva-page">
+<article class="kva-article">
+<header class="kva-hero">
+<div class="kva-hero-inner">
+<span class="kva-eyebrow">Mathematics • Number Theory • Computer Science</span>
+<h1>The World of Algorithms: From Divisors to GCD</h1>
+<p class="kva-hero-description">A computer does not solve a problem by guessing. It follows a clear set of steps. These steps are called an algorithm. We will discover this idea through a familiar mathematical problem: finding the greatest common divisor (GCD) of two numbers. Along the way, we will meet divisors, Euclid's subtraction method, Aryabhata's division method and the basic idea of data structures.</p>
+</div>
+</header>
+
+<section class="kva-section">
+<div class="kva-lead"><strong>Think about this:</strong> You have 24 red beads and 36 blue beads. You want to make the largest possible identical packets, using every bead and keeping the same number of red beads and blue beads in each packet. How many packets can you make? Finding the answer leads us directly to the GCD—and to algorithms.</div>
+<h2>1. What Is an Algorithm?</h2>
+<p>An <strong>algorithm</strong> is a finite, well-defined sequence of steps used to solve a problem or complete a task. Each step should be clear enough that someone can follow it without guessing, and the process should eventually stop.</p>
+<p>We use algorithms in everyday life. A recipe gives steps for preparing food; instructions for withdrawing money from an ATM describe a process; and a route plan tells us how to reach a destination. In the same way, a mathematical algorithm tells us exactly how to calculate an answer.</p>
+<div class="kva-example"><strong>A simple everyday algorithm: making tea</strong><ol><li>Boil water.</li><li>Add tea leaves and let them brew.</li><li>Add milk and sugar as required.</li><li>Strain the tea and serve.</li></ol>The steps are in a particular order, and the process ends when the tea is ready.</div>
+<p>In mathematics and computer science, an algorithm is more than just an idea. It is a precise method that can be repeated for different inputs.</p>
+<h3>Algorithm and program are not the same</h3>
+<p>An algorithm is the method or plan. A <strong>program</strong> is that method written in a programming language such as Python, C or Java so that a computer can execute it.</p>
+</section>
+
+<section class="kva-section">
+<h2>2. Understanding Divisors of a Number</h2>
+<p>Before finding the GCD, we need to understand divisors.</p>
+<p>A positive integer <strong>d</strong> is called a divisor (or factor) of a positive integer <strong>n</strong> if n can be divided by d exactly, leaving remainder zero.</p>
+<div class="kva-math-display" data-math="d\mid n\quad\Longleftrightarrow\quad n=d\times k\text{ for some integer }k"></div>
+<h3>Example 1: Find all positive divisors of 12</h3>
+<p>We test positive integers and check which ones divide 12 without a remainder.</p>
+<div class="kva-table-wrap"><table><thead><tr><th>Number tested</th><th>Division</th><th>Exact division?</th></tr></thead><tbody>
+<tr><td>1</td><td>12 ÷ 1 = 12</td><td>Yes</td></tr>
+<tr><td>2</td><td>12 ÷ 2 = 6</td><td>Yes</td></tr>
+<tr><td>3</td><td>12 ÷ 3 = 4</td><td>Yes</td></tr>
+<tr><td>4</td><td>12 ÷ 4 = 3</td><td>Yes</td></tr>
+<tr><td>5</td><td>12 ÷ 5 = 2 remainder 2</td><td>No</td></tr>
+<tr><td>6</td><td>12 ÷ 6 = 2</td><td>Yes</td></tr>
+<tr><td>12</td><td>12 ÷ 12 = 1</td><td>Yes</td></tr>
+</tbody></table></div>
+<p>Therefore, the positive divisors of 12 are <strong>1, 2, 3, 4, 6 and 12</strong>.</p>
+<div class="kva-important"><strong>A useful observation:</strong> Every positive integer has at least two positive divisors—1 and itself—unless the number is 1, which has only one positive divisor.</div>
+<h3>How can we find the divisors systematically?</h3>
+<p>For a positive integer n, test each integer from 1 to n. If the remainder on division is zero, record that integer as a divisor.</p>
+<div class="kva-math-display" data-math="\text{If }n\bmod d=0,\text{ then }d\text{ is a divisor of }n."></div>
+<p>The symbol <strong>mod</strong> means remainder. For example, 17 mod 5 = 2 because 17 = 5 × 3 + 2.</p>
+</section>
+
+<section class="kva-section">
+<h2>3. What Is the Greatest Common Divisor (GCD)?</h2>
+<p>The <strong>greatest common divisor</strong> of two positive integers is the largest positive integer that divides both numbers exactly. It is also called the <strong>highest common factor (HCF)</strong>.</p>
+<h3>Example 2: Find the GCD of 12 and 18</h3>
+<p>First, list the divisors of each number.</p>
+<div class="kva-table-wrap"><table><thead><tr><th>Number</th><th>Positive divisors</th></tr></thead><tbody>
+<tr><td>12</td><td>1, 2, 3, 4, 6, 12</td></tr>
+<tr><td>18</td><td>1, 2, 3, 6, 9, 18</td></tr>
+</tbody></table></div>
+<p>The common divisors are <strong>1, 2, 3 and 6</strong>. The greatest among them is 6.</p>
+<div class="kva-math-display" data-math="\boxed{\gcd(12,18)=6}"></div>
+<p>Read this as: “The GCD of 12 and 18 is 6.”</p>
+<h3>Why is GCD useful?</h3>
+<p>Return to our bead-packet problem. We have 24 red beads and 36 blue beads. The greatest number of identical packets that can be made without leaving any bead unused is the GCD of 24 and 36, which is 12. Each packet will contain 2 red beads and 3 blue beads.</p>
+</section>
+
+<section class="kva-section">
+<h2>4. A First Algorithm for Finding the GCD</h2>
+<p>We can find the GCD by listing the divisors of both numbers and selecting the greatest common one. This is easy to understand, but it becomes inconvenient when the numbers are large.</p>
+<h3>Example 3: Find the GCD of 18 and 30 by listing divisors</h3>
+<ul>
+<li>Divisors of 18: 1, 2, 3, 6, 9, 18</li>
+<li>Divisors of 30: 1, 2, 3, 5, 6, 10, 15, 30</li>
+<li>Common divisors: 1, 2, 3, 6</li>
+<li>Greatest common divisor: <strong>6</strong></li>
+</ul>
+<h3>A more organised first algorithm: test downwards</h3>
+<p>We do not actually need to write both complete divisor lists. No common divisor can be greater than the smaller of the two numbers. So we can start from the smaller number and move downwards until we find a number that divides both exactly.</p>
+<div class="kva-example"><strong>Algorithm: GCD by checking candidates</strong><ol><li>Take two positive integers, a and b.</li><li>Set d equal to the smaller of a and b.</li><li>Check whether both a and b are divisible by d.</li><li>If both are divisible, d is the GCD. Stop.</li><li>Otherwise, reduce d by 1 and repeat Step 3.</li></ol></div>
+<p>For 18 and 30, we begin at 18. It does not divide 30. We try 17, 16, 15, and so on. The first number that divides both is 6, so the GCD is 6.</p>
+<h3>Writing the idea as pseudocode</h3>
+<p><strong>Pseudocode</strong> is a simple, language-independent way to describe the steps of an algorithm. It looks a little like a program, but it does not follow the exact syntax of any one programming language.</p>
+<pre><code>INPUT a, b
+d = smaller of a and b
+
+WHILE a is not divisible by d
+      OR b is not divisible by d:
+    d = d - 1
+
+OUTPUT d</code></pre>
+<p>This version is correct for positive integers, but it may perform many checks. A better algorithm can reduce the numbers much faster.</p>
+<div class="kva-important"><strong>Important distinction:</strong> The first method is a straightforward search. It helps us understand the problem, but it is not usually the best method for very large numbers.</div>
+</section>
+
+<section class="kva-section">
+<h2>5. A Little Introduction to Data Structures</h2>
+<p>When we solve a problem, we need to keep information somewhere. A <strong>data structure</strong> is a way of organising and storing data so that we can use it efficiently.</p>
+<p>Think of a school office. Student details may be kept in a register, arranged in rows and columns. The register is not the information itself; it is an organised way to store and find that information. A computer uses data structures for a similar purpose.</p>
+<h3>Some common data structures</h3>
+<div class="kva-table-wrap"><table><thead><tr><th>Data structure</th><th>Basic idea</th><th>Everyday comparison</th></tr></thead><tbody>
+<tr><td>Array / List</td><td>Stores a sequence of elements.</td><td>A numbered list of students in a class.</td></tr>
+<tr><td>Stack</td><td>Follows Last In, First Out (LIFO).</td><td>A pile of plates; the last plate placed on top is removed first.</td></tr>
+<tr><td>Queue</td><td>Usually follows First In, First Out (FIFO).</td><td>A line of people waiting at a ticket counter.</td></tr>
+<tr><td>Set</td><td>Stores distinct elements; duplicates are not kept.</td><td>A collection of unique roll numbers.</td></tr>
+<tr><td>Tree</td><td>Organises data in parent–child relationships.</td><td>A family tree or folder hierarchy.</td></tr>
+</tbody></table></div>
+<h3>How do data structures connect with our GCD problem?</h3>
+<p>When listing divisors of 12, we might store them in a list: [1, 2, 3, 4, 6, 12]. We could store the divisors of 18 in another list. Then we compare the two lists to find common values. A set can also help us check whether a divisor from one number appears among the divisors of the other.</p>
+<p>The key idea is that an <strong>algorithm tells us what steps to perform</strong>, while a <strong>data structure helps us organise the information</strong> on which those steps operate. Choosing a suitable data structure can make an algorithm easier to implement and more efficient.</p>
+</section>
+
+<section class="kva-section">
+<h2>6. Euclid's Subtraction Theorem</h2>
+<p>There is a clever observation that helps us find the GCD without listing all the divisors.</p>
+<p><strong>Euclid's subtraction theorem:</strong> If a and b are positive integers and a is greater than b, then</p>
+<div class="kva-math-display" data-math="\boxed{\gcd(a,b)=\gcd(a-b,b)}"></div>
+<p>In words: if we subtract the smaller number from the larger number, the GCD does not change.</p>
+<h3>Why does this rule work?</h3>
+<p>Suppose a number d divides both a and b. Then d must also divide their difference a − b. So every common divisor of a and b is also a common divisor of a − b and b.</p>
+<p>Now go in the other direction. If d divides b and a − b, then it also divides their sum (a − b) + b = a. Therefore, every common divisor of a − b and b is also a common divisor of a and b.</p>
+<p>Both pairs have exactly the same common divisors. Hence, their greatest common divisor is also the same.</p>
+<h3>Example 4: Find the GCD of 48 and 18 by repeated subtraction</h3>
+<div class="kva-table-wrap"><table><thead><tr><th>Step</th><th>Pair of numbers</th><th>Operation</th></tr></thead><tbody>
+<tr><td>1</td><td>(48, 18)</td><td>48 − 18 = 30</td></tr>
+<tr><td>2</td><td>(30, 18)</td><td>30 − 18 = 12</td></tr>
+<tr><td>3</td><td>(18, 12)</td><td>18 − 12 = 6</td></tr>
+<tr><td>4</td><td>(12, 6)</td><td>12 − 6 = 6</td></tr>
+<tr><td>5</td><td>(6, 6)</td><td>Both numbers are equal.</td></tr>
+</tbody></table></div>
+<p>When both numbers become equal, that common number is the GCD. Therefore:</p>
+<div class="kva-math-display" data-math="\boxed{\gcd(48,18)=6}"></div>
+<div class="kva-example"><strong>Remember:</strong> Repeated subtraction keeps the GCD unchanged, but it can take many steps when one number is much larger than the other. For example, subtracting 2 repeatedly from 99 is not an efficient approach.</div>
+</section>
+
+<section class="kva-section">
+<h2>7. Aryabhata's Division Algorithm</h2>
+<p>Repeated subtraction gives us an important clue. Instead of subtracting the smaller number again and again, we can perform one division and directly find the remainder. This is the central idea of the division-based GCD method associated with Āryabhaṭa (Aryabhata).</p>
+<p>In the <em>Āryabhaṭīya</em>, composed around 499 CE, Aryabhata described a method of successive division in the mathematical tradition associated with the <strong>kuṭṭaka</strong> (often translated as “pulveriser”). The method uses repeated divisions and remainders. Historical accounts describe this as an important early Indian treatment of the GCD step used in solving certain integer problems.</p>
+<h3>The division idea</h3>
+<p>When a number a is divided by a positive number b, we can write:</p>
+<div class="kva-math-display" data-math="\boxed{a=bq+r,\quad 0\le r<b}"></div>
+<p>Here, q is the quotient and r is the remainder. This is the division algorithm for integers.</p>
+<p>The GCD rule becomes:</p>
+<div class="kva-math-display" data-math="\boxed{\gcd(a,b)=\gcd(b,\ a\bmod b)}"></div>
+<p>Here, a mod b means the remainder when a is divided by b. We repeatedly replace the pair (a, b) with (b, remainder) until the remainder becomes zero. The last non-zero remainder is the GCD.</p>
+<h3>Example 5: Find the GCD of 825 and 375</h3>
+<div class="kva-table-wrap"><table><thead><tr><th>Division</th><th>Quotient</th><th>Remainder</th></tr></thead><tbody>
+<tr><td>825 = 375 × 2 + 75</td><td>2</td><td>75</td></tr>
+<tr><td>375 = 75 × 5 + 0</td><td>5</td><td>0</td></tr>
+</tbody></table></div>
+<p>The remainder has become zero. The last non-zero remainder is 75.</p>
+<div class="kva-math-display" data-math="\boxed{\gcd(825,375)=75}"></div>
+<h3>Why is division faster than repeated subtraction?</h3>
+<p>Consider 99 and 2. Repeated subtraction of 2 from 99 would require many steps. Division gives the remainder immediately:</p>
+<div class="kva-math-display" data-math="99=2\times49+1"></div>
+<p>Then divide 2 by 1:</p>
+<div class="kva-math-display" data-math="2=1\times2+0"></div>
+<p>The last non-zero remainder is 1. Therefore, gcd(99, 2) = 1. Two division steps replace a long chain of subtractions.</p>
+<div class="kva-important"><strong>Historical note:</strong> Euclid's <em>Elements</em> also describes the GCD procedure through successive division (often called the Euclidean algorithm). Aryabhata's work is an important early Indian account of a division-based method in a different mathematical setting. We should not assume, without evidence, that one tradition simply copied the other.</div>
+</section>
+
+<section class="kva-section">
+<h2>8. The Euclidean Algorithm: The Method We Use Today</h2>
+<p>The division-based process is commonly known as the <strong>Euclidean algorithm</strong>. Its steps are short:</p>
+<div class="kva-example"><strong>Algorithm to find GCD using division</strong><ol><li>Take two positive integers a and b.</li><li>If a is smaller than b, interchange them.</li><li>Divide a by b and find the remainder r.</li><li>Replace a with b and b with r.</li><li>Repeat until the remainder is zero.</li><li>The last non-zero remainder is the GCD.</li></ol></div>
+<h3>Example 6: Find the GCD of 252 and 105</h3>
+<div class="kva-math-display" data-math="252=105\times2+42"></div>
+<div class="kva-math-display" data-math="105=42\times2+21"></div>
+<div class="kva-math-display" data-math="42=21\times2+0"></div>
+<p>The last non-zero remainder is 21. Thus, <strong>gcd(252, 105) = 21</strong>.</p>
+<h3>Subtraction method and division method compared</h3>
+<div class="kva-table-wrap"><table><thead><tr><th>Euclid's subtraction method</th><th>Division-based method</th></tr></thead><tbody>
+<tr><td>Subtract the smaller number from the larger one.</td><td>Divide and use the remainder.</td></tr>
+<tr><td>May need many repeated subtractions.</td><td>One division can replace several subtractions.</td></tr>
+<tr><td>Useful for understanding why the GCD is preserved.</td><td>Usually much more efficient for large numbers.</td></tr>
+<tr><td>Uses gcd(a, b) = gcd(a − b, b), when a is greater than b.</td><td>Uses gcd(a, b) = gcd(b, a mod b).</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="kva-section">
+<h2>9. From a Mathematical Algorithm to Computer Science</h2>
+<p>We have now seen how the same problem can be solved in different ways: list divisors, test possible common divisors, repeatedly subtract, or repeatedly divide and use remainders. Each method is an algorithm, but the amount of work they require is different.</p>
+<p>Computer scientists study such differences through <strong>algorithm analysis</strong>. One important measure is time complexity: how the amount of work grows as the input becomes larger. The division-based Euclidean algorithm is much more efficient than checking every possible divisor or repeatedly subtracting one number from another in difficult cases.</p>
+<p>When implementing an algorithm, we also choose how to store its input and intermediate results. For our GCD examples, two number variables are enough; we do not need to store every divisor in a list. This is a small example of how the choice of data structure and algorithm work together.</p>
+<div class="kva-lead"><strong>Big idea:</strong> A good solution is not only one that gives the correct answer. It should also use clear steps and avoid unnecessary work.</div>
+</section>
+
+<section class="kva-section">
+<h2>10. Common Mistakes to Avoid</h2>
+<ul>
+<li><strong>Confusing a divisor with a multiple:</strong> 3 is a divisor of 12, while 12 is a multiple of 3.</li>
+<li><strong>Forgetting the remainder:</strong> A divisor must leave remainder zero.</li>
+<li><strong>Stopping too early:</strong> In the division algorithm, stop when the remainder becomes zero; the last non-zero remainder is the GCD.</li>
+<li><strong>Calling every common divisor the GCD:</strong> The GCD is specifically the greatest common divisor.</li>
+<li><strong>Mixing quotient and remainder:</strong> In a = bq + r, q is the quotient and r is the remainder.</li>
+<li><strong>Assuming subtraction and division take the same number of steps:</strong> Division can replace many repeated subtractions.</li>
+<li><strong>Confusing an algorithm with a data structure:</strong> An algorithm is a sequence of steps; a data structure organises the data used by those steps.</li>
+</ul>
+</section>
+
+<section class="kva-section">
+<h2>11. Important Points for Exams</h2>
+<ul>
+<li>A divisor of n divides n exactly, leaving remainder zero.</li>
+<li>The GCD/HCF is the greatest positive integer that divides both given integers.</li>
+<li>For positive integers a greater than b, Euclid's subtraction theorem states gcd(a, b) = gcd(a − b, b).</li>
+<li>The division algorithm states that a = bq + r, where 0 ≤ r &lt; b for b &gt; 0.</li>
+<li>The division-based GCD rule is gcd(a, b) = gcd(b, a mod b).</li>
+<li>In the Euclidean algorithm, the last non-zero remainder is the GCD.</li>
+<li>A data structure is a way of organising data; examples include arrays, lists, stacks, queues, sets and trees.</li>
+<li>A program is an implementation of an algorithm in a programming language.</li>
+</ul>
+</section>
+
+<section class="kva-section">
+<h2>12. Practice Questions</h2>
+<p>Try to solve these without looking at the worked answers first.</p>
+<ol>
+<li>Write all the positive divisors of 20.</li>
+<li>Find the common divisors of 18 and 24. Hence, find their GCD.</li>
+<li>Use the downward-checking method to find the GCD of 14 and 35.</li>
+<li>Use Euclid's subtraction theorem to find the GCD of 30 and 18.</li>
+<li>Use the division-based algorithm to find the GCD of 144 and 60.</li>
+<li>In the equation 53 = 8 × 6 + 5, identify the quotient and remainder.</li>
+<li>Which data structure follows the Last In, First Out (LIFO) principle?</li>
+<li>Explain in one or two sentences why the division-based method is usually faster than repeated subtraction.</li>
+</ol>
+<h3>Answers with working</h3>
+<p><strong>1.</strong> 1, 2, 4, 5, 10 and 20.</p>
+<p><strong>2.</strong> Divisors of 18: 1, 2, 3, 6, 9, 18. Divisors of 24: 1, 2, 3, 4, 6, 8, 12, 24. Common divisors: 1, 2, 3, 6. Therefore, GCD = <strong>6</strong>.</p>
+<p><strong>3.</strong> The smaller number is 14. It does not divide 35; 7 divides both 14 and 35. Therefore, GCD = <strong>7</strong>.</p>
+<p><strong>4.</strong> 30 − 18 = 12; 18 − 12 = 6; 12 − 6 = 6. The numbers become equal, so GCD = <strong>6</strong>.</p>
+<p><strong>5.</strong> 144 = 60 × 2 + 24; 60 = 24 × 2 + 12; 24 = 12 × 2 + 0. Therefore, GCD = <strong>12</strong>.</p>
+<p><strong>6.</strong> Quotient = <strong>6</strong>; remainder = <strong>5</strong>.</p>
+<p><strong>7.</strong> A <strong>stack</strong>.</p>
+<p><strong>8.</strong> One division calculates the remainder after many possible subtractions at once. This reduces the number of steps needed.</p>
+</section>
+
+<section class="kva-section">
+<h2>Quick Revision</h2>
+<ul>
+<li><strong>Algorithm:</strong> A finite sequence of clear steps for solving a problem.</li>
+<li><strong>Divisor:</strong> A number that divides another number exactly.</li>
+<li><strong>GCD/HCF:</strong> The greatest positive integer that divides both numbers.</li>
+<li><strong>First GCD approach:</strong> List divisors or test candidates from the smaller number downwards.</li>
+<li><strong>Data structure:</strong> An organised way to store and work with data.</li>
+<li><strong>Euclid's subtraction theorem:</strong> gcd(a, b) = gcd(a − b, b), for a &gt; b.</li>
+<li><strong>Division algorithm:</strong> a = bq + r, where 0 ≤ r &lt; b.</li>
+<li><strong>Euclidean division rule:</strong> gcd(a, b) = gcd(b, a mod b).</li>
+<li><strong>Final answer:</strong> The last non-zero remainder is the GCD.</li>
+</ul>
+<div class="kva-lead"><strong>One thought to take away:</strong> The smartest algorithm is often the one that turns a large problem into a smaller version of the same problem—again and again—until the answer becomes simple.</div>
+</section>
+
+<section class="kva-section kva-faq">
+<h2>Frequently Asked Questions</h2>
+<h3>What is the difference between a divisor and a factor?</h3>
+<p>In elementary arithmetic, divisor and factor generally mean the same thing: a number that divides another number exactly.</p>
+<h3>Is GCD the same as HCF?</h3>
+<p>Yes. Greatest common divisor (GCD) and highest common factor (HCF) are two names for the same concept.</p>
+<h3>Why does Euclid's subtraction theorem work?</h3>
+<p>A number divides both a and b exactly if and only if it divides both b and a − b. The two pairs therefore have the same common divisors and the same GCD.</p>
+<h3>What does a mod b mean?</h3>
+<p>It means the remainder when a is divided by b. For example, 17 mod 5 = 2.</p>
+<h3>What is the last non-zero remainder rule?</h3>
+<p>In the repeated-division GCD method, continue until a remainder of zero appears. The remainder immediately before zero is the GCD.</p>
+<h3>Did Aryabhata use the modern Euclidean algorithm?</h3>
+<p>Aryabhata's <em>Āryabhaṭīya</em> contains an early Indian division-based procedure associated with the kuṭṭaka method. Modern explanations often present its GCD step using repeated division and remainders. Historical details and the relationship between ancient mathematical traditions should be stated carefully rather than assuming direct borrowing.</p>
+</section>
+
+<footer class="kva-article-footer">
+<p><strong>Saraswat Academy</strong> — simple explanations that make learning easier.</p>
+<p><a href="/knowledge-vault/">Explore more topics in the Knowledge Vault</a></p>
+</footer>
+</article>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("[data-math]").forEach(function(el) {
+    if (window.katex) {
+      katex.render(el.getAttribute("data-math"), el, {
+        throwOnError: false,
+        displayMode: el.classList.contains("kva-math-display")
+      });
+    }
+  });
+});
+</script>
+<script src="/loader.js"></script>
+</body>
+</html>
