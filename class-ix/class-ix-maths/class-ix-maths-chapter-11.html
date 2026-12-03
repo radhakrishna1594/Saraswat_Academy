@@ -110,7 +110,7 @@
   </style>
 </head>
 
-<body class="chapter-page"><div id="header"></div><div class="wrapper"><div class="hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/index.html">Home</a><span class="separator">›</span><a href="/link_page/maths_link_all_classes.html">Mathematics</a><span class="separator">›</span><a href="/link_page/chapters.html">Class 9 Mathematics</a><span class="separator">›</span><span class="current">Chapter 11</span></nav><h1>Class 9 Mathematics NCERT Ganita Manjari Chapter 11<br>The World of Algorithms</h1></div><div class="grid"><aside><h2>Quick Navigation</h2><ul><li><a href="#overview">Chapter Overview</a></li><li><a href="#concepts">Important Concepts</a></li><li><a href="#solutions">Exercise Solutions</a></li><li><a href="#revision">One Minute Revision</a></li><li><a href="#faq">FAQs</a></li></ul></aside><main><section id="overview"><h2>Chapter Overview</h2><p>Chapter 11 develops the idea of an algorithm as an exact sequence of steps. The chapter applies this idea to addition, lists, divisors, least common multiples and greatest common divisors.</p><p>These worked solutions show the mathematical reasoning behind selected exercise questions and end-of-chapter problems.</p><p><strong></p></section><section id="concepts"><h2>Important Concepts</h2><table class="concept-table"><thead><tr><th>Concept</th><th>Explanation</th></tr></thead><tbody><tr><td><strong>Algorithm</strong></td><td>A finite sequence of precise steps that solves a problem.</td></tr>
+<body class="chapter-page"><div id="header"></div><div class="wrapper"><div class="hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/index.html">Home</a><span class="separator">›</span><a href="/link_page/maths_link_all_classes.html">Mathematics</a><span class="separator">›</span><a href="/link_page/chapters.html">Class 9 Mathematics</a><span class="separator">›</span><span class="current">Chapter 11</span></nav><h1>Class 9 Mathematics NCERT Ganita Manjari Chapter 11<br>The World of Algorithms</h1></div><div class="grid"><aside><h2>Quick Navigation</h2><ul><li><a href="#overview">Chapter Overview</a></li><li><a href="#concepts">Important Concepts</a></li><li><a href="#solutions">Exercise Solutions</a></li><li><a href="#revision">One Minute Revision</a></li><li><a href="#faq">FAQs</a></li></ul></aside><main><section id="overview"><h2>Chapter Overview</h2><p>Chapter 11 develops the idea of an algorithm as an exact sequence of steps. The chapter applies this idea to addition, lists, divisors, least common multiples and greatest common divisors.</p><p>These worked solutions show the mathematical reasoning behind selected exercise questions and end-of-chapter problems.</p><p>These solutions follow the exercise order in Ganita Manjari, Grade 9, Part II, Chapter 11. Worked examples are used where a question invites students to construct or explain an algorithm.</p></section><section id="concepts"><h2>Important Concepts</h2><table class="concept-table"><thead><tr><th>Concept</th><th>Explanation</th></tr></thead><tbody><tr><td><strong>Algorithm</strong></td><td>A finite sequence of precise steps that solves a problem.</td></tr>
 <tr><td><strong>Carry in addition</strong></td><td>When a column total is 10 or more, write its units digit and carry the tens digit.</td></tr>
 <tr><td><strong>Divisor</strong></td><td>A positive integer d is a divisor of n when n divided by d has remainder 0.</td></tr>
 <tr><td><strong>LCM</strong></td><td>The least positive integer that is a multiple of each of the given integers.</td></tr>
@@ -904,7 +904,198 @@ when we look at common divisors starting from min(m, n) and
 work backwards to 1?</h3><p>List the positive multiples of each number in increasing order and find the first common one. For 4 and 6, the lists begin [4,8,12,16,…] and [6,12,18,…]; the first common multiple is <strong>12</strong>, so lcm(4,6)=12.</p></div>
 <h3>End-of-Chapter Exercises</h3>
 <div class="solution"><h3>Question 1 — Use Euclid’s algorithm</h3><p>(i) 825 = 375×2 + 75; 375 = 75×5 + 0. Hence <strong>gcd(375,825)=75</strong>.</p><p>(ii) 81000 = 51000×1 + 30000; 51000 = 30000×1 + 21000; 30000 = 21000×1 + 9000; 21000 = 9000×2 + 3000; 9000 = 3000×3 + 0. Hence <strong>gcd(51000,81000)=3000</strong>.</p><p>(iii) Repeated division ends with 3 = 2×1 + 1 and 2 = 1×2 + 0, so <strong>gcd(1789287,237656)=1</strong>.</p><p>(iv) 2587392 = 157656×16 + 64896; 157656 = 64896×2 + 27864; 64896 = 27864×2 + 9168; 27864 = 9168×3 + 360; 9168 = 360×25 + 168; 360 = 168×2 + 24; 168 = 24×7 + 0. Thus <strong>gcd(2587392,157656)=24</strong>.</p></div>
-<div class="solution"><h3>Question 2 — Why the remainder keeps the same common divisors</h3><p>Write m = qn + r, where r = m mod n. If d divides both m and n, it divides r = m − qn. Conversely, if d divides n and r, it divides m = qn + r. Thus d is a common divisor of m,n exactly when it is a common divisor of n,r, so gcd(m,n)=gcd(n,r).</p></div></section><section id="revision"><h2>One Minute Revision</h2><ul><li>An algorithm must be unambiguous and must stop after finitely many steps.</li>
+<div class="solution"><h3>Question 2 — Why the remainder keeps the same common divisors</h3><p>Write m = qn + r, where r = m mod n. If d divides both m and n, it divides r = m − qn. Conversely, if d divides n and r, it divides m = qn + r. Thus d is a common divisor of m,n exactly when it is a common divisor of n,r, so gcd(m,n)=gcd(n,r).</p></div></section><section id="solutions">
+<h2>Exercise Solutions — Chapter 11</h2>
+<p>All questions are arranged in the same order as the textbook. Questions marked with an asterisk are also included.</p>
+
+<h3>Think and Reflect — Adding Numbers</h3>
+<div class="solution">
+<h3>Question 1. Justify why the addition algorithm works by grouping units, tens, hundreds, and so on.</h3>
+<p><strong>Solution:</strong> Every whole number can be written as a sum of its place values. For example, 347 = 3 × 100 + 4 × 10 + 7, and 285 = 2 × 100 + 8 × 10 + 5.</p>
+<p>Adding corresponding place-value groups gives 5 hundreds, 12 tens and 12 units. Regroup 12 units as 1 ten and 2 units. Then regroup the resulting 13 tens as 1 hundred and 3 tens. The total is 6 hundreds, 3 tens and 2 units, which is 632.</p>
+<p>Thus, the algorithm works because it adds equal place values and carries each group of ten into the next place. Regrouping does not change the total.</p>
+<p><strong>Example:</strong> 347 + 285 = <strong>632</strong>.</p>
+</div>
+<div class="solution">
+<h3>Question 2. How would you modify the algorithm to add two decimal fractions?</h3>
+<p><strong>Solution:</strong> First align the decimal points so that units are below units, tenths below tenths, hundredths below hundredths, and so on. Add zeros to the right of a number when needed. Then add from right to left using the usual carry rule. Place the decimal point in the answer directly below the aligned decimal points.</p>
+<p><strong>Example:</strong></p>
+<p>4.70 + 12.85 = 17.55</p>
+</div>
+
+<h3>Think and Reflect — Computing Divisors</h3>
+<div class="solution">
+<h3>Question. Find the divisors of 15, 135 and 775 using the given algorithm. How does the amount of work increase?</h3>
+<p><strong>Solution:</strong> The algorithm checks every integer j from 1 to n and includes j when n ÷ j has remainder zero.</p>
+<table class="concept-table">
+<thead><tr><th>Number n</th><th>Divisors of n</th><th>Divisibility checks</th></tr></thead>
+<tbody>
+<tr><td>15</td><td>1, 3, 5, 15</td><td>15</td></tr>
+<tr><td>135</td><td>1, 3, 5, 9, 15, 27, 45, 135</td><td>135</td></tr>
+<tr><td>775</td><td>1, 5, 25, 31, 155, 775</td><td>775</td></tr>
+</tbody></table>
+<p>The algorithm performs exactly n divisibility checks. Therefore, the number of checks grows linearly with n. For example, 135 requires nine times as many checks as 15.</p>
+</div>
+
+<h3>Exercise Set 11.1 — Adding Numbers</h3>
+<div class="solution">
+<h3>Question 1. Add two 4-digit numbers by following the stated steps precisely. Do you obtain the correct result?</h3>
+<p><strong>Solution:</strong> Consider 4728 + 3695. Follow the algorithm column by column from right to left.</p>
+<ul>
+<li>Units: 8 + 5 = 13. Write 3 and carry 1.</li>
+<li>Tens: 2 + 9 + 1 = 12. Write 2 and carry 1.</li>
+<li>Hundreds: 7 + 6 + 1 = 14. Write 4 and carry 1.</li>
+<li>Thousands: 4 + 3 + 1 = 8. Write 8.</li>
+</ul>
+<p>Hence, 4728 + 3695 = <strong>8423</strong>.</p>
+<p>The example gives the correct sum. However, the written algorithm has a gap: it says “less than 10” and “more than 10” but does not state what to do when a column sum is exactly 10. The complete rule must say: if the sum is 10 or more, write its units digit and carry 1.</p>
+</div>
+<div class="solution">
+<h3>Question 2. What happens when a 5-digit number is added to a 3-digit number? Do the steps handle this correctly?</h3>
+<p><strong>Solution:</strong> The stated steps do not explicitly explain what to do when the shorter number has no digit in a column. We should treat each missing digit as zero and continue adding the remaining columns.</p>
+<p><strong>Example:</strong> Add 42536 and 178.</p>
+<ul>
+<li>Units: 6 + 8 = 14. Write 4, carry 1.</li>
+<li>Tens: 3 + 7 + 1 = 11. Write 1, carry 1.</li>
+<li>Hundreds: 5 + 1 + 1 = 7. Write 7, carry 0.</li>
+<li>Thousands: 2 + 0 = 2.</li>
+<li>Ten-thousands: 4 + 0 = 4.</li>
+</ul>
+<p>Therefore, 42536 + 178 = <strong>42714</strong>. The algorithm needs the additional rule that missing leading digits are treated as zeros.</p>
+</div>
+<div class="solution">
+<h3>Question 3. Why is it important to align the columns from right to left?</h3>
+<p><strong>Solution:</strong> The rightmost digit represents units, the next digit represents tens, the next hundreds, and so on. Aligning from the right places digits with equal place values in the same column. This ensures that units are added to units, tens to tens and hundreds to hundreds. It also ensures that each carry is transferred to the correct next place.</p>
+</div>
+<div class="solution">
+<h3>Question 4. In Step 3, why cannot the value of carry be more than 1?</h3>
+<p><strong>Solution:</strong> Each digit is at most 9, and the carry from the previous column is at most 1. Thus, the greatest possible column sum is 9 + 9 + 1 = 19. At most one group of ten can be carried to the next column. Therefore, the carry can only be 0 or 1.</p>
+</div>
+<div class="solution">
+<h3>Question 5. What happens if the fifth step is omitted? Give examples where the algorithm works and where it fails.</h3>
+<p><strong>Solution:</strong> The fifth step writes a final carry to the left of the answer. If the last column produces no carry, omitting this step makes no difference. If a final carry is produced, omitting the step loses the leading digit.</p>
+<p><strong>Example where it works:</strong> 123 + 456 = 579. There is no final carry, so the answer remains 579.</p>
+<p><strong>Example where it fails:</strong> 999 + 1 = 1000. The column addition produces a final carry of 1. Without Step 5, the written digits would be 000, which is incorrect. Hence Step 5 is necessary whenever a final carry remains.</p>
+</div>
+
+<h3>Exercise Set 11.2 — Lists and Divisors</h3>
+<div class="solution">
+<h3>Question 1. List 1 and List 2 are in increasing order. Write algorithms to find (i) elements in List 1 but not List 2, and (ii) elements in List 2 but not List 1.</h3>
+<p><strong>Solution (i):</strong> Start with an empty list called Result. Examine each element x of List 1. If x is not present in List 2, append x to Result. After all elements have been checked, report Result.</p>
+<p><strong>Example:</strong> Let List 1 = [1, 2, 3, 4, 5, 6] and List 2 = [2, 4, 6, 8, 10]. The elements in List 1 that are absent from List 2 are <strong>[1, 3, 5]</strong>.</p>
+<p><strong>Solution (ii):</strong> Start with an empty list called Result. Examine each element x of List 2. If x is not present in List 1, append x to Result. Report the list after all elements have been checked.</p>
+<p>For the same example, the elements in List 2 that are absent from List 1 are <strong>[8, 10]</strong>.</p>
+<p>Since both input lists are in increasing order, the output lists are also in increasing order. A more efficient implementation can scan both lists using two indices, moving the index pointing to the smaller element and recording that element when it does not occur in the other list.</p>
+</div>
+<div class="solution">
+<h3>Question 2. Describe an algorithm to compute the least common multiple (LCM) of two numbers.</h3>
+<p><strong>Solution:</strong> For positive integers m and n, one method is to list the multiples of m in increasing order and test each one for divisibility by n. The first multiple that is also divisible by n is the LCM.</p>
+<ol>
+<li>Set k = m.</li>
+<li>While k is not divisible by n, increase k by m.</li>
+<li>When k is divisible by n, report k as the LCM.</li>
+</ol>
+<p><strong>Example:</strong> For m = 6 and n = 8, the multiples of 6 are 6, 12, 18, 24, ... . The first one divisible by 8 is 24. Therefore, <strong>LCM(6, 8) = 24</strong>.</p>
+<p>An alternative efficient method, once the GCD is known, is LCM(m,n) = (m × n) ÷ GCD(m,n).</p>
+</div>
+<div class="solution">
+<h3>Question 3. Divisors occur in pairs. (i) How many numbers must be examined to find all divisors? (ii) Does the GCD algorithm still work in the same way?</h3>
+<p><strong>Solution (i):</strong> If j divides n, then n ÷ j is also a divisor. Thus, divisors can be found in pairs by checking j only up to the square root of n. For every divisor j found, record both j and n ÷ j. If j = √n, record it only once because the two members of the pair are equal. Therefore, at most ⌊√n⌋ candidates need to be checked.</p>
+<p><strong>Solution (ii):</strong> The original GCD algorithm cannot use the “rightmost common divisor” rule without adjustment. Pairing produces a list that is not necessarily in increasing order. For example, the pairs for 18 give 1, 18, 2, 9, 3, 6. The greatest common divisor is still the largest common divisor, but it may not be the last item. We must sort the divisor lists or explicitly select the greatest common divisor from the common divisors.</p>
+</div>
+
+<h3>Exercise Set 11.3 — Improving the GCD Algorithm</h3>
+<div class="solution">
+<h3>Question 1. How would the original algorithm change if divisors of n were examined from n down to 1?</h3>
+<p><strong>Solution:</strong> The divisors would be generated in decreasing order rather than increasing order. Therefore, the common divisors would also be considered in decreasing order if both lists were constructed this way. The greatest common divisor would be the first (leftmost) common divisor, not the rightmost one. The final selection step should report the first common divisor, or explicitly compute the maximum common divisor.</p>
+</div>
+<div class="solution">
+<h3>Question 2. What happens if we look at common divisors starting from min(m,n) and work backwards to 1?</h3>
+<p><strong>Solution:</strong> The first common divisor found is immediately the greatest common divisor. This is because we test possible divisors in decreasing order, beginning with the largest possible common divisor, min(m,n). Once a number divides both m and n, no larger common divisor can exist, so we can stop.</p>
+<p><strong>Algorithm:</strong> Let k = min(m,n). Test whether k divides both numbers. If it does, report k and stop. Otherwise, decrease k by 1 and repeat until a common divisor is found. Since 1 divides every positive integer, the procedure always terminates for positive m and n.</p>
+<p><strong>Example:</strong> For m = 18 and n = 24, test 18, 17, 16, 15, 14, 13, 12. The first common divisor is 6? Correction: 12 divides 24 but not 18; continuing gives 9, 8, 7, then 6. Therefore, GCD(18,24) = <strong>6</strong>.</p>
+</div>
+
+<h3>End-of-Chapter Exercises</h3>
+<div class="solution">
+<h3>Question 1. Compute the following using the improved version of Euclid’s algorithm.</h3>
+<p>Use the division rule GCD(a,b) = GCD(b, remainder when a is divided by b). Continue until the remainder is zero. The last non-zero remainder is the GCD.</p>
+<p><strong>(i) GCD(375, 825)</strong></p>
+<p>825 = 2 × 375 + 75</p>
+<p>375 = 5 × 75 + 0</p>
+<p>Therefore, <strong>GCD(375,825) = 75</strong>.</p>
+<p><strong>(ii) GCD(51000, 81000)</strong></p>
+<p>81000 = 1 × 51000 + 30000</p>
+<p>51000 = 1 × 30000 + 21000</p>
+<p>30000 = 1 × 21000 + 9000</p>
+<p>21000 = 2 × 9000 + 3000</p>
+<p>9000 = 3 × 3000 + 0</p>
+<p>Therefore, <strong>GCD(51000,81000) = 3000</strong>.</p>
+<p><strong>(iii) GCD(1789287, 237656)</strong></p>
+<p>1789287 = 7 × 237656 + 125695</p>
+<p>237656 = 1 × 125695 + 111961</p>
+<p>125695 = 1 × 111961 + 13734</p>
+<p>111961 = 8 × 13734 + 2089</p>
+<p>13734 = 6 × 2089 + 1200</p>
+<p>2089 = 1 × 1200 + 889</p>
+<p>1200 = 1 × 889 + 311</p>
+<p>889 = 2 × 311 + 267</p>
+<p>311 = 1 × 267 + 44</p>
+<p>267 = 6 × 44 + 3</p>
+<p>44 = 14 × 3 + 2</p>
+<p>3 = 1 × 2 + 1</p>
+<p>2 = 2 × 1 + 0</p>
+<p>Therefore, <strong>GCD(1789287,237656) = 1</strong>.</p>
+<p><strong>(iv) GCD(2587392, 157656)</strong></p>
+<p>2587392 = 16 × 157656 + 64896</p>
+<p>157656 = 2 × 64896 + 27864</p>
+<p>64896 = 2 × 27864 + 9168</p>
+<p>27864 = 3 × 9168 + 360</p>
+<p>9168 = 25 × 360 + 168</p>
+<p>360 = 2 × 168 + 24</p>
+<p>168 = 7 × 24 + 0</p>
+<p>Therefore, <strong>GCD(2587392,157656) = 24</strong>.</p>
+</div>
+<div class="solution">
+<h3>Question 2. Assume that m ≥ n. Verify that d divides m and n if and only if d divides both n and m mod n.</h3>
+<p><strong>Solution:</strong> By the division algorithm, write m = qn + r, where r = m mod n.</p>
+<p><strong>Forward direction:</strong> Suppose d divides both m and n. Then d divides qn and m. Hence d also divides their difference m − qn = r. Thus d divides both n and r.</p>
+<p><strong>Reverse direction:</strong> Suppose d divides both n and r. Then d divides qn and r, so d divides their sum qn + r = m. Thus d divides both m and n.</p>
+<p>Both implications hold. Therefore, d divides m and n if and only if d divides n and m mod n.</p>
+</div>
+<div class="solution">
+<h3>Question 3. Write an algorithm prime(n) to check whether n is prime.</h3>
+<p><strong>Solution:</strong> A prime number is a positive integer greater than 1 that has exactly two distinct positive divisors: 1 and itself.</p>
+<ol>
+<li>If n is less than 2, report “not prime”.</li>
+<li>Compute D = divisors(n).</li>
+<li>If D contains exactly two elements, report “prime”.</li>
+<li>Otherwise, report “not prime”.</li>
+</ol>
+<p><strong>Examples:</strong> divisors(7) = [1, 7], so 7 is prime. divisors(8) = [1, 2, 4, 8], so 8 is not prime. The condition n ≥ 2 is necessary because 1 has only one positive divisor and is not prime.</p>
+</div>
+<div class="solution">
+<h3>Question 4. Write an algorithm primedivisors(n) to compute the list of divisors of n that are prime numbers.</h3>
+<p><strong>Solution:</strong> First compute the complete list of divisors of n. Then test each divisor using prime(). Add it to a new list only when it is prime.</p>
+<ol>
+<li>Set D = divisors(n) and set P to an empty list.</li>
+<li>For each d in D, check whether prime(d) is true.</li>
+<li>If it is true, append d to P.</li>
+<li>After all divisors have been checked, report P.</li>
+</ol>
+<p><strong>Example:</strong> divisors(18) = [1, 2, 3, 6, 9, 18]. Among these, only 2 and 3 are prime. Hence, <strong>primedivisors(18) = [2, 3]</strong>.</p>
+</div>
+<div class="solution">
+<h3>Question 5. Find the prime factorisation of a number. (i) How would you represent the prime factorisation of 180? (ii) How would you compare the prime factorisations of two numbers?</h3>
+<p><strong>Solution:</strong> An algorithm for prime factorisation repeatedly divides the number by prime numbers, recording each prime factor and the number of times it occurs. Continue until the remaining quotient is 1.</p>
+<p><strong>(i)</strong> Since 180 = 2 × 2 × 3 × 3 × 5 = 2² × 3² × 5¹, represent it as a list of (prime, exponent) pairs:</p>
+<p><strong>[(2, 2), (3, 2), (5, 1)]</strong>.</p>
+<p><strong>(ii)</strong> To compare two prime factorisations, arrange the prime numbers in a common list and compare their exponents. If a prime is absent from one factorisation, use exponent zero for that number. For the GCD, take the smaller exponent of each prime. For the LCM, take the larger exponent.</p>
+<p><strong>Example:</strong> 180 = 2² × 3² × 5 and 84 = 2² × 3 × 7.</p>
+<p>GCD = 2² × 3 = <strong>12</strong>.</p>
+<p>LCM = 2² × 3² × 5 × 7 = <strong>1260</strong>.</p>
+</div>
+</section><section id="revision"><h2>One Minute Revision</h2><ul><li>An algorithm must be unambiguous and must stop after finitely many steps.</li>
 <li>In column addition, the carry may be 0 or 1 when adding two digits and an earlier carry.</li>
 <li>Missing leading digits are treated as zeros.</li>
 <li>For m≥n>0, gcd(m,n)=gcd(n,m mod n).</li>
