@@ -253,7 +253,12 @@
     .rscit-field textarea{min-height:86px;resize:vertical}
     .rscit-submit{grid-column:1/-1}
     .rscit-submit button{width:100%;border:0;border-radius:9px;background:var(--rscit-green);color:#fff;padding:14px;font:800 13px "DM Sans",Arial,sans-serif;cursor:pointer}
-    .rscit-form-note{grid-column:1/-1;text-align:center;font-size:10px;color:#8a968f;margin-top:-3px}
+    .rscit-form-note{grid-column:1/-1;text-align:center;font-size:10px;color:#687b8c;margin-top:-3px}
+    #quick-enquiry{scroll-margin-top:85px}
+    #quick-enquiry .rscit-form-card{border-top:4px solid var(--rscit-green)}
+    .rscit-submit button:hover{filter:brightness(.94)}
+    .rscit-whatsapp-form .rscit-submit button{background:#168b50}
+    @media(max-width:640px){#quick-enquiry .rscit-form-card{padding:20px}}
 
     .rscit-footer{background:var(--rscit-dark);color:#fff;padding:30px 0}
     .rscit-footer-inner{display:flex;align-items:center;gap:20px}
@@ -378,7 +383,7 @@
             <div class="rscit-actions">
               <a class="rscit-btn rscit-btn-primary" href="#syllabus">See course topics →</a>
               <a class="rscit-btn rscit-btn-light" href="/pathfinder/courses/index.html">← All Courses &amp; Pathways</a>
-              <a class="rscit-btn rscit-btn-light" href="#enquiry">Send an enquiry</a>
+              <a class="rscit-btn rscit-btn-light" href="#quick-enquiry">Send an enquiry</a>
             </div>
             <div class="rscit-hero-note">
               <span class="rscit-pill">Computer Basics</span>
@@ -404,6 +409,81 @@
               Course rules, admission details, fees, examination schedules and eligibility can change. Verify current official details before enrolment.
             </div>
           </aside>
+        </div>
+      </section>
+
+
+      <section class="rscit-section rscit-section-soft" id="quick-enquiry">
+        <div class="rscit-wrap rscit-form-shell">
+          <div class="rscit-form-intro">
+            <p class="rscit-kicker">START YOUR RSCIT JOURNEY</p>
+            <h2>Take the first step towards <em>computer confidence.</em></h2>
+            <p>Planning to learn computers, prepare for the RSCIT examination or understand whether this course suits your goals? Share your details. Our team will connect with you on WhatsApp and guide you on the next steps.</p>
+            <div class="rscit-form-list">
+              <div><b>✓</b><span>Tell us a little about yourself and your education</span></div>
+              <div><b>✓</b><span>Get a response about RSCIT learning and preparation support</span></div>
+              <div><b>✓</b><span>Continue the conversation directly on WhatsApp</span></div>
+            </div>
+          </div>
+          <div class="rscit-form-card">
+            <div class="topline">FREE RSCIT ENQUIRY</div>
+            <h3>Get a call or WhatsApp response</h3>
+            <p>Fill in the details below. It takes about one minute.</p>
+            <form class="rscit-form rscit-whatsapp-form" id="rscit-top-enquiry-form">
+              <div class="rscit-field">
+                <label for="rscit-top-name">Full Name *</label>
+                <input id="rscit-top-name" name="Full Name" type="text" placeholder="Enter your full name" autocomplete="name" required>
+              </div>
+              <div class="rscit-field">
+                <label for="rscit-top-mobile">Mobile Number *</label>
+                <input id="rscit-top-mobile" name="Mobile Number" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel" required>
+              </div>
+              <div class="rscit-field">
+                <label for="rscit-top-whatsapp">WhatsApp Number *</label>
+                <input id="rscit-top-whatsapp" name="WhatsApp Number" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit WhatsApp number" required>
+              </div>
+              <div class="rscit-field">
+                <label for="rscit-top-email">Email Address</label>
+                <input id="rscit-top-email" name="Email Address" type="email" placeholder="you@example.com" autocomplete="email">
+              </div>
+              <div class="rscit-field">
+                <label for="rscit-top-education">Education *</label>
+                <select id="rscit-top-education" name="Education" required>
+                  <option value="">Select your education</option>
+                  <option>Class 8 or below</option>
+                  <option>Class 10</option>
+                  <option>Class 12</option>
+                  <option>Graduate</option>
+                  <option>Postgraduate</option>
+                  <option>Diploma / ITI</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="rscit-field">
+                <label for="rscit-top-city">City / District *</label>
+                <input id="rscit-top-city" name="City / District" type="text" placeholder="e.g. Jaipur" autocomplete="address-level2" required>
+              </div>
+              <div class="rscit-field full">
+                <label for="rscit-top-purpose">What do you need help with? *</label>
+                <select id="rscit-top-purpose" name="Purpose" required>
+                  <option value="">Choose your purpose</option>
+                  <option>RSCIT course admission information</option>
+                  <option>RSCIT exam preparation</option>
+                  <option>Computer learning from the basics</option>
+                  <option>RSCIT certificate / eligibility information</option>
+                  <option>Other enquiry</option>
+                </select>
+              </div>
+              <div class="rscit-field full">
+                <label for="rscit-top-message">Your question (optional)</label>
+                <textarea id="rscit-top-message" name="Message" placeholder="Tell us what you would like to know"></textarea>
+              </div>
+              <div class="rscit-submit">
+                <button type="submit">Continue to WhatsApp →</button>
+              </div>
+              <div class="rscit-form-note">Your WhatsApp app will open with your details. Please review and tap Send. We will use your information only to respond to this enquiry.</div>
+            </form>
+          </div>
         </div>
       </section>
 
@@ -617,11 +697,8 @@
             <h3>RSCIT course enquiry</h3>
             <p>Only a few questions. It should take less than a minute.</p>
 
-            <form class="rscit-form" action="https://formsubmit.co/grassrootedtech@gmail.com" method="POST">
-              <input type="hidden" name="_subject" value="New RSCIT Course Enquiry - Saraswat Academy">
-              <input type="hidden" name="_template" value="table">
-              <input type="hidden" name="_captcha" value="true">
-              <input type="hidden" name="_next" value="https://www.saraswatacademy.in/thank-you-tutor.html">
+            <form class="rscit-form" id="rscit-enquiry-form">
+              <input type="hidden" name="Enquiry Type" value="RSCIT Course Enquiry - Saraswat Academy">
 
               <div class="rscit-field">
                 <label for="rscit-name">Your Name *</label>
@@ -631,6 +708,30 @@
               <div class="rscit-field">
                 <label for="rscit-mobile">Mobile Number *</label>
                 <input id="rscit-mobile" name="Mobile Number" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel" required>
+              </div>
+
+              <div class="rscit-field">
+                <label for="rscit-whatsapp">WhatsApp Number *</label>
+                <input id="rscit-whatsapp" name="WhatsApp Number" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit WhatsApp number" required>
+              </div>
+
+              <div class="rscit-field">
+                <label for="rscit-email">Email Address</label>
+                <input id="rscit-email" name="Email Address" type="email" placeholder="you@example.com" autocomplete="email">
+              </div>
+
+              <div class="rscit-field">
+                <label for="rscit-education">Current Education *</label>
+                <select id="rscit-education" name="Education" required>
+                  <option value="">Select your education</option>
+                  <option>Class 8 or below</option>
+                  <option>Class 10</option>
+                  <option>Class 12</option>
+                  <option>Graduate</option>
+                  <option>Postgraduate</option>
+                  <option>Diploma / ITI</option>
+                  <option>Other</option>
+                </select>
               </div>
 
               <div class="rscit-field">
@@ -656,10 +757,10 @@
               </div>
 
               <div class="rscit-submit">
-                <button type="submit">Send RSCIT Enquiry →</button>
+                <button type="submit">Send Enquiry on WhatsApp →</button>
               </div>
 
-              <div class="rscit-form-note">We will use the details you provide only to respond to your enquiry.</div>
+              <div class="rscit-form-note">Your WhatsApp app will open with your enquiry details. Review the message and tap Send to share it with Saraswat Academy. Your details are used only to respond to this enquiry.</div>
             </form>
           </div>
         </div>
@@ -684,7 +785,7 @@
           <span>Saraswat <strong>Academy</strong></span>
         </a>
         <p>RSCIT learning and preparation guide for Rajasthan learners.</p>
-        <a href="#enquiry">RSCIT Enquiry →</a>
+        <a href="#quick-enquiry">RSCIT Enquiry →</a>
       </div>
       <div class="rscit-wrap rscit-footer-bottom">
         <span>© Saraswat Academy</span>
@@ -692,5 +793,37 @@
       </div>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      const whatsappNumber = "917073468838";
+
+      function connectEnquiryForm(form) {
+        if (!form) return;
+
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          if (!form.reportValidity()) return;
+
+          const formData = new FormData(form);
+          const lines = [
+            "Hello Saraswat Academy, I am interested in the RSCIT course.",
+            "",
+            ...Array.from(formData.entries()).map(([key, value]) => key + ": " + String(value).trim()).filter(line => !line.endsWith(": "))
+          ];
+
+          const whatsappUrl = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(lines.join("\n"));
+          window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        connectEnquiryForm(document.getElementById("rscit-top-enquiry-form"));
+        connectEnquiryForm(document.getElementById("rscit-enquiry-form"));
+      });
+    })();
+  </script>
+
 </body>
 </html>
