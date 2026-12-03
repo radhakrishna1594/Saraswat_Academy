@@ -1079,3 +1079,106 @@ body:has(.solution-layout) .answer-block {
     background: #ffffff !important;
   }
 }
+
+
+/* =========================================================
+   RESPONSIVE TABLE CONTAINMENT — GLOBAL SAFETY FIX
+   Wide tables scroll inside their own wrapper, never the page.
+   ========================================================= */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.solution-layout,
+.solution-article,
+.answer-block,
+.note-box,
+.chapter-page,
+.chapter-card,
+.wrapper,
+main,
+section {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Ensure wrappers can shrink inside grid/flex layouts. */
+.table-responsive,
+.solution-article .table-responsive,
+.chapter-card .table-responsive,
+.note-box .table-responsive {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+
+/* Retain a readable table width; horizontal scrolling stays local. */
+.table-responsive > table,
+.solution-article .table-responsive > table,
+.chapter-card .table-responsive > table {
+  width: 100%;
+  min-width: 620px;
+  max-width: none;
+  margin: 0;
+  border-collapse: collapse;
+}
+
+/* Tables without a wrapper must not widen the page. */
+.solution-article > table,
+.answer-block > table,
+.chapter-card > table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+  .solution-layout {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    max-width: 100%;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .solution-article,
+  .chapter-card {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .table-responsive > table,
+  .solution-article .table-responsive > table,
+  .chapter-card .table-responsive > table {
+    min-width: 580px;
+  }
+
+  .table-responsive th,
+  .table-responsive td {
+    padding: 9px 10px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .solution-layout {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .solution-article {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
