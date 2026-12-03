@@ -110,21 +110,798 @@
   </style>
 </head>
 
-<body class="chapter-page"><div id="header"></div><div class="wrapper"><div class="hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/index.html">Home</a><span class="separator">›</span><a href="/link_page/maths_link_all_classes.html">Mathematics</a><span class="separator">›</span><a href="/link_page/chapters.html">Class 9 Mathematics</a><span class="separator">›</span><span class="current">Chapter 11</span></nav><h1>Class 9 Mathematics NCERT Ganita Manjari Chapter 11<br>The World of Algorithms</h1></div><div class="grid"><aside><h2>Quick Navigation</h2><ul><li><a href="#overview">Chapter Overview</a></li><li><a href="#concepts">Important Concepts</a></li><li><a href="#solutions">Exercise Solutions</a></li><li><a href="#revision">One Minute Revision</a></li><li><a href="#faq">FAQs</a></li></ul></aside><main><section id="overview"><h2>Chapter Overview</h2><p>Chapter 11 develops the idea of an algorithm as an exact sequence of steps. The chapter applies this idea to addition, lists, divisors, least common multiples and greatest common divisors.</p><p>These worked solutions show the mathematical reasoning behind selected exercise questions and end-of-chapter problems.</p><p><strong>Textbook-check note:</strong> Use the exact question numbers and diagrams in your copy of Ganita Manjari. Where data are read from a graph, answers are marked as estimates. This page does not reproduce every printed exercise verbatim.</p></section><section id="concepts"><h2>Important Concepts</h2><table class="concept-table"><thead><tr><th>Concept</th><th>Explanation</th></tr></thead><tbody><tr><td><strong>Algorithm</strong></td><td>A finite sequence of precise steps that solves a problem.</td></tr>
+<body class="chapter-page"><div id="header"></div><div class="wrapper"><div class="hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/index.html">Home</a><span class="separator">›</span><a href="/link_page/maths_link_all_classes.html">Mathematics</a><span class="separator">›</span><a href="/link_page/chapters.html">Class 9 Mathematics</a><span class="separator">›</span><span class="current">Chapter 11</span></nav><h1>Class 9 Mathematics NCERT Ganita Manjari Chapter 11<br>The World of Algorithms</h1></div><div class="grid"><aside><h2>Quick Navigation</h2><ul><li><a href="#overview">Chapter Overview</a></li><li><a href="#concepts">Important Concepts</a></li><li><a href="#solutions">Exercise Solutions</a></li><li><a href="#revision">One Minute Revision</a></li><li><a href="#faq">FAQs</a></li></ul></aside><main><section id="overview"><h2>Chapter Overview</h2><p>Chapter 11 develops the idea of an algorithm as an exact sequence of steps. The chapter applies this idea to addition, lists, divisors, least common multiples and greatest common divisors.</p><p>These worked solutions show the mathematical reasoning behind selected exercise questions and end-of-chapter problems.</p><p><strong></p></section><section id="concepts"><h2>Important Concepts</h2><table class="concept-table"><thead><tr><th>Concept</th><th>Explanation</th></tr></thead><tbody><tr><td><strong>Algorithm</strong></td><td>A finite sequence of precise steps that solves a problem.</td></tr>
 <tr><td><strong>Carry in addition</strong></td><td>When a column total is 10 or more, write its units digit and carry the tens digit.</td></tr>
 <tr><td><strong>Divisor</strong></td><td>A positive integer d is a divisor of n when n divided by d has remainder 0.</td></tr>
 <tr><td><strong>LCM</strong></td><td>The least positive integer that is a multiple of each of the given integers.</td></tr>
-<tr><td><strong>Euclid’s algorithm</strong></td><td>Repeatedly replace (m,n) by (n, remainder of m÷n); the last non-zero remainder is the GCD.</td></tr></tbody></table></section><section id="solutions"><h2>Exercise Solutions — Chapter 11</h2><h3>Exercise Set 11.1 — Addition algorithms</h3>
-<div class="solution"><h3>Question 1 — The missing case when a column total equals 10</h3><p>If the instructions separately say “less than 10” and “greater than 10”, they omit the case exactly equal to 10. Replace the condition by “10 or more”: write the units digit and carry 1.</p><p>Example: 4586 + 3414. The units-column total is 6 + 4 = 10, so write 0 and carry 1. Continuing the addition gives <strong>8000</strong>.</p></div>
-<div class="solution"><h3>Question 2 — Adding numbers with different digit counts</h3><p>Align the numbers at the units column and treat missing leading digits as zero.</p><p>12345 + 321 = 12345 + 00321 = <strong>12666</strong>.</p></div>
-<div class="solution"><h3>Question 4 — Why is carry at most 1?</h3><p>Adding two digits and a carry gives at most 9 + 9 + 1 = 19. The tens digit of any total from 10 through 19 is 1, so the carry can only be 0 or 1.</p></div>
-<div class="solution"><h3>Question 5 — Omitting the final-carry step</h3><p>Without the step that writes the final carry at the left, the algorithm works only when the last column creates no carry. Example that works: 1234 + 4321 = 5555. Example that fails: 9999 + 9999 should be 19998; if the final carry is omitted, the result is incorrectly written as 9998.</p></div>
-<h3>Exercise Set 11.2 — Divisors and lists</h3>
-<div class="solution"><h3>Question — Divisors of 135 and 775</h3><p>For 135, the positive divisors are <strong>1, 3, 5, 9, 15, 27, 45, 135</strong>.</p><p>For 775 = 5²×31, the positive divisors are <strong>1, 5, 25, 31, 155, 775</strong>.</p><p>The straightforward algorithm tests every integer from 1 to n, so it performs n divisibility checks; this can be improved by checking only to √n and listing factor pairs.</p></div>
-<div class="solution"><h3>Question — Difference of two sorted lists</h3><p>To find items in List A that are absent from List B, move through both sorted lists in order. If the current A item is smaller than the current B item, output it; if they match, advance both without output; if A is larger, advance B. Reverse the roles to find B\A. Since the lists are sorted, each list needs to be scanned only once.</p></div>
-<h3>Exercise Set 11.3 — GCD and LCM algorithms</h3>
-<div class="solution"><h3>Question — GCD by descending common divisors</h3><p>For 12 and 18, check candidate divisors from min(12,18)=12 downwards. 12, 11, 10, 9, 8 and 7 do not divide both numbers; 6 divides both. Therefore <strong>gcd(12,18)=6</strong>, and the search may stop immediately.</p></div>
-<div class="solution"><h3>Question — An algorithm for the LCM</h3><p>List the positive multiples of each number in increasing order and find the first common one. For 4 and 6, the lists begin [4,8,12,16,…] and [6,12,18,…]; the first common multiple is <strong>12</strong>, so lcm(4,6)=12.</p></div>
+<tr><td><strong>Euclid’s algorithm</strong></td><td>Repeatedly replace (m,n) by (n, remainder of m÷n); the last non-zero remainder is the GCD.</td></tr></tbody></table></section>
+
+<section><h2>Think And Reflect</h2>
+<br>
+
+<h3>Think and Reflect – Question 1 (Page 39)</h3>
+
+<p><strong>Question (i):</strong> See if you can complete the argument about grouping by units, tens, hundreds, … to justify why the addition algorithm works.</p>
+
+<p><strong>Solution:</strong></p>
+
+<p>The addition algorithm works because our number system is based on place values. Every digit of a number represents a particular place value, such as units, tens, hundreds, thousands, and so on.</p>
+
+<p>When we add two numbers, we actually add the digits having the same place value separately.</p>
+
+<p><strong>Example:</strong> Consider the addition of 347 and 285.</p>
+
+<p>We can write these numbers in expanded form:</p>
+
+<p>347 = 3 × 100 + 4 × 10 + 7</p>
+
+<p>285 = 2 × 100 + 8 × 10 + 5</p>
+
+<p>Adding them:</p>
+
+<p>347 + 285</p>
+
+<p>= (3 × 100 + 4 × 10 + 7) + (2 × 100 + 8 × 10 + 5)</p>
+
+<p>= (3 + 2) × 100 + (4 + 8) × 10 + (7 + 5)</p>
+
+<p>= 5 × 100 + 12 × 10 + 12</p>
+
+<p>Now, 12 units can be regrouped as 1 ten and 2 units.</p>
+
+<p>Similarly, 12 tens can be regrouped as 1 hundred and 2 tens.</p>
+
+<p>Therefore:</p>
+
+<p>= 5 × 100 + 1 × 100 + 2 × 10 + 1 × 10 + 2</p>
+
+<p>= 6 × 100 + 3 × 10 + 2</p>
+
+<p>= 632</p>
+
+<p>Thus:</p>
+
+<p><strong>347 + 285 = 632.</strong></p>
+
+<p><strong>Why does the algorithm work?</strong></p>
+
+<p>The addition algorithm works because whenever the sum of digits in a particular column becomes 10 or more, we regroup the newly formed tens into the next place-value column.</p>
+
+<ul>
+<li>10 units make 1 ten.</li>
+<li>10 tens make 1 hundred.</li>
+<li>10 hundreds make 1 thousand.</li>
+</ul>
+
+<p>This process is called carrying. By carrying the extra value to the next column, we preserve the actual value of the numbers.</p>
+
+<p><strong>Conclusion:</strong> The addition algorithm gives the correct sum because it adds digits according to their place values and correctly carries the extra value from one column to the next.</p>
+
+<hr>
+
+<h3>Think and Reflect – Question 1 (Page 39)</h3>
+
+<p><strong>Question (ii):</strong> How would you modify the algorithm to add two decimal fractions?</p>
+
+<p><strong>Solution:</strong></p>
+
+<p>To add two decimal fractions, we need to modify the ordinary addition algorithm slightly. Instead of aligning the rightmost digits without considering decimal points, we must first align the decimal points of both numbers.</p>
+
+<p><strong>Modified Algorithm to Add Two Decimal Fractions:</strong></p>
+
+<ol>
+<li>Write the two decimal numbers one below the other, keeping their decimal points vertically aligned.</li>
+<li>If necessary, add zeros to the right of the decimal digits so that both numbers have the same number of decimal places.</li>
+<li>Start adding the digits from the rightmost column, just as in ordinary addition.</li>
+<li>If the sum of a column is 10 or more, write the units digit and carry the remaining value to the next column.</li>
+<li>Continue adding all the columns, including the digits to the left of the decimal point.</li>
+<li>Place the decimal point in the answer directly below the aligned decimal points.</li>
+</ol>
+
+<p><strong>Example:</strong> Add 12.75 and 8.6.</p>
+
+<p>First, write the numbers with their decimal points aligned.</p>
+
+<p>12.75<br>
++ 8.60</p>
+
+<p><strong>Step 1: Add the hundredths column.</strong></p>
+
+<p>5 + 0 = 5.</p>
+
+<p><strong>Step 2: Add the tenths column.</strong></p>
+
+<p>7 + 6 = 13.</p>
+
+<p>Write 3 and carry 1 to the units column.</p>
+
+<p><strong>Step 3: Add the units column.</strong></p>
+
+<p>2 + 8 + 1 = 11.</p>
+
+<p>Write 1 and carry 1 to the tens column.</p>
+
+<p><strong>Step 4: Add the tens column.</strong></p>
+
+<p>1 + 0 + 1 = 2.</p>
+
+<p>Now place the decimal point in the answer in line with the decimal points of the given numbers.</p>
+
+<p>Therefore:</p>
+
+<p>12.75 + 8.60 = 21.35</p>
+
+<p><strong>Answer: 21.35.</strong></p>
+
+<p><strong>Conclusion:</strong> The decimal addition algorithm is almost the same as ordinary addition. The main modification is that decimal points must be aligned, and zeros can be added to make the number of decimal places equal.</p>
+
+<hr>
+
+<h3>Think and Reflect – Question 2 (Page 41)</h3>
+
+<p><strong>Question:</strong> Try to execute the algorithm to compute the divisors of 15, 135, and 775. How does the amount of work increase as the numbers grow?</p>
+
+<p><strong>Solution:</strong></p>
+
+<p>According to the algorithm given in Section 11.2.1, we start with an empty list and examine every number from 1 to n. Whenever a number divides n exactly, we add it to the list of divisors.</p>
+
+<h3>(i) Divisors of 15</h3>
+
+<p>We examine all the numbers from 1 to 15.</p>
+
+<table>
+<thead>
+<tr>
+<th>Number (j)</th>
+<th>Does it divide 15?</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>Yes</td></tr>
+<tr><td>2</td><td>No</td></tr>
+<tr><td>3</td><td>Yes</td></tr>
+<tr><td>4</td><td>No</td></tr>
+<tr><td>5</td><td>Yes</td></tr>
+<tr><td>6</td><td>No</td></tr>
+<tr><td>7</td><td>No</td></tr>
+<tr><td>8</td><td>No</td></tr>
+<tr><td>9</td><td>No</td></tr>
+<tr><td>10</td><td>No</td></tr>
+<tr><td>11</td><td>No</td></tr>
+<tr><td>12</td><td>No</td></tr>
+<tr><td>13</td><td>No</td></tr>
+<tr><td>14</td><td>No</td></tr>
+<tr><td>15</td><td>Yes</td></tr>
+</tbody>
+</table>
+
+<p>Therefore, the divisors are:</p>
+
+<p><strong>divisors(15) = [1, 3, 5, 15]</strong></p>
+
+<p>Total numbers examined = 15.</p>
+
+<hr>
+
+<h3>(ii) Divisors of 135</h3>
+
+<p>We examine all the numbers from 1 to 135 and select those that divide 135 exactly.</p>
+
+<p>Some examples of the divisibility checks are:</p>
+
+<p>135 ÷ 1 = 135</p>
+<p>135 ÷ 2 leaves a remainder.</p>
+<p>135 ÷ 3 = 45</p>
+<p>135 ÷ 5 = 27</p>
+<p>135 ÷ 9 = 15</p>
+<p>135 ÷ 15 = 9</p>
+<p>135 ÷ 27 = 5</p>
+<p>135 ÷ 45 = 3</p>
+<p>135 ÷ 135 = 1</p>
+
+<p>Therefore, the divisors are:</p>
+
+<p><strong>divisors(135) = [1, 3, 5, 9, 15, 27, 45, 135]</strong></p>
+
+<p>Total numbers examined = 135.</p>
+
+<hr>
+
+<h3>(iii) Divisors of 775</h3>
+
+<p>We examine all the numbers from 1 to 775 and select those that divide 775 exactly.</p>
+
+<p>We can use the prime factorisation to help identify the divisors.</p>
+
+<p>775 = 5 × 155</p>
+
+<p>= 5 × 5 × 31</p>
+
+<p>= 5<sup>2</sup> × 31</p>
+
+<p>Since 5 and 31 are prime numbers, the divisors can be formed by taking the possible powers of these prime factors.</p>
+
+<p>The divisors are:</p>
+
+<p>1, 5, 25, 31, 155, 775.</p>
+
+<p>Therefore:</p>
+
+<p><strong>divisors(775) = [1, 5, 25, 31, 155, 775]</strong></p>
+
+<p>Total numbers examined = 775.</p>
+
+<hr>
+
+<h3>Comparison of the Three Results</h3>
+
+<table>
+<thead>
+<tr>
+<th>Number (n)</th>
+<th>Divisors</th>
+<th>Numbers Examined</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15</td>
+<td>1, 3, 5, 15</td>
+<td>15</td>
+</tr>
+<tr>
+<td>135</td>
+<td>1, 3, 5, 9, 15, 27, 45, 135</td>
+<td>135</td>
+</tr>
+<tr>
+<td>775</td>
+<td>1, 5, 25, 31, 155, 775</td>
+<td>775</td>
+</tr>
+</tbody>
+</table>
+
+<h3>How Does the Amount of Work Increase?</h3>
+
+<p>In this algorithm, we examine every integer from 1 to n to find the divisors of n.</p>
+
+<p>Therefore, the number of divisibility checks is equal to n.</p>
+
+<p>For example:</p>
+
+<ul>
+<li>To find the divisors of 15, we perform 15 checks.</li>
+<li>To find the divisors of 135, we perform 135 checks.</li>
+<li>To find the divisors of 775, we perform 775 checks.</li>
+</ul>
+
+<p>When the number increases from 15 to 135, the amount of work increases 9 times.</p>
+
+<p>When the number increases from 135 to 775, the amount of work increases by approximately 5.74 times.</p>
+
+<p>Similarly, if the number becomes 10 times larger, the number of checks also becomes 10 times larger.</p>
+
+<p><strong>Conclusion:</strong> The amount of work required by this algorithm increases directly with the value of n. Therefore, as the number becomes larger, the algorithm requires more time and computational effort.</p>
+
+<p>This shows why improving an algorithm is important. In the later part of this chapter, we learn how to make the process more efficient by examining divisor pairs and reducing unnecessary calculations.</p>
+
+</section>
+
+<section id="solutions"><h2>Exercise Solutions — Chapter 11</h2><h3>Exercise Set 11.1 — Addition algorithms</h3>
+<div class="solution"><h3>Question 1 — Add two 4-digit numbers using the steps we have written down.
+Make sure you follow the steps precisely; do not perform any
+action that is not explicitly mentioned. Are you able to obtain the
+correct result?</h3>
+<p>Let us consider the following two 4-digit numbers:</p>
+
+<p>1234 + 5676</p>
+
+<p>Write the numbers one below the other, keeping their digits aligned from right to left.</p>
+
+<p>
+  1234<br>
++ 5676
+</p>
+
+<p><strong>Step 1: Add the rightmost digits (units column).</strong></p>
+
+<p>4 + 6 = 10</p>
+
+<p>According to the given algorithm:</p>
+
+<ul>
+<li>If the sum is less than 10, write the sum directly below the digits and set carry to 0.</li>
+<li>If the sum is more than 10, write the units digit and set carry to 1.</li>
+</ul>
+
+<p>However, the sum is exactly 10. Neither of the two conditions explicitly covers this situation.</p>
+
+<p>Therefore, we cannot proceed further by following the given instructions precisely.</p>
+
+<h3>Correct Addition (For Comparison)</h3>
+
+<p>If we modify the algorithm to include the missing case, the addition can be completed as follows:</p>
+
+<p>Units: 4 + 6 = 10. Write 0 and carry 1.</p>
+
+<p>Tens: 3 + 7 + 1 = 11. Write 1 and carry 1.</p>
+
+<p>Hundreds: 2 + 6 + 1 = 9. Write 9 and carry 0.</p>
+
+<p>Thousands: 1 + 5 = 6. Write 6.</p>
+
+<p>Therefore:</p>
+
+<p>
+  1234<br>
++ 5676<br>
+------<br>
+  6910
+</p>
+
+<p><strong>Answer: 6910.</strong></p>
+
+<h3>Conclusion</h3>
+
+<p>No, we cannot always obtain the correct result by following the given algorithm precisely because it does not specify what to do when the sum of two digits is exactly 10.</p>
+
+<p>To make the algorithm complete, Step 2 and Step 3 should be modified as follows:</p>
+
+<ul>
+<li>If the sum is less than 10, write the sum directly below the digits and set carry to 0.</li>
+<li>If the sum is equal to or greater than 10, write the units digit of the sum and set carry to 1.</li>
+</ul>
+
+<p>This modification ensures that the addition algorithm works correctly for all possible digit combinations.</p>
+
+
+</div>
+<div class="solution"><h3>Question 2 — What happens if you add a 5-digit number to a 3-digit number. Do
+our steps handle this situation correctly?</h3><p>Let us consider the addition of the following numbers:</p>
+
+<p><strong>12345 + 678</strong></p>
+
+<p><strong>Step 1: Align the numbers from right to left.</strong></p>
+
+<p>
+  12345<br>
++ 00678
+</p>
+
+<p><strong>Step 2: Add the units column.</strong></p>
+
+<p>5 + 8 = 13</p>
+
+<p>Write 3 and carry 1.</p>
+
+<p><strong>Step 3: Add the tens column along with the carry.</strong></p>
+
+<p>4 + 7 + 1 = 12</p>
+
+<p>Write 2 and carry 1.</p>
+
+<p><strong>Step 4: Add the hundreds column along with the carry.</strong></p>
+
+<p>3 + 6 + 1 = 10</p>
+
+<p>Write 0 and carry 1.</p>
+
+<p><strong>Step 5: Move to the thousands column.</strong></p>
+
+<p>Now, the first number has the digit 2, but the second number has no digit in this column.</p>
+
+<p>The given algorithm does not explicitly explain what we should do when one number has no digit in a particular column. It only instructs us to add the two digits and the current carry.</p>
+
+<p>Therefore, we cannot continue by following the given instructions precisely.</p>
+
+<h3>Correct Addition (For Comparison)</h3>
+
+<p>To make the addition possible, we can treat the missing digits of the shorter number as zeros.</p>
+
+<p>Thus, the addition becomes:</p>
+
+<p>
+  12345<br>
++ 00678<br>
+------<br>
+  13023
+</p>
+
+<p>Continuing the calculation:</p>
+
+<ul>
+<li>Thousands column: 2 + 0 + 1 = 3.</li>
+<li>Ten-thousands column: 1 + 0 = 1.</li>
+</ul>
+
+<p>Therefore:</p>
+
+<p><strong>12345 + 678 = 13023.</strong></p>
+
+<h3>Conclusion</h3>
+
+<p>No, the given steps do not completely handle the addition of a 5-digit number and a 3-digit number. The algorithm does not explicitly explain how to handle columns where one of the numbers has no digit.</p>
+
+<p>To make the algorithm work correctly, we should treat missing digits as zeros and continue adding all the columns of the longer number, including the final carry if any.</p>
+
+<p>Thus, the algorithm needs a small modification to handle numbers having different numbers of digits.</p>
+
+</div>
+<div class="solution"><h3>Question 3 — Why is it important to align the columns from right to left?</h3><p>It is important to align the columns from right to left because our number system is based on place values. In the Indian number system, the rightmost digit represents units, the next digit represents tens, the third digit represents hundreds, and so on.</p>
+
+<p>When we align numbers from right to left, we ensure that digits having the same place value are added together. This helps us perform addition correctly and apply the carry to the next appropriate column.</p>
+
+<p><strong>Example:</strong> Add 345 and 28.</p>
+
+<p>We arrange the numbers as follows:</p>
+
+<p>
+&nbsp;&nbsp;345<br>
++&nbsp;&nbsp;28<br>
+<hr>
+</p>
+
+<p>Here, the digits are aligned according to their place values:</p>
+
+<ul>
+<li>Units column: 5 + 8 = 13.</li>
+<li>Tens column: 4 + 2 + 1 = 7.</li>
+<li>Hundreds column: 3.</li>
+</ul>
+
+<p>Therefore:</p>
+
+<p>
+&nbsp;&nbsp;345<br>
++&nbsp;&nbsp;028<br>
+<hr>
+&nbsp;&nbsp;373
+</p>
+
+<p><strong>Conclusion:</strong> Aligning the columns from right to left ensures that units are added to units, tens to tens, hundreds to hundreds, and so on. Without proper alignment, digits having different place values may be added together, resulting in an incorrect answer.</p>
+
+<p>Hence, right-to-left alignment is essential for obtaining the correct sum.</p></div>
+
+<div class="solution"><h3>Question 4 — In Step 3, why cannot the value of carry be more than 1?</h3><p>In the Indian base-ten number system, each digit can have a maximum value of 9. In Step 3 of the addition algorithm, we add two digits along with the carry received from the previous column.</p>
+
+<p>The carry from the previous column can only be 0 or 1. Therefore, the maximum possible sum is:</p>
+
+<p>9 + 9 + 1 = 19</p>
+
+<p>Since 19 is less than 20, the sum can produce a carry of only 1 to the next column.</p>
+
+<p><strong>Example:</strong></p>
+
+<p>Consider the addition of 89 and 99.</p>
+
+<p>
+&nbsp;&nbsp;89<br>
++ 99<br>
+<hr>
+</p>
+
+<p><strong>Step 1: Add the units digits.</strong></p>
+
+<p>9 + 9 = 18</p>
+
+<p>Write 8 and carry 1 to the tens column.</p>
+
+<p><strong>Step 2: Add the tens digits along with the carry.</strong></p>
+
+<p>8 + 9 + 1 = 18</p>
+
+<p>Again, write 8 and carry 1 to the next column.</p>
+
+<p>Thus, the result is:</p>
+
+<p>
+&nbsp;&nbsp;89<br>
++ 99<br>
+<hr>
+&nbsp;188
+</p>
+
+<p><strong>Conclusion:</strong> Since the maximum possible sum of two digits and an incoming carry is 9 + 9 + 1 = 19, the carry can never be greater than 1. Therefore, in the addition algorithm, the value of carry can only be 0 or 1.</p>
+
+</div>
+
+
+
+<div class="solution"><h3>Question 5 — What happens if we do not include the fifth step in the algorithm
+above? Give examples where the algorithm will work correctly
+and where it will fail to work.</h3><p>The fifth step of the addition algorithm instructs us to write 1 to the left of the bottom row if the final carry is 1.</p>
+
+<p>If we do not include this step, the final carry will be ignored. As a result, the answer may be incorrect whenever a carry is generated in the leftmost column.</p>
+
+<h3>Example 1: When the Algorithm Works Correctly</h3>
+
+<p>Consider the addition of 234 and 125.</p>
+
+<p>
+&nbsp;&nbsp;234<br>
++ 125
+</p>
+
+<p><strong>Step 1: Add the units column.</strong></p>
+
+<p>4 + 5 = 9. Write 9 and carry 0.</p>
+
+<p><strong>Step 2: Add the tens column.</strong></p>
+
+<p>3 + 2 + 0 = 5. Write 5 and carry 0.</p>
+
+<p><strong>Step 3: Add the hundreds column.</strong></p>
+
+<p>2 + 1 + 0 = 3. Write 3 and carry 0.</p>
+
+<p>There is no final carry to be written. Therefore, even if the fifth step is omitted, the answer remains correct.</p>
+
+<p>
+&nbsp;&nbsp;234<br>
++ 125<br>
+<hr>
+&nbsp;&nbsp;359
+</p>
+
+<p><strong>Answer: 359.</strong></p>
+
+<h3>Example 2: When the Algorithm Fails</h3>
+
+<p>Consider the addition of 678 and 589.</p>
+
+<p>
+&nbsp;&nbsp;678<br>
++ 589
+</p>
+
+<p><strong>Step 1: Add the units column.</strong></p>
+
+<p>8 + 9 = 17. Write 7 and carry 1.</p>
+
+<p><strong>Step 2: Add the tens column.</strong></p>
+
+<p>7 + 8 + 1 = 16. Write 6 and carry 1.</p>
+
+<p><strong>Step 3: Add the hundreds column.</strong></p>
+
+<p>6 + 5 + 1 = 12. Write 2 and carry 1.</p>
+
+<p>Now, the final carry is 1.</p>
+
+<p>If we omit the fifth step, we will not write this final carry to the left of the bottom row.</p>
+
+<p>Thus, we obtain:</p>
+
+<p><strong>Incorrect result = 267.</strong></p>
+
+<p>However, the correct addition is:</p>
+
+<p>
+&nbsp;&nbsp;678<br>
++ 589<br>
+<hr>
+&nbsp;1267
+</p>
+
+<p><strong>Correct answer: 1267.</strong></p>
+
+<h3>Conclusion</h3>
+
+<p>The fifth step is necessary whenever a carry remains after adding the leftmost column.</p>
+
+<ul>
+<li><strong>Algorithm works correctly:</strong> When there is no final carry, as in 234 + 125 = 359.</li>
+<li><strong>Algorithm fails:</strong> When a final carry is generated but is not written, as in 678 + 589 = 1267.</li>
+</ul>
+
+<p>Therefore, the fifth step must be included in the addition algorithm to ensure that the final carry is not lost and the correct sum is obtained.</p>
+
+</div>
+<h3>Exercise Set 11.2</h3>
+<div class="solution"><h3>Question:1 — Suppose List 1 and List 2 are two lists of numbers in increasing
+order. <br>
+(i) Write an algorithm to find elements in List 1 that are not
+present in List 2. <br>
+(ii) Write an algorithm to find elements in List 2 that are not
+present in List 1.</h3><p>We need to examine each element of List 1 and check whether it is present in List 2. If an element is not found in List 2, we add it to a new list called result.</p>
+
+<p><strong>Algorithm:</strong></p>
+
+<ol>
+<li>Start with an empty list called result.</li>
+<li>Take each element x from List 1, one by one.</li>
+<li>Check whether x is present in List 2.</li>
+<li>If x is not present in List 2, add x to result.</li>
+<li>Repeat these steps until all elements of List 1 have been checked.</li>
+<li>Report the result list.</li>
+</ol>
+
+<p><strong>Example:</strong></p>
+
+<p>Let:</p>
+
+<p>List 1 = [1, 2, 3, 4, 5, 6]</p>
+
+<p>List 2 = [2, 4, 6, 8, 10]</p>
+
+<p>Now, compare each element of List 1 with List 2.</p>
+
+<table>
+<thead>
+<tr>
+<th>Element of List 1</th>
+<th>Present in List 2?</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>No</td></tr>
+<tr><td>2</td><td>Yes</td></tr>
+<tr><td>3</td><td>No</td></tr>
+<tr><td>4</td><td>Yes</td></tr>
+<tr><td>5</td><td>No</td></tr>
+<tr><td>6</td><td>Yes</td></tr>
+</tbody>
+</table>
+
+<p>The elements that are not present in List 2 are 1, 3 and 5.</p>
+
+<p><strong>Answer:</strong> Result = [1, 3, 5]</p>
+
+<hr>
+
+<h3>(ii) Write an algorithm to find elements in List 2 that are not present in List 1.</h3>
+
+<p><strong>Solution:</strong></p>
+
+<p>This time, we examine each element of List 2 and check whether it is present in List 1. If an element is not found in List 1, we add it to a new list called result.</p>
+
+<p><strong>Algorithm:</strong></p>
+
+<ol>
+<li>Start with an empty list called result.</li>
+<li>Take each element x from List 2, one by one.</li>
+<li>Check whether x is present in List 1.</li>
+<li>If x is not present in List 1, add x to result.</li>
+<li>Repeat these steps until all elements of List 2 have been checked.</li>
+<li>Report the result list.</li>
+</ol>
+
+<p><strong>Example:</strong></p>
+
+<p>Let:</p>
+
+<p>List 1 = [1, 2, 3, 4, 5, 6]</p>
+
+<p>List 2 = [2, 4, 6, 8, 10]</p>
+
+<p>Now, compare each element of List 2 with List 1.</p>
+
+<table>
+<thead>
+<tr>
+<th>Element of List 2</th>
+<th>Present in List 1?</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>2</td><td>Yes</td></tr>
+<tr><td>4</td><td>Yes</td></tr>
+<tr><td>6</td><td>Yes</td></tr>
+<tr><td>8</td><td>No</td></tr>
+<tr><td>10</td><td>No</td></tr>
+</tbody>
+</table>
+
+<p>The elements that are not present in List 1 are 8 and 10.</p>
+
+<p><strong>Answer:</strong> Result = [8, 10]</p>
+
+<hr>
+
+<h3>Conclusion</h3>
+
+<p>In both algorithms, we examine the elements of one list and check whether they are present in the other list.</p>
+
+<ul>
+<li>In part (i), we find the elements of List 1 that are absent from List 2.</li>
+<li>In part (ii), we find the elements of List 2 that are absent from List 1.</li>
+</ul>
+
+<p>Since both lists are arranged in increasing order, their elements can also be compared systematically. The resulting lists will retain increasing order.</p>
+
+</div>
+<div class="solution"><h3>Question:2 — Describe an algorithm to compute the least common multiple
+(lcm) of two numbers.</h3><p>The Least Common Multiple (LCM) of two positive numbers is the smallest positive number that is exactly divisible by both numbers.</p>
+
+<p>We can calculate the LCM by finding the multiples of the two numbers and identifying their smallest common multiple.</p>
+
+<h3>Algorithm to Find LCM(m, n)</h3>
+
+<ol>
+<li>Start with an empty list called common-multiples.</li>
+<li>Calculate the multiples of m and n.</li>
+<li>Examine the multiples of m one by one, starting from m.</li>
+<li>For each multiple x of m, check whether x is also divisible by n.</li>
+<li>If x is divisible by n, add it to common-multiples.</li>
+<li>Continue until the first common multiple is found.</li>
+<li>Report the first common multiple as LCM(m, n) and stop.</li>
+</ol>
+
+<h3>Example: Find the LCM of 6 and 8.</h3>
+
+<p>Let m = 6 and n = 8.</p>
+
+<p><strong>Step 1: Write the multiples of 6.</strong></p>
+
+<p>Multiples of 6 = 6, 12, 18, 24, 30, 36, 42, 48, ...</p>
+
+<p><strong>Step 2: Check which multiples of 6 are also divisible by 8.</strong></p>
+
+<table>
+<thead>
+<tr>
+<th>Multiple of 6</th>
+<th>Divisible by 8?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td>No</td>
+</tr>
+<tr>
+<td>12</td>
+<td>No</td>
+</tr>
+<tr>
+<td>18</td>
+<td>No</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+
+<p>The first common multiple is 24.</p>
+
+<p>Therefore:</p>
+
+<p><strong>LCM(6, 8) = 24.</strong></p>
+
+<h3>Conclusion</h3>
+
+<p>To calculate the LCM of two positive numbers, we can generate the multiples of one number and check which of them are exactly divisible by the other number. The first common multiple obtained is the least common multiple.</p>
+
+<p>This algorithm works because multiples are examined in increasing order. Therefore, the first common multiple must be the smallest positive common multiple.</p>
+
+</div>
+<h3>Exercise Set 11.3</h3>
+<div class="solution"><h3>Question-1: How would our original algorithm change if we computed the
+divisors of n by examining the numbers from 1 to n in reverse
+order, from n down to 1?
+</h3><p>If we compute the divisors of n by examining the numbers in reverse order, from n down to 1, the algorithm will change as follows:</p>
+
+<ol>
+  <li>Start with an empty list called divisors.</li>
+  <li>Set j = n.</li>
+  <li>Check whether j divides n exactly. If it does, add j to the divisors list.</li>
+  <li>Decrease j by 1.</li>
+  <li>Repeat steps 3 and 4 until j becomes 0.</li>
+  <li>The divisors list will contain all the divisors of n in descending order.</li>
+</ol>
+
+<p><strong>Example:</strong> Let n = 12.</p>
+
+<p>Divisors(12) = [12, 6, 4, 3, 2, 1]</p>
+
+<p><strong>Conclusion:</strong> The algorithm will still find all the divisors correctly, but their order will be reversed compared with the original algorithm.</p>
+</div>
+<div class="solution"><h3>Question-2: — What about the last algorithm described above? What happens
+when we look at common divisors starting from min(m, n) and
+work backwards to 1?</h3><p>List the positive multiples of each number in increasing order and find the first common one. For 4 and 6, the lists begin [4,8,12,16,…] and [6,12,18,…]; the first common multiple is <strong>12</strong>, so lcm(4,6)=12.</p></div>
 <h3>End-of-Chapter Exercises</h3>
 <div class="solution"><h3>Question 1 — Use Euclid’s algorithm</h3><p>(i) 825 = 375×2 + 75; 375 = 75×5 + 0. Hence <strong>gcd(375,825)=75</strong>.</p><p>(ii) 81000 = 51000×1 + 30000; 51000 = 30000×1 + 21000; 30000 = 21000×1 + 9000; 21000 = 9000×2 + 3000; 9000 = 3000×3 + 0. Hence <strong>gcd(51000,81000)=3000</strong>.</p><p>(iii) Repeated division ends with 3 = 2×1 + 1 and 2 = 1×2 + 0, so <strong>gcd(1789287,237656)=1</strong>.</p><p>(iv) 2587392 = 157656×16 + 64896; 157656 = 64896×2 + 27864; 64896 = 27864×2 + 9168; 27864 = 9168×3 + 360; 9168 = 360×25 + 168; 360 = 168×2 + 24; 168 = 24×7 + 0. Thus <strong>gcd(2587392,157656)=24</strong>.</p></div>
 <div class="solution"><h3>Question 2 — Why the remainder keeps the same common divisors</h3><p>Write m = qn + r, where r = m mod n. If d divides both m and n, it divides r = m − qn. Conversely, if d divides n and r, it divides m = qn + r. Thus d is a common divisor of m,n exactly when it is a common divisor of n,r, so gcd(m,n)=gcd(n,r).</p></div></section><section id="revision"><h2>One Minute Revision</h2><ul><li>An algorithm must be unambiguous and must stop after finitely many steps.</li>
