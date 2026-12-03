@@ -107,6 +107,43 @@
       body.chapter-page main section{padding:15px;}
       body.chapter-page main h2{font-size:1.25rem;}
     }
+  
+    /* Responsive tables: keep wide tables inside the chapter content on phones. */
+    body.chapter-page main table {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      border-collapse: collapse;
+    }
+    body.chapter-page main table th,
+    body.chapter-page main table td {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    body.chapter-page main {
+      min-width: 0;
+      max-width: 100%;
+    }
+    @media (max-width: 768px) {
+      body.chapter-page .wrapper,
+      body.chapter-page .grid,
+      body.chapter-page main,
+      body.chapter-page main section {
+        min-width: 0;
+        max-width: 100%;
+      }
+      body.chapter-page main table {
+        font-size: 0.9rem;
+      }
+      body.chapter-page main table th,
+      body.chapter-page main table td {
+        padding: 8px 9px;
+      }
+    }
+
   </style>
 </head>
 
