@@ -109,6 +109,14 @@ th,td{border:1px solid #ccc;padding:8px}
 
 
 </style>
+
+<style id="ganita-part1-responsive-tables">
+/* Ganita Manjari Part 1: keep wide tables scrollable on small screens. */
+.table-responsive { display:block; width:100%; max-width:100%; margin:18px 0; overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; scrollbar-width:thin; }
+.table-responsive > table { display:table; width:max-content; min-width:100%; max-width:none; margin:0; border-collapse:collapse; }
+main table { max-width:100%; border-collapse:collapse; }
+@media (max-width:768px) { .table-responsive > table { min-width:560px; } .table-responsive th,.table-responsive td { white-space:normal; overflow-wrap:anywhere; } }
+</style>
 </head>
 <body class="solution-page">
 <div id="header"></div>
@@ -150,7 +158,7 @@ each event its ranking. <br> <br>(i) The next Monday will come after Sunday.
 
 <p><strong>Reason:</strong> The days of the week always follow the same order. Monday always comes after Sunday.</p>
 
-<table border="1" cellpadding="8">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8">
 <tr>
 <th>Probability</th>
 <th>Label</th>
@@ -159,7 +167,7 @@ each event its ranking. <br> <br>(i) The next Monday will come after Sunday.
 <td>1</td>
 <td>Certain</td>
 </tr>
-</table>
+</table></div>
 </div>
 
 <br>
@@ -172,7 +180,7 @@ each event its ranking. <br> <br>(i) The next Monday will come after Sunday.
 
 <p><strong>Reason:</strong> Mumbai has a tropical coastal climate. July is the monsoon season, and snowfall does not occur there.</p>
 
-<table border="1" cellpadding="8">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8">
 <tr>
 <th>Probability</th>
 <th>Label</th>
@@ -181,7 +189,7 @@ each event its ranking. <br> <br>(i) The next Monday will come after Sunday.
 <td>0</td>
 <td>Impossible</td>
 </tr>
-</table>
+</table></div>
 </div>
 
 <br>
@@ -194,7 +202,7 @@ each event its ranking. <br> <br>(i) The next Monday will come after Sunday.
 
 <p><strong>Reason:</strong> Under normal circumstances, an elephant cannot enter a classroom. Therefore, the event is considered impossible.</p>
 
-<table border="1" cellpadding="8">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8">
 <tr>
 <th>Probability</th>
 <th>Label</th>
@@ -203,7 +211,7 @@ each event its ranking. <br> <br>(i) The next Monday will come after Sunday.
 <td>0</td>
 <td>Impossible</td>
 </tr>
-</table>
+</table></div>
 </div>
 
 <br>
@@ -216,7 +224,7 @@ each event its ranking. <br> <br>(i) The next Monday will come after Sunday.
 
 <p><strong>Reason:</strong> Students usually meet and greet their friends at school. Although it is not guaranteed, it is very likely to happen.</p>
 
-<table border="1" cellpadding="8">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8">
 <tr>
 <th>Probability</th>
 <th>Label</th>
@@ -225,7 +233,7 @@ each event its ranking. <br> <br>(i) The next Monday will come after Sunday.
 <td>0.8</td>
 <td>More Likely</td>
 </tr>
-</table>
+</table></div>
 </div>
 
 </div>
