@@ -108,24 +108,38 @@
       body.chapter-page main h2{font-size:1.25rem;}
     }
   
-    /* Responsive tables: keep wide tables inside the chapter content on phones. */
-    body.chapter-page main table {
+    /* Mobile-friendly tables: scroll the wrapper, not the table itself. */
+    body.chapter-page main {
+      min-width: 0;
+      max-width: 100%;
+    }
+    body.chapter-page main .table-responsive {
       display: block;
       width: 100%;
       max-width: 100%;
+      margin: 18px 0;
       overflow-x: auto;
       overflow-y: hidden;
       -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      scrollbar-width: thin;
+    }
+    body.chapter-page main .table-responsive > table {
+      display: table;
+      width: max-content;
+      min-width: 100%;
+      max-width: none;
+      margin: 0;
+      border-collapse: collapse;
+    }
+    body.chapter-page main table {
+      max-width: 100%;
       border-collapse: collapse;
     }
     body.chapter-page main table th,
     body.chapter-page main table td {
       white-space: normal;
       overflow-wrap: anywhere;
-    }
-    body.chapter-page main {
-      min-width: 0;
-      max-width: 100%;
     }
     @media (max-width: 768px) {
       body.chapter-page .wrapper,
@@ -134,6 +148,9 @@
       body.chapter-page main section {
         min-width: 0;
         max-width: 100%;
+      }
+      body.chapter-page main .table-responsive > table {
+        min-width: 560px;
       }
       body.chapter-page main table {
         font-size: 0.9rem;
@@ -184,7 +201,7 @@
 
       <section id="concepts">
         <h2>Important Concepts</h2>
-        <table class="concept-table">
+        <div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table class="concept-table">
           <tr><th>Term</th><th>Meaning</th></tr>
           <tr><td><strong>Proposition</strong></td><td>A statement that has a definite truth value: it is either true or false.</td></tr>
           <tr><td><strong>Converse</strong></td><td>If the proposition is “If P, then Q”, its converse is “If Q, then P”.</td></tr>
@@ -192,7 +209,7 @@
           <tr><td><strong>Justification</strong></td><td>A logical argument that explains why a true statement holds.</td></tr>
           <tr><td><strong>Necessary condition</strong></td><td>A condition that must hold whenever the conclusion or property is present.</td></tr>
           <tr><td><strong>Sufficient condition</strong></td><td>A condition that guarantees the conclusion or property.</td></tr>
-        </table>
+        </table></div>
 
         <h3>Example of a Proposition and its Converse</h3>
         <p><strong>Proposition:</strong> If a number is divisible by 6, then it is divisible by 3.</p>
