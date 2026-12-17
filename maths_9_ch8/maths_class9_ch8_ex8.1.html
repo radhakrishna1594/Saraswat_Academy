@@ -108,6 +108,14 @@ th,td{border:1px solid #ccc;padding:8px}
 
 
 </style>
+
+<style id="ganita-part1-responsive-tables">
+/* Ganita Manjari Part 1: keep wide tables scrollable on small screens. */
+.table-responsive { display:block; width:100%; max-width:100%; margin:18px 0; overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; scrollbar-width:thin; }
+.table-responsive > table { display:table; width:max-content; min-width:100%; max-width:none; margin:0; border-collapse:collapse; }
+main table { max-width:100%; border-collapse:collapse; }
+@media (max-width:768px) { .table-responsive > table { min-width:560px; } .table-responsive th,.table-responsive td { white-space:normal; overflow-wrap:anywhere; } }
+</style>
 </head>
 
 <body class="solution-page">
@@ -141,7 +149,7 @@ by (i) tn = 3n – 4, (ii) tn = 2 – 5n, and (iii) tn = n2
 
 <p>Substituting n = 1, 2, 3, 4, 5:</p>
 
-<table border="1" cellpadding="8">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8">
 <tr>
 <th>n</th>
 <th>t<sub>n</sub> = 3n − 4</th>
@@ -166,7 +174,7 @@ by (i) tn = 3n – 4, (ii) tn = 2 – 5n, and (iii) tn = n2
 <td>5</td>
 <td>3(5) − 4 = 11</td>
 </tr>
-</table>
+</table></div>
 </div>
 
 <p><strong>First Five Terms:</strong> −1, 2, 5, 8, 11</p>
@@ -175,7 +183,7 @@ by (i) tn = 3n – 4, (ii) tn = 2 – 5n, and (iii) tn = n2
 
 <h3>(ii) t<sub>n</sub> = 2 − 5n</h3>
 
-<table border="1" cellpadding="8">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8">
 <tr>
 <th>n</th>
 <th>t<sub>n</sub> = 2 − 5n</th>
@@ -200,7 +208,7 @@ by (i) tn = 3n – 4, (ii) tn = 2 – 5n, and (iii) tn = n2
 <td>5</td>
 <td>2 − 25 = −23</td>
 </tr>
-</table>
+</table></div>
 </div>
 
 <p><strong>First Five Terms:</strong> −3, −8, −13, −18, −23</p>
@@ -209,7 +217,7 @@ by (i) tn = 3n – 4, (ii) tn = 2 – 5n, and (iii) tn = n2
 
 <h3>(iii) t<sub>n</sub> = n<sup>2</sup> − 2n + 3</h3>
 
-<table border="1" cellpadding="8">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8">
 <tr>
 <th>n</th>
 <th>t<sub>n</sub> = n<sup>2</sup> − 2n + 3</th>
@@ -234,7 +242,7 @@ by (i) tn = 3n – 4, (ii) tn = 2 – 5n, and (iii) tn = n2
 <td>5</td>
 <td>5<sup>2</sup> − 2(5) + 3 = 18</td>
 </tr>
-</table>
+</table></div>
 </div>
 
 <p><strong>First Five Terms:</strong> 2, 3, 6, 11, 18</p>
@@ -388,7 +396,7 @@ t<sub>n+1</sub> = t<sub>n</sub> + 3
 
 <h3>First Five Terms</h3>
 
-<table border="1" cellpadding="8">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8">
 <tr>
 <th>Term</th>
 <th>Value</th>
@@ -413,7 +421,7 @@ t<sub>n+1</sub> = t<sub>n</sub> + 3
 <td>t<sub>5</sub></td>
 <td>7</td>
 </tr>
-</table>
+</table></div>
 </div>
 
 <p><strong>First Five Terms:</strong> −5, −2, 1, 4, 7</p>
@@ -479,7 +487,7 @@ T<sub>n</sub> = T<sub>n−1</sub> + T<sub>n−2</sub> + T<sub>n−3</sub>
 for n ≥ 4
 </p>
 
-<table border="1" cellpadding="8">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8">
 <tr>
 <th>Term</th>
 <th>Calculation</th>
@@ -516,7 +524,7 @@ for n ≥ 4
 <td>81</td>
 </tr>
 
-</table>
+</table></div>
 </div>
 
 <p><strong>Answers:</strong></p>
