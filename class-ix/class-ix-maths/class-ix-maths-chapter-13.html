@@ -108,24 +108,38 @@
       body.chapter-page main h2{font-size:1.25rem;}
     }
   
-    /* Responsive tables: keep wide tables inside the chapter content on phones. */
-    body.chapter-page main table {
+    /* Mobile-friendly tables: scroll the wrapper, not the table itself. */
+    body.chapter-page main {
+      min-width: 0;
+      max-width: 100%;
+    }
+    body.chapter-page main .table-responsive {
       display: block;
       width: 100%;
       max-width: 100%;
+      margin: 18px 0;
       overflow-x: auto;
       overflow-y: hidden;
       -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      scrollbar-width: thin;
+    }
+    body.chapter-page main .table-responsive > table {
+      display: table;
+      width: max-content;
+      min-width: 100%;
+      max-width: none;
+      margin: 0;
+      border-collapse: collapse;
+    }
+    body.chapter-page main table {
+      max-width: 100%;
       border-collapse: collapse;
     }
     body.chapter-page main table th,
     body.chapter-page main table td {
       white-space: normal;
       overflow-wrap: anywhere;
-    }
-    body.chapter-page main {
-      min-width: 0;
-      max-width: 100%;
     }
     @media (max-width: 768px) {
       body.chapter-page .wrapper,
@@ -134,6 +148,9 @@
       body.chapter-page main section {
         min-width: 0;
         max-width: 100%;
+      }
+      body.chapter-page main .table-responsive > table {
+        min-width: 560px;
       }
       body.chapter-page main table {
         font-size: 0.9rem;
@@ -147,11 +164,11 @@
   </style>
 </head>
 
-<body class="chapter-page"><div id="header"></div><div class="wrapper"><div class="hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/index.html">Home</a><span class="separator">›</span><a href="/link_page/maths_link_all_classes.html">Mathematics</a><span class="separator">›</span><a href="/link_page/chapters.html">Class 9 Mathematics</a><span class="separator">›</span><span class="current">Chapter 13</span></nav><h1>Class 9 Mathematics NCERT Ganita Manjari Chapter 13<br>Two Variables, One Line</h1></div><div class="grid"><aside><h2>Quick Navigation</h2><ul><li><a href="#overview">Chapter Overview</a></li><li><a href="#concepts">Important Concepts</a></li><li><a href="#solutions">Exercise Solutions</a></li><li><a href="#revision">One Minute Revision</a></li><li><a href="#faq">FAQs</a></li></ul></aside><main><section id="overview"><h2>Chapter Overview</h2><p>Chapter 13 links a linear equation in two variables to all the points on a straight line. The chapter uses tables, coordinate graphs, slope, intercepts and pairs of equations to model everyday situations.</p><p>These worked solutions show the mathematical reasoning behind selected exercise questions and end-of-chapter problems.</p><p><strong></p></section><section id="concepts"><h2>Important Concepts</h2><table class="concept-table"><thead><tr><th>Concept</th><th>Explanation</th></tr></thead><tbody><tr><td><strong>Linear equation in two variables</strong></td><td>An equation of the form ax + by + c = 0, where a and b are not both zero.</td></tr>
+<body class="chapter-page"><div id="header"></div><div class="wrapper"><div class="hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/index.html">Home</a><span class="separator">›</span><a href="/link_page/maths_link_all_classes.html">Mathematics</a><span class="separator">›</span><a href="/link_page/chapters.html">Class 9 Mathematics</a><span class="separator">›</span><span class="current">Chapter 13</span></nav><h1>Class 9 Mathematics NCERT Ganita Manjari Chapter 13<br>Two Variables, One Line</h1></div><div class="grid"><aside><h2>Quick Navigation</h2><ul><li><a href="#overview">Chapter Overview</a></li><li><a href="#concepts">Important Concepts</a></li><li><a href="#solutions">Exercise Solutions</a></li><li><a href="#revision">One Minute Revision</a></li><li><a href="#faq">FAQs</a></li></ul></aside><main><section id="overview"><h2>Chapter Overview</h2><p>Chapter 13 links a linear equation in two variables to all the points on a straight line. The chapter uses tables, coordinate graphs, slope, intercepts and pairs of equations to model everyday situations.</p><p>These worked solutions show the mathematical reasoning behind selected exercise questions and end-of-chapter problems.</p><p><strong></p></section><section id="concepts"><h2>Important Concepts</h2><div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table class="concept-table"><thead><tr><th>Concept</th><th>Explanation</th></tr></thead><tbody><tr><td><strong>Linear equation in two variables</strong></td><td>An equation of the form ax + by + c = 0, where a and b are not both zero.</td></tr>
 <tr><td><strong>Solution</strong></td><td>An ordered pair (x,y) that makes the equation true.</td></tr>
 <tr><td><strong>Slope</strong></td><td>For two different points, slope = (change in y)/(change in x).</td></tr>
 <tr><td><strong>Y-intercept</strong></td><td>The point where the line crosses the y-axis.</td></tr>
-<tr><td><strong>System of equations</strong></td><td>Two linear equations may have one, no, or infinitely many common solutions.</td></tr></tbody></table></section><section id="solutions"><h2>Exercise Solutions — Chapter 13</h2><h3>Exercise Set 13.1 — Standard form and modelling</h3>
+<tr><td><strong>System of equations</strong></td><td>Two linear equations may have one, no, or infinitely many common solutions.</td></tr></tbody></table></div></section><section id="solutions"><h2>Exercise Solutions — Chapter 13</h2><h3>Exercise Set 13.1 — Standard form and modelling</h3>
 <div class="solution"><h3>Question 1</h3><p>For a = 3, b = 0 and c = −1/5, ax + by + c = 0 becomes <strong>3x − 1/5 = 0</strong>.</p></div>
 <div class="solution"><h3>Question 2 — Write in standard form</h3><p>(i) y − 15 = √2x ⇒ <strong>√2x − y + 15 = 0</strong>.</p><p>(ii) 3y − 2x = 0 ⇒ <strong>−2x + 3y = 0</strong>.</p><p>(iii) 5x = 3y ⇒ <strong>5x − 3y = 0</strong>.</p><p>(iv) x = 8 ⇒ <strong>x + 0y − 8 = 0</strong>.</p><p>(v) 3y = 1 ⇒ <strong>0x + 3y − 1 = 0</strong>.</p></div>
 <div class="solution"><h3>Question 3 — Representing situations</h3><p>(i) If a notebook costs twice as much as a pen, let the prices be t and p. Then <strong>t = 2p</strong>.</p><p>(ii) If two batsmen together score 176 runs and their scores are x and y, then <strong>x + y = 176</strong>.</p></div>
