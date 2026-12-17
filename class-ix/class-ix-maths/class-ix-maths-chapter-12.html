@@ -108,24 +108,38 @@
       body.chapter-page main h2{font-size:1.25rem;}
     }
   
-    /* Responsive tables: keep wide tables inside the chapter content on phones. */
-    body.chapter-page main table {
+    /* Mobile-friendly tables: scroll the wrapper, not the table itself. */
+    body.chapter-page main {
+      min-width: 0;
+      max-width: 100%;
+    }
+    body.chapter-page main .table-responsive {
       display: block;
       width: 100%;
       max-width: 100%;
+      margin: 18px 0;
       overflow-x: auto;
       overflow-y: hidden;
       -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      scrollbar-width: thin;
+    }
+    body.chapter-page main .table-responsive > table {
+      display: table;
+      width: max-content;
+      min-width: 100%;
+      max-width: none;
+      margin: 0;
+      border-collapse: collapse;
+    }
+    body.chapter-page main table {
+      max-width: 100%;
       border-collapse: collapse;
     }
     body.chapter-page main table th,
     body.chapter-page main table td {
       white-space: normal;
       overflow-wrap: anywhere;
-    }
-    body.chapter-page main {
-      min-width: 0;
-      max-width: 100%;
     }
     @media (max-width: 768px) {
       body.chapter-page .wrapper,
@@ -134,6 +148,9 @@
       body.chapter-page main section {
         min-width: 0;
         max-width: 100%;
+      }
+      body.chapter-page main .table-responsive > table {
+        min-width: 560px;
       }
       body.chapter-page main table {
         font-size: 0.9rem;
@@ -149,11 +166,11 @@
 
 <body class="chapter-page"><div id="header"></div><div class="wrapper"><div class="hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/index.html">Home</a><span class="separator">›</span><a href="/link_page/maths_link_all_classes.html">Mathematics</a><span class="separator">›</span><a href="/link_page/chapters.html">Class 9 Mathematics</a><span class="separator">›</span><span class="current">Chapter 12</span></nav><h1>Class 9 Mathematics NCERT Ganita Manjari Chapter 12<br>Quadrilaterals</h1></div><div class="grid"><aside><h2>Quick Navigation</h2><ul><li><a href="#overview">Chapter Overview</a></li><li><a href="#concepts">Important Concepts</a></li><li><a href="#solutions">Exercise Solutions</a></li><li><a href="#revision">One Minute Revision</a></li><li><a href="#faq">FAQs</a></li></ul></aside>
   
-  <main><section id="overview"><h2>Chapter Overview</h2><p>Chapter 12 introduces quadrilaterals and their properties, proves tests for parallelograms, develops the midpoint theorem and studies how shapes can tile a plane.</p><p>These worked solutions show the mathematical reasoning behind selected exercise questions and end-of-chapter problems.</p><p><strong></p></section><section id="concepts"><h2>Important Concepts</h2><table class="concept-table"><thead><tr><th>Concept</th><th>Explanation</th></tr></thead><tbody><tr><td><strong>Quadrilateral</strong></td><td>A four-sided polygon; the sum of interior angles of a simple quadrilateral is 360°.</td></tr>
+  <main><section id="overview"><h2>Chapter Overview</h2><p>Chapter 12 introduces quadrilaterals and their properties, proves tests for parallelograms, develops the midpoint theorem and studies how shapes can tile a plane.</p><p>These worked solutions show the mathematical reasoning behind selected exercise questions and end-of-chapter problems.</p><p><strong></p></section><section id="concepts"><h2>Important Concepts</h2><div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table class="concept-table"><thead><tr><th>Concept</th><th>Explanation</th></tr></thead><tbody><tr><td><strong>Quadrilateral</strong></td><td>A four-sided polygon; the sum of interior angles of a simple quadrilateral is 360°.</td></tr>
 <tr><td><strong>Parallelogram</strong></td><td>A quadrilateral whose two pairs of opposite sides are parallel.</td></tr>
 <tr><td><strong>Parallelogram tests</strong></td><td>A quadrilateral is a parallelogram if both pairs of opposite sides are equal, both pairs of opposite angles are equal, or its diagonals bisect each other.</td></tr>
 <tr><td><strong>Midpoint theorem</strong></td><td>The segment joining the midpoints of two sides of a triangle is parallel to the third side and half its length.</td></tr>
-<tr><td><strong>Tiling</strong></td><td>Covering a plane without gaps or overlaps using copies of a shape.</td></tr></tbody></table></section><section id="solutions">
+<tr><td><strong>Tiling</strong></td><td>Covering a plane without gaps or overlaps using copies of a shape.</td></tr></tbody></table></div></section><section id="solutions">
   
   <h2>Think and Reflect(page- 51)</h2>
   <h3>Can we use any given quadrilateral to tile the plane? If not, which
