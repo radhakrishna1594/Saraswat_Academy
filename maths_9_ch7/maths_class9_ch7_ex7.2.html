@@ -113,6 +113,14 @@ th,td{border:1px solid #ccc;padding:8px}
 
 
 </style>
+
+<style id="ganita-part1-responsive-tables">
+/* Ganita Manjari Part 1: keep wide tables scrollable on small screens. */
+.table-responsive { display:block; width:100%; max-width:100%; margin:18px 0; overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; scrollbar-width:thin; }
+.table-responsive > table { display:table; width:max-content; min-width:100%; max-width:none; margin:0; border-collapse:collapse; }
+main table { max-width:100%; border-collapse:collapse; }
+@media (max-width:768px) { .table-responsive > table { min-width:560px; } .table-responsive th,.table-responsive td { white-space:normal; overflow-wrap:anywhere; } }
+</style>
 </head>
 <body class="solution-page">
 <div id="header"></div>
@@ -215,7 +223,7 @@ whole school are likely to prefer the Sports Club.</h2>
 
 <p><strong>Given:</strong></p>
 
-<table border="1" cellpadding="8">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8">
 
 <tr>
 <th>Club</th>
@@ -242,7 +250,7 @@ whole school are likely to prefer the Sports Club.</h2>
 <td>6</td>
 </tr>
 
-</table>
+</table></div>
 </div>
 
 <p>Total students surveyed = 40</p>
@@ -294,7 +302,7 @@ getting tails?</h2>
 
 <p>One possible set of results is shown below.</p>
 
-<table border="1" cellpadding="8">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8">
 
 <tr>
 <th>Outcome</th>
@@ -311,7 +319,7 @@ getting tails?</h2>
 <td>9</td>
 </tr>
 
-</table>
+</table></div>
 </div>
 
 <br>
@@ -370,7 +378,7 @@ using experimental probability.</h2>
 
 <p>Suppose after 100 tosses we get:</p>
 
-<table border="1" cellpadding="8">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8">
 
 <tr>
 <th>Position</th>
@@ -392,7 +400,7 @@ using experimental probability.</h2>
 <td>45</td>
 </tr>
 
-</table>
+</table></div>
 </div>
 
 <p>Total tosses = 100</p>
@@ -401,7 +409,7 @@ using experimental probability.</h2>
 
 <p><strong>Experimental Probabilities</strong></p>
 
-<table border="1" cellpadding="8">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8">
 
 <tr>
 <th>Outcome</th>
@@ -423,7 +431,7 @@ using experimental probability.</h2>
 <td>45/100 = 0.45</td>
 </tr>
 
-</table>
+</table></div>
 </div>
 
 </div>
