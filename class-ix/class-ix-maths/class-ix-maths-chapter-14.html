@@ -108,24 +108,38 @@
       body.chapter-page main h2{font-size:1.25rem;}
     }
   
-    /* Responsive tables: keep wide tables inside the chapter content on phones. */
-    body.chapter-page main table {
+    /* Mobile-friendly tables: scroll the wrapper, not the table itself. */
+    body.chapter-page main {
+      min-width: 0;
+      max-width: 100%;
+    }
+    body.chapter-page main .table-responsive {
       display: block;
       width: 100%;
       max-width: 100%;
+      margin: 18px 0;
       overflow-x: auto;
       overflow-y: hidden;
       -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      scrollbar-width: thin;
+    }
+    body.chapter-page main .table-responsive > table {
+      display: table;
+      width: max-content;
+      min-width: 100%;
+      max-width: none;
+      margin: 0;
+      border-collapse: collapse;
+    }
+    body.chapter-page main table {
+      max-width: 100%;
       border-collapse: collapse;
     }
     body.chapter-page main table th,
     body.chapter-page main table td {
       white-space: normal;
       overflow-wrap: anywhere;
-    }
-    body.chapter-page main {
-      min-width: 0;
-      max-width: 100%;
     }
     @media (max-width: 768px) {
       body.chapter-page .wrapper,
@@ -134,6 +148,9 @@
       body.chapter-page main section {
         min-width: 0;
         max-width: 100%;
+      }
+      body.chapter-page main .table-responsive > table {
+        min-width: 560px;
       }
       body.chapter-page main table {
         font-size: 0.9rem;
@@ -147,12 +164,12 @@
   </style>
 </head>
 
-<body class="chapter-page"><div id="header"></div><div class="wrapper"><div class="hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/index.html">Home</a><span class="separator">›</span><a href="/link_page/maths_link_all_classes.html">Mathematics</a><span class="separator">›</span><a href="/link_page/chapters.html">Class 9 Mathematics</a><span class="separator">›</span><span class="current">Chapter 14</span></nav><h1>Class 9 Mathematics NCERT Ganita Manjari Chapter 14<br>Math of Space: Surface Area and Volume</h1></div><div class="grid"><aside><h2>Quick Navigation</h2><ul><li><a href="#overview">Chapter Overview</a></li><li><a href="#concepts">Important Concepts</a></li><li><a href="#solutions">Exercise Solutions</a></li><li><a href="#revision">One Minute Revision</a></li><li><a href="#faq">FAQs</a></li></ul></aside><main><section id="overview"><h2>Chapter Overview</h2><p>Chapter 14 applies formulas for surface area and volume of solids. It covers cubes and cuboids, cylinders, cones, spheres and hemispheres, plus practical estimation and conservation of volume.</p><p>These worked solutions show the mathematical reasoning behind selected exercise questions and end-of-chapter problems.</p><p><strong></p></section><section id="concepts"><h2>Important Concepts</h2><table class="concept-table"><thead><tr><th>Concept</th><th>Explanation</th></tr></thead><tbody><tr><td><strong>Cuboid</strong></td><td>Volume = lwh; total surface area = 2(lw + wh + hl).</td></tr>
+<body class="chapter-page"><div id="header"></div><div class="wrapper"><div class="hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/index.html">Home</a><span class="separator">›</span><a href="/link_page/maths_link_all_classes.html">Mathematics</a><span class="separator">›</span><a href="/link_page/chapters.html">Class 9 Mathematics</a><span class="separator">›</span><span class="current">Chapter 14</span></nav><h1>Class 9 Mathematics NCERT Ganita Manjari Chapter 14<br>Math of Space: Surface Area and Volume</h1></div><div class="grid"><aside><h2>Quick Navigation</h2><ul><li><a href="#overview">Chapter Overview</a></li><li><a href="#concepts">Important Concepts</a></li><li><a href="#solutions">Exercise Solutions</a></li><li><a href="#revision">One Minute Revision</a></li><li><a href="#faq">FAQs</a></li></ul></aside><main><section id="overview"><h2>Chapter Overview</h2><p>Chapter 14 applies formulas for surface area and volume of solids. It covers cubes and cuboids, cylinders, cones, spheres and hemispheres, plus practical estimation and conservation of volume.</p><p>These worked solutions show the mathematical reasoning behind selected exercise questions and end-of-chapter problems.</p><p><strong></p></section><section id="concepts"><h2>Important Concepts</h2><div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table class="concept-table"><thead><tr><th>Concept</th><th>Explanation</th></tr></thead><tbody><tr><td><strong>Cuboid</strong></td><td>Volume = lwh; total surface area = 2(lw + wh + hl).</td></tr>
 <tr><td><strong>Cube</strong></td><td>Volume = a³; total surface area = 6a².</td></tr>
 <tr><td><strong>Cylinder</strong></td><td>Curved surface area = 2πrh; volume = πr²h.</td></tr>
 <tr><td><strong>Cone</strong></td><td>Slant height l = √(r² + h²); curved surface area = πrl; volume = (1/3)πr²h.</td></tr>
 <tr><td><strong>Sphere</strong></td><td>Surface area = 4πr²; volume = (4/3)πr³.</td></tr>
-<tr><td><strong>Hemisphere</strong></td><td>Curved surface area = 2πr²; total surface area including base = 3πr²; volume = (2/3)πr³.</td></tr></tbody></table></section><section id="solutions"><h2>Exercise Solutions — Chapter 14</h2><h3>Exercise Set 14.1 — Cubes and cuboids</h3>
+<tr><td><strong>Hemisphere</strong></td><td>Curved surface area = 2πr²; total surface area including base = 3πr²; volume = (2/3)πr³.</td></tr></tbody></table></div></section><section id="solutions"><h2>Exercise Solutions — Chapter 14</h2><h3>Exercise Set 14.1 — Cubes and cuboids</h3>
 <div class="solution"><h3>Question 1</h3><p>A cube has volume 64 cm³. Since a³ = 64, a = 4 cm. Total surface area = 6a² = 6×16 = <strong>96 cm²</strong>.</p></div>
 <div class="solution"><h3>Question 2</h3><p>A cubical box has edge 2 m = 200 cm. Small cubes have edge 20 cm, so 200 ÷ 20 = 10 fit along each edge. Total = 10³ = <strong>1000 cubes</strong>.</p></div>
 <div class="solution"><h3>Question 3</h3><p>Godown volume = 40×25×10 = 10000 m³. Each box occupies 2×1.25×1 = 2.5 m³. Number of boxes = 10000 ÷ 2.5 = <strong>4000</strong>.</p></div>
