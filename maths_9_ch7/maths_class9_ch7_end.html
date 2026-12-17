@@ -112,6 +112,14 @@ th,td{border:1px solid #ccc;padding:8px}
 
 
 </style>
+
+<style id="ganita-part1-responsive-tables">
+/* Ganita Manjari Part 1: keep wide tables scrollable on small screens. */
+.table-responsive { display:block; width:100%; max-width:100%; margin:18px 0; overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; scrollbar-width:thin; }
+.table-responsive > table { display:table; width:max-content; min-width:100%; max-width:none; margin:0; border-collapse:collapse; }
+main table { max-width:100%; border-collapse:collapse; }
+@media (max-width:768px) { .table-responsive > table { min-width:560px; } .table-responsive th,.table-responsive td { white-space:normal; overflow-wrap:anywhere; } }
+</style>
 </head>
 <body class="solution-page">
 <div id="header"></div>
@@ -213,7 +221,7 @@ marbles and 7 blue marbles.<br>
 
 <div class="answer">
 
-<table border="1" cellpadding="10">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="10">
 
 <tr>
 <th>Experiment</th>
@@ -251,7 +259,7 @@ marbles and 7 blue marbles.<br>
 <td>Both outcomes are nearly equally likely.</td>
 </tr>
 
-</table>
+</table></div>
 </div>
 
 </div>
@@ -408,7 +416,7 @@ P(Strawberry) = 1/3
 
 <h3>Summary Table</h3>
 
-<table border="1" cellpadding="10">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="10">
 
 <tr>
 <th>Question</th>
@@ -470,7 +478,7 @@ P(Strawberry) = 1/3
 <td>1/3</td>
 </tr>
 
-</table>
+</table></div>
 </div>
 
 <h2>Q6: A child has 2 shirts (one red and one blue) and 3 types of pants 
@@ -489,7 +497,7 @@ answer in a table format.</h2>
 
 <p>Total possible outfits = 2 × 3 = 6</p>
 
-<table border="1" cellpadding="10">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="10">
 
 <tr>
 <th>Shirt</th>
@@ -526,7 +534,7 @@ answer in a table format.</h2>
 <td>Shorts</td>
 </tr>
 
-</table>
+</table></div>
 </div>
 
 <p><strong>Answer:</strong> 6 possible outfits.</p>
@@ -537,7 +545,7 @@ answer in a table format.</h2>
 
 <h2>Q7: A tyre company records distances before replacement in 1000 cases.
 
-  <table border="1" cellpadding="12" cellspacing="0">
+  <div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="12" cellspacing="0">
     <tr bgcolor="#d9c286" align="center">
         <th>Distance<br>(km)</th>
         <th>Less than<br>4000</th>
@@ -553,7 +561,7 @@ answer in a table format.</h2>
         <td>325</td>
         <td>445</td>
     </tr>
-</table>
+</table></div>
 </div>
 
 Find the probability that a randomly chosen tyre lasts:<br>
@@ -566,7 +574,7 @@ Find the probability that a randomly chosen tyre lasts:<br>
 
 <p><strong>Total cases = 1000</strong></p>
 
-<table border="1" cellpadding="10">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="10">
 
 <tr>
 <th>Distance (km)</th>
@@ -593,7 +601,7 @@ Find the probability that a randomly chosen tyre lasts:<br>
 <td>445</td>
 </tr>
 
-</table>
+</table></div>
 </div>
 
 <h3>(i) Probability that a tyre lasts less than 4000 km</h3>
@@ -1163,7 +1171,7 @@ Size = 12
 
 <h3>(iii) Sizes of Sample Spaces</h3>
 
-<table border="1" cellpadding="10">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="10">
 
 <tr>
 <th>Experiment</th>
@@ -1180,7 +1188,7 @@ Size = 12
 <td>12</td>
 </tr>
 
-</table>
+</table></div>
 </div>
 
 </div>
@@ -1247,7 +1255,7 @@ Why do the other lists fail to qualify as a sample space?
 
 <p><strong>Answer:</strong> Option (iv)</p>
 
-<table border="1" cellpadding="10">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="10">
 
 <tr>
 <th>Option</th>
@@ -1279,7 +1287,7 @@ Why do the other lists fail to qualify as a sample space?
 <td>All possible outcomes included</td>
 </tr>
 
-</table>
+</table></div>
 </div>
 
 </div>
