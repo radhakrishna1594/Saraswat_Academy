@@ -109,6 +109,14 @@ th,td{border:1px solid #ccc;padding:8px}
 
 </style>
 
+
+<style id="ganita-part1-responsive-tables">
+/* Ganita Manjari Part 1: keep wide tables scrollable on small screens. */
+.table-responsive { display:block; width:100%; max-width:100%; margin:18px 0; overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; scrollbar-width:thin; }
+.table-responsive > table { display:table; width:max-content; min-width:100%; max-width:none; margin:0; border-collapse:collapse; }
+main table { max-width:100%; border-collapse:collapse; }
+@media (max-width:768px) { .table-responsive > table { min-width:560px; } .table-responsive th,.table-responsive td { white-space:normal; overflow-wrap:anywhere; } }
+</style>
 </head>
 <body class="solution-page">
 <div id="header"></div>
@@ -310,7 +318,7 @@ Room door width = 3.5 units
 Bathroom door width = 2.5 units
 </p>
 
-<table border="1" cellpadding="10">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="10">
 
 <tr>
 <th>Door</th>
@@ -327,7 +335,7 @@ Bathroom door width = 2.5 units
 <td>2.5</td>
 </tr>
 
-</table>
+</table></div>
 </div>
 
 <p>
