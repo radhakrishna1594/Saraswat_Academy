@@ -104,6 +104,14 @@ th,td{border:1px solid #ccc;padding:8px}
 
 
 </style>
+
+<style id="ganita-part1-responsive-tables">
+/* Ganita Manjari Part 1: keep wide tables scrollable on small screens. */
+.table-responsive { display:block; width:100%; max-width:100%; margin:18px 0; overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; scrollbar-width:thin; }
+.table-responsive > table { display:table; width:max-content; min-width:100%; max-width:none; margin:0; border-collapse:collapse; }
+main table { max-width:100%; border-collapse:collapse; }
+@media (max-width:768px) { .table-responsive > table { min-width:560px; } .table-responsive th,.table-responsive td { white-space:normal; overflow-wrap:anywhere; } }
+</style>
 </head>
 
 <body class="solution-page">
@@ -255,7 +263,7 @@ t<sub>n+1</sub> = 3t<sub>n</sub> − 2
 
 <p>First few terms:</p>
 
-<table border="1" cellpadding="8">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8">
 <tr>
 <th>Term</th>
 <th>Value</th>
@@ -288,7 +296,7 @@ t<sub>n+1</sub> = 3t<sub>n</sub> − 2
 <td>t<sub>7</sub></td>
 <td>730</td>
 </tr>
-</table>
+</table></div>
 </div>
 
 <p><strong>Answer:</strong> 730 is the 7<sup>th</sup> term.</p>
@@ -412,7 +420,7 @@ Upward journeys:
 5 times
 </p>
 
-<table border="1" cellpadding="8">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8">
 <tr>
 <th>Bounce</th>
 <th>Height (m)</th>
@@ -437,7 +445,7 @@ Upward journeys:
 <td>5</td>
 <td>6.2208</td>
 </tr>
-</table>
+</table></div>
 </div>
 
 <p>
@@ -538,7 +546,7 @@ n, the number of stages, goes on increasing?</h2>
 
 <h3>(i) Number of Red Squares in Stages 0 to 3</h3>
 
-<table border="1" cellpadding="8">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8">
 
 <tr>
 <th>Stage</th>
@@ -565,7 +573,7 @@ n, the number of stages, goes on increasing?</h2>
 <td>512</td>
 </tr>
 
-</table>
+</table></div>
 </div>
 
 <p><strong>Answer:</strong> 1, 8, 64, 512</p>
@@ -641,7 +649,7 @@ Stage 0 Area = 1 square unit
 At each stage, only 8/9 of the previous area remains.
 </p>
 
-<table border="1" cellpadding="8">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8">
 
 <tr>
 <th>Stage</th>
@@ -678,7 +686,7 @@ At each stage, only 8/9 of the previous area remains.
 <td>(8/9)<sup>5</sup> = 32768/59049</td>
 </tr>
 
-</table>
+</table></div>
 </div>
 
 <h4>Explicit Formula</h4>
@@ -719,7 +727,7 @@ Therefore the red area keeps decreasing and approaches 0 as the number of stages
 
 <h2>Summary of Answers</h2>
 
-<table border="1" cellpadding="10">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="10">
 
 <tr>
 <th>Question</th>
@@ -766,7 +774,7 @@ Therefore the red area keeps decreasing and approaches 0 as the number of stages
 <td>Red squares = 8<sup>n</sup>, Area = (8/9)<sup>n</sup></td>
 </tr>
 
-</table>
+</table></div>
 </div>
 <!-- Exercise Navigation -->
 
