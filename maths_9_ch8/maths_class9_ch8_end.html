@@ -116,6 +116,14 @@ th,td{border:1px solid #ccc;padding:8px}
 
 
 </style>
+
+<style id="ganita-part1-responsive-tables">
+/* Ganita Manjari Part 1: keep wide tables scrollable on small screens. */
+.table-responsive { display:block; width:100%; max-width:100%; margin:18px 0; overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; scrollbar-width:thin; }
+.table-responsive > table { display:table; width:max-content; min-width:100%; max-width:none; margin:0; border-collapse:collapse; }
+main table { max-width:100%; border-collapse:collapse; }
+@media (max-width:768px) { .table-responsive > table { min-width:560px; } .table-responsive th,.table-responsive td { white-space:normal; overflow-wrap:anywhere; } }
+</style>
 </head>
 
 <body class="solution-page">
@@ -852,7 +860,7 @@ P<sub>1</sub>=1
 P<sub>2</sub>=2
 </p>
 
-<table border="1" cellpadding="8">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8">
 <tr><th>n</th><th>P<sub>n</sub></th></tr>
 <tr><td>1</td><td>1</td></tr>
 <tr><td>2</td><td>2</td></tr>
@@ -862,7 +870,7 @@ P<sub>2</sub>=2
 <tr><td>6</td><td>32</td></tr>
 <tr><td>7</td><td>64</td></tr>
 <tr><td>8</td><td>128</td></tr>
-</table>
+</table></div>
 </div>
 
 <p>
@@ -899,7 +907,7 @@ W<sub>1</sub>=1
 W<sub>2</sub>=2
 </p>
 
-<table border="1" cellpadding="8">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8">
 
 <tr>
 <th>n</th>
@@ -915,7 +923,7 @@ W<sub>2</sub>=2
 <tr><td>7</td><td>80</td></tr>
 <tr><td>8</td><td>160</td></tr>
 
-</table>
+</table></div>
 </div>
 
 <p><strong>Answer:</strong></p>
