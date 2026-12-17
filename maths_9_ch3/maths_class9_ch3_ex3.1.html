@@ -115,6 +115,14 @@ th,td{border:1px solid #ccc;padding:8px}
 }
 
 </style>
+
+<style id="ganita-part1-responsive-tables">
+/* Ganita Manjari Part 1: keep wide tables scrollable on small screens. */
+.table-responsive { display:block; width:100%; max-width:100%; margin:18px 0; overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; scrollbar-width:thin; }
+.table-responsive > table { display:table; width:max-content; min-width:100%; max-width:none; margin:0; border-collapse:collapse; }
+main table { max-width:100%; border-collapse:collapse; }
+@media (max-width:768px) { .table-responsive > table { min-width:560px; } .table-responsive th,.table-responsive td { white-space:normal; overflow-wrap:anywhere; } }
+</style>
 </head>
 
  <div id="header"></div>
