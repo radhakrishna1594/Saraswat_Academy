@@ -108,24 +108,38 @@
       body.chapter-page main h2{font-size:1.25rem;}
     }
   
-    /* Responsive tables: keep wide tables inside the chapter content on phones. */
-    body.chapter-page main table {
+    /* Mobile-friendly tables: scroll the wrapper, not the table itself. */
+    body.chapter-page main {
+      min-width: 0;
+      max-width: 100%;
+    }
+    body.chapter-page main .table-responsive {
       display: block;
       width: 100%;
       max-width: 100%;
+      margin: 18px 0;
       overflow-x: auto;
       overflow-y: hidden;
       -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      scrollbar-width: thin;
+    }
+    body.chapter-page main .table-responsive > table {
+      display: table;
+      width: max-content;
+      min-width: 100%;
+      max-width: none;
+      margin: 0;
+      border-collapse: collapse;
+    }
+    body.chapter-page main table {
+      max-width: 100%;
       border-collapse: collapse;
     }
     body.chapter-page main table th,
     body.chapter-page main table td {
       white-space: normal;
       overflow-wrap: anywhere;
-    }
-    body.chapter-page main {
-      min-width: 0;
-      max-width: 100%;
     }
     @media (max-width: 768px) {
       body.chapter-page .wrapper,
@@ -134,6 +148,9 @@
       body.chapter-page main section {
         min-width: 0;
         max-width: 100%;
+      }
+      body.chapter-page main .table-responsive > table {
+        min-width: 560px;
       }
       body.chapter-page main table {
         font-size: 0.9rem;
@@ -162,11 +179,11 @@
         <li><a href="#revision">One Minute Revision</a></li>
         <li><a href="#faq">FAQs</a></li>
       </ul>
-    </aside><main><section id="overview"><h2>Chapter Overview</h2><p>Chapter 10 studies how to combine data fairly when groups contain different numbers of observations. It connects arithmetic mean with weighted averages, mixtures, proportions and stacked bar charts.</p><p>These worked solutions show the mathematical reasoning behind selected exercise questions and end-of-chapter problems.</p><p></p></section><section id="concepts"><h2>Important Concepts</h2><table class="concept-table"><thead><tr><th>Concept</th><th>Explanation</th></tr></thead><tbody><tr><td><strong>Combined average</strong></td><td>Add the totals from all groups and divide by the total number of observations.</td></tr>
+    </aside><main><section id="overview"><h2>Chapter Overview</h2><p>Chapter 10 studies how to combine data fairly when groups contain different numbers of observations. It connects arithmetic mean with weighted averages, mixtures, proportions and stacked bar charts.</p><p>These worked solutions show the mathematical reasoning behind selected exercise questions and end-of-chapter problems.</p><p></p></section><section id="concepts"><h2>Important Concepts</h2><div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table class="concept-table"><thead><tr><th>Concept</th><th>Explanation</th></tr></thead><tbody><tr><td><strong>Combined average</strong></td><td>Add the totals from all groups and divide by the total number of observations.</td></tr>
 <tr><td><strong>Weighted average</strong></td><td>Multiply each group’s mean by its group size, add these products, and divide by the total size.</td></tr>
 <tr><td><strong>Mean depth of a pool</strong></td><td>For sections of unequal lengths, use a length-weighted average of the depths.</td></tr>
 <tr><td><strong>Stacked bar chart</strong></td><td>Each bar represents a whole, while segments show the component quantities.</td></tr>
-<tr><td><strong>Percentage in a 100% stacked bar</strong></td><td>Divide a component total by the overall total and multiply by 100.</td></tr></tbody></table></section>
+<tr><td><strong>Percentage in a 100% stacked bar</strong></td><td>Divide a component total by the overall total and multiply by 100.</td></tr></tbody></table></div></section>
       <section id="think">
         <h2>Think and Reflect</h2>
         <div class="solution"><h3>Page 8 — Why did Method 1 not work??</h3><p>There are 8 senior trainees with a combined height of 1324 cm and 3 junior trainees totalling 448 cm. The correct combined average is (1324 + 448) ÷ (8 + 3) = 1772/11 ≈ <strong>161.09 cm</strong>. The two group averages cannot be treated equally because the groups have different sizes; their averages must be weighted by 8 and 3.</p></div>
@@ -408,7 +425,7 @@ Find the purity in varṇa of the combined gold.</h3>
 
 <p><b>Given:</b></p>
 
-<table border="1" cellpadding="8" cellspacing="0">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8" cellspacing="0">
     <tr>
         <th>Gold Quantity</th>
         <th>Purity (Varṇa)</th>
@@ -425,7 +442,7 @@ Find the purity in varṇa of the combined gold.</h3>
         <td>17 units</td>
         <td>11</td>
     </tr>
-</table>
+</table></div>
 
 <p><b>To Find:</b></p>
 <p>Purity of the combined gold in varṇa.</p>
@@ -930,7 +947,7 @@ Keerthi has scored 55, 65, and 75 respectively.
 
 <p>Hence, <b>Keerthi has scored higher final marks than Rashi.</b></p></div>
         <div class="solution"><h3>Question 6 — A restaurant collected ratings from 10 customers on a scale of
-1 to 5. The resulting data is shown in the table below. <br> <table border="1" cellpadding="10" cellspacing="0" width="100%">
+1 to 5. The resulting data is shown in the table below. <br> <div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="10" cellspacing="0" width="100%">
     <tr>
         <th></th>
         <th>5★</th>
@@ -963,7 +980,7 @@ Keerthi has scored 55, 65, and 75 respectively.
         <td>4</td>
         <td>1</td>
     </tr>
-</table> <br>What is the average rating if the metrics are combined with the
+</table></div> <br>What is the average rating if the metrics are combined with the
 weights food : ambience : service = 6 : 5 : 4?</h3><p>Food average = (5×5+3×4+2×3)/10 = 4.3. Ambience = (4×4+5×3+1×2)/10 = 3.3. Service = (1×5+2×4+2×3+4×2+1×1)/10 = 2.8.</p><p>Use weights food:ambience:service = 6:5:4. Overall = (4.3×6+3.3×5+2.8×4)/15 = 107/30 ≈ <strong>3.57 out of 5</strong>.</p></div>
         <div class="solution"><h3>Question 7 — The following table shows the weight data of langurs in an
 animal facility. Without doing any computations, can you tell whether there are more male langurs or more female langurs?
@@ -975,7 +992,7 @@ facility. What is the average weight of the female langurs
 after this? <br>
 (iv) Two male langurs weighing 16.9 kg and 16.1 kg are released
 from the facility. What is the average weight of the male
-langurs after this?<br> <table border="1" cellpadding="10" cellspacing="0" width="100%">
+langurs after this?<br> <div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="10" cellspacing="0" width="100%">
     <tr>
         <th></th>
         <th>Male<br>langurs</th>
@@ -994,7 +1011,7 @@ langurs after this?<br> <table border="1" cellpadding="10" cellspacing="0" width
         <td></td>
         <td>60</td>
     </tr>
-</table>
+</table></div>
 (v) Now, suppose one of the male langurs lost 1 kg of weight.
 What is the average weight of all the male langurs after
 this?</h3><p>There are 60 langurs. Let x be males and y be females. The combined mean is 14.925 kg; average male weight is 16.5 kg and average female weight is 13.8 kg.</p><p>(16.5x+13.8y)/(x+y)=14.925 and x+y=60. Substitute y=60−x: 16.5x+13.8(60−x)=14.925×60 ⇒ 2.7x=67.5 ⇒ <strong>25 males and 35 females</strong>. The valid given expression is (a), with denominator x+y.</p><p><strong>(iii)</strong> New female mean = (35×13.8+15.2)/36 = 498.2/36 ≈ <strong>13.84 kg</strong>.</p><p><strong>(iv)</strong> Removing males weighing 16.9 kg and 16.1 kg leaves 412.5−33=379.5 kg across 23 males; mean = <strong>16.5 kg</strong>.</p><p><strong>(v)</strong> After one of these males loses 1 kg, mean = (379.5−1)/23 ≈ <strong>16.46 kg</strong>.</p></div>
@@ -1016,7 +1033,7 @@ groundwater should he mix with 1 litre of water from the
 Dead Sea to get a mixture having the salinity of purified
 drinking water?
 
-<table border="1" cellpadding="10" cellspacing="0" width="100%">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="10" cellspacing="0" width="100%">
     <tr>
         <th>Water Source</th>
         <th>Salinity</th>
@@ -1037,7 +1054,7 @@ drinking water?
         <td>Purified drinking water</td>
         <td>≈ 0.001%</td>
     </tr>
-</table></h3><p>Take Dead Sea water as 34% salinity, purified water as 0.001%, and groundwater as 0.01%.</p><p><strong>(i)</strong> One litre of Dead Sea water plus 2 litres purified water gives (34×1+0.001×2)/3 ≈ <strong>11.334%</strong>.</p><p><strong>(ii)</strong> To obtain groundwater salinity, set (34+0.001x)/(1+x)=0.01. Then 33.99=0.009x, so x≈<strong>3776.67 L</strong> purified water.</p><p><strong>(iii)</strong> It is impossible to reach 0.001% by mixing Dead Sea water with groundwater at 0.01%, because both concentrations exceed the target. Mixing cannot produce a value below both starting concentrations.</p></div>
+</table></div></h3><p>Take Dead Sea water as 34% salinity, purified water as 0.001%, and groundwater as 0.01%.</p><p><strong>(i)</strong> One litre of Dead Sea water plus 2 litres purified water gives (34×1+0.001×2)/3 ≈ <strong>11.334%</strong>.</p><p><strong>(ii)</strong> To obtain groundwater salinity, set (34+0.001x)/(1+x)=0.01. Then 33.99=0.009x, so x≈<strong>3776.67 L</strong> purified water.</p><p><strong>(iii)</strong> It is impossible to reach 0.001% by mixing Dead Sea water with groundwater at 0.01%, because both concentrations exceed the target. Mixing cannot produce a value below both starting concentrations.</p></div>
       </section>
 
       <section id="exercise-10-4">
@@ -1099,13 +1116,13 @@ charts (the bar lengths can be approximate), <br>
 Friday. The recorded data tells us how many hours each person
 spent lying down, sitting, and standing or moving around, etc., as
 shown in the following table.</h3><p><strong>(i)</strong> A reasonable guess for Sahana is 8 hours lying down, 10 hours sitting, and 6 hours standing/moving. Total = 24 hours. This is an estimate, so other reasonable rows that total 24 hours are possible.</p><p><strong>(ii)</strong> Julie’s pattern could fit a person who spends much of the day sitting, such as an office worker, student or tailor. The chart alone cannot establish her actual occupation.</p><p><strong>(iii)</strong> Convert hours into percentages using (hours/24)×100.</p>
-        <table class="concept-table"><thead><tr><th>Person (hours: lying/sitting/moving)</th><th>Lying down</th><th>Sitting</th><th>Standing/moving</th></tr></thead><tbody>
+        <div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table class="concept-table"><thead><tr><th>Person (hours: lying/sitting/moving)</th><th>Lying down</th><th>Sitting</th><th>Standing/moving</th></tr></thead><tbody>
         <tr><td>Pavani (20/3/1)</td><td>83⅓%</td><td>12½%</td><td>4⅙%</td></tr>
         <tr><td>Raghu (7/4/13)</td><td>29⅙%</td><td>16⅔%</td><td>54⅙%</td></tr>
         <tr><td>Zakir (8/6/10)</td><td>33⅓%</td><td>25%</td><td>41⅔%</td></tr>
         <tr><td>Sahana (estimated 8/10/6)</td><td>33⅓%</td><td>41⅔%</td><td>25%</td></tr>
         <tr><td>Julie (shown pattern 8/10/6)</td><td>33⅓%</td><td>41⅔%</td><td>25%</td></tr>
-        </tbody></table>
+        </tbody></table></div>
         <p>For Sahana, the stacked segments end at 33⅓%, 75% and 100%.</p></div>
       </section>
 
@@ -1207,7 +1224,7 @@ Weighted Average =
 
 <p>Suppose the given data is:</p>
 
-<table border="1" cellpadding="8" cellspacing="0">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8" cellspacing="0">
     <tr>
         <th>Observations (x)</th>
         <th>Weights (w)</th>
@@ -1224,7 +1241,7 @@ Weighted Average =
         <td>30</td>
         <td>5</td>
     </tr>
-</table>
+</table></div>
 
 <p>Using the weighted average formula:</p>
 
@@ -1252,7 +1269,7 @@ When all the weights are doubled, the new weights become
 4, 6 and 10 respectively.
 </p>
 
-<table border="1" cellpadding="8" cellspacing="0">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8" cellspacing="0">
     <tr>
         <th>Observations (x)</th>
         <th>Original Weights (w)</th>
@@ -1273,7 +1290,7 @@ When all the weights are doubled, the new weights become
         <td>5</td>
         <td>10</td>
     </tr>
-</table>
+</table></div>
 
 <p>Now, the new weighted average is:</p>
 
@@ -1409,7 +1426,7 @@ in each segment.
 
 <br>
 
-<table border="1" cellpadding="10" cellspacing="0" width="100%">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="10" cellspacing="0" width="100%">
     <tr>
         <th></th>
         <th>Swimming</th>
@@ -1434,7 +1451,7 @@ in each segment.
         <td>05:55</td>
         <td>03:50</td>
     </tr>
-</table>
+</table></div>
 
 (i) What is a suitable representation of this data — a stacked
 bar chart or a 100% stacked bar chart? Why do you think so? <br>
@@ -1480,7 +1497,7 @@ on the chart.
 </h3><p><strong><p>The following chart shows the approximate time spent
 in different body states during one day.</p>
 
-<table border="1" cellpadding="10" cellspacing="0" width="100%">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="10" cellspacing="0" width="100%">
     <tr>
         <th>Body State</th>
         <th>Time Spent</th>
@@ -1506,11 +1523,11 @@ in different body states during one day.</p>
         <th>24 hours</th>
         <th>100%</th>
     </tr>
-</table>
+</table></div>
 
 <h3>100% Stacked Bar Chart</h3>
 
-<table border="1" cellpadding="8" cellspacing="0" width="100%">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8" cellspacing="0" width="100%">
     <tr>
         <th colspan="3">Time spent in different body states</th>
     </tr>
@@ -1525,7 +1542,7 @@ in different body states during one day.</p>
             <b>Standing/Moving</b><br>7 hours
         </td>
     </tr>
-</table>
+</table></div>
 
 <h3>3. Observations and Inferences</h3>
 
@@ -1591,7 +1608,7 @@ experience. Each aspect is important for making a journey comfortable
 and satisfactory.
 </p>
 
-<table border="1" cellpadding="8" cellspacing="0" width="100%">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8" cellspacing="0" width="100%">
     <tr>
         <th>Aspect</th>
         <th>Why is it important?</th>
@@ -1616,7 +1633,7 @@ and satisfactory.
         <td>Staff Behaviour</td>
         <td>The driver and conductor should be polite and helpful.</td>
     </tr>
-</table>
+</table></div>
 
 <h3>(ii) Assigning Appropriate Weights</h3>
 
@@ -1626,7 +1643,7 @@ weights according to their importance in the overall travel experience.
 The total weight is 100%.
 </p>
 
-<table border="1" cellpadding="8" cellspacing="0" width="100%">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8" cellspacing="0" width="100%">
     <tr>
         <th>Aspect</th>
         <th>Weight</th>
@@ -1655,7 +1672,7 @@ The total weight is 100%.
         <th>Total</th>
         <th>100%</th>
     </tr>
-</table>
+</table></div>
 
 <p>
 Safety receives the highest weight because passenger safety is the most
@@ -1671,7 +1688,7 @@ Each person rated the five aspects on a scale of 1 to 5, where
 1 means very poor and 5 means very good.
 </p>
 
-<table border="1" cellpadding="8" cellspacing="0" width="100%">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8" cellspacing="0" width="100%">
     <tr>
         <th>Person</th>
         <th>Safety</th>
@@ -1690,7 +1707,7 @@ Each person rated the five aspects on a scale of 1 to 5, where
     <tr><td>Person 8</td><td>4</td><td>4</td><td>5</td><td>3</td><td>5</td></tr>
     <tr><td>Person 9</td><td>5</td><td>4</td><td>3</td><td>5</td><td>4</td></tr>
     <tr><td>Person 10</td><td>3</td><td>3</td><td>4</td><td>4</td><td>4</td></tr>
-</table>
+</table></div>
 
 <p><b>Note:</b> The ratings above are imaginary sample data for this project.</p>
 
@@ -1723,7 +1740,7 @@ Weighted Rating =
 Similarly, we calculate the weighted ratings of all 10 people.
 </p>
 
-<table border="1" cellpadding="8" cellspacing="0" width="100%">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8" cellspacing="0" width="100%">
     <tr>
         <th>Person</th>
         <th>Weighted Rating</th>
@@ -1738,7 +1755,7 @@ Similarly, we calculate the weighted ratings of all 10 people.
     <tr><td>Person 8</td><td>4.10</td></tr>
     <tr><td>Person 9</td><td>4.35</td></tr>
     <tr><td>Person 10</td><td>3.50</td></tr>
-</table>
+</table></div>
 
 <h3>Calculation of Overall Average Rating</h3>
 
@@ -1765,7 +1782,7 @@ First, calculate the arithmetic mean of the ratings given by all
 10 people for each aspect.
 </p>
 
-<table border="1" cellpadding="8" cellspacing="0" width="100%">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8" cellspacing="0" width="100%">
     <tr>
         <th>Aspect</th>
         <th>Average Rating</th>
@@ -1783,7 +1800,7 @@ First, calculate the arithmetic mean of the ratings given by all
         <th>100%</th>
         <th>4.085</th>
     </tr>
-</table>
+</table></div>
 
 <h3>(v) 100% Stacked Bar Chart</h3>
 
@@ -1793,7 +1810,7 @@ weighted average rating. Each section represents its percentage share
 of the total weighted score.
 </p>
 
-<table border="1" cellpadding="10" cellspacing="0" width="100%">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="10" cellspacing="0" width="100%">
     <tr>
         <th colspan="5">Contribution to Overall Rating (100%)</th>
     </tr>
@@ -1814,7 +1831,7 @@ of the total weighted score.
             <b>Staff Behaviour</b><br>15.43%
         </td>
     </tr>
-</table>
+</table></div>
 
 <p>
 The percentages are calculated by dividing each aspect's weighted
@@ -1888,7 +1905,7 @@ the combined average age of all family members in the class.
 Suppose the following information is collected from five students.
 </p>
 
-<table border="1" cellpadding="8" cellspacing="0" width="100%">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8" cellspacing="0" width="100%">
     <tr>
         <th>Student</th>
         <th>Average Family Age</th>
@@ -1919,7 +1936,7 @@ Suppose the following information is collected from five students.
         <td>40 years</td>
         <td>2</td>
     </tr>
-</table>
+</table></div>
 
 <h3>2. Calculation of Total Age of Each Family</h3>
 
@@ -1927,7 +1944,7 @@ Suppose the following information is collected from five students.
 Total age of family = Average age × Number of family members
 </p>
 
-<table border="1" cellpadding="8" cellspacing="0" width="100%">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8" cellspacing="0" width="100%">
     <tr>
         <th>Student</th>
         <th>Average Age</th>
@@ -1969,7 +1986,7 @@ Total age of family = Average age × Number of family members
         <th>20</th>
         <th>633 years</th>
     </tr>
-</table>
+</table></div>
 
 <h3>3. Calculation of Overall Average Age</h3>
 
@@ -2033,7 +2050,7 @@ the result by the sum of all weights.
 Suppose we have the following data:
 </p>
 
-<table border="1" cellpadding="8" cellspacing="0" width="100%">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8" cellspacing="0" width="100%">
     <tr>
         <th>Observation (x)</th>
         <th>Weight (w)</th>
@@ -2041,7 +2058,7 @@ Suppose we have the following data:
     <tr><td>10</td><td>1</td></tr>
     <tr><td>20</td><td>2</td></tr>
     <tr><td>30</td><td>3</td></tr>
-</table>
+</table></div>
 
 <h3>2. Calculation of Original Weighted Average</h3>
 
@@ -2073,7 +2090,7 @@ Therefore, the original weighted average is <b>23.33</b>.
 If we increase every weight by 1, the new weights will be:
 </p>
 
-<table border="1" cellpadding="8" cellspacing="0" width="100%">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8" cellspacing="0" width="100%">
     <tr>
         <th>Observation (x)</th>
         <th>Original Weight</th>
@@ -2082,7 +2099,7 @@ If we increase every weight by 1, the new weights will be:
     <tr><td>10</td><td>1</td><td>2</td></tr>
     <tr><td>20</td><td>2</td><td>3</td></tr>
     <tr><td>30</td><td>3</td><td>4</td></tr>
-</table>
+</table></div>
 
 <p>Now, the new weighted average is:</p>
 
@@ -2244,7 +2261,7 @@ greater than 100%, which is impossible.
 Suppose the total population decreases from 100 to 80.
 </p>
 
-<table border="1" cellpadding="8" cellspacing="0" width="100%">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8" cellspacing="0" width="100%">
     <tr>
         <th>Animal</th>
         <th>Last Year</th>
@@ -2275,7 +2292,7 @@ Suppose the total population decreases from 100 to 80.
         <th>80</th>
         <th>100%</th>
     </tr>
-</table>
+</table></div>
 
 <p>
 All three populations decrease, but their percentage shares
@@ -2291,7 +2308,7 @@ and Chickens' Share Remains the Same</h3>
 Suppose the total population decreases from 100 to 80.
 </p>
 
-<table border="1" cellpadding="8" cellspacing="0" width="100%">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8" cellspacing="0" width="100%">
     <tr>
         <th>Animal</th>
         <th>Last Year</th>
@@ -2322,7 +2339,7 @@ Suppose the total population decreases from 100 to 80.
         <th>80</th>
         <th>100%</th>
     </tr>
-</table>
+</table></div>
 
 <p>
 All three populations decrease, but the percentage share of cows
@@ -2338,7 +2355,7 @@ Chickens' Share Decreases</h3>
 Suppose the total population decreases from 100 to 50.
 </p>
 
-<table border="1" cellpadding="8" cellspacing="0" width="100%">
+<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="8" cellspacing="0" width="100%">
     <tr>
         <th>Animal</th>
         <th>Last Year</th>
@@ -2369,7 +2386,7 @@ Suppose the total population decreases from 100 to 50.
         <th>50</th>
         <th>100%</th>
     </tr>
-</table>
+</table></div>
 
 <p>
 All three populations decrease, but the percentage shares of cows
