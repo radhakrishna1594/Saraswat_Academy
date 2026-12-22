@@ -22,6 +22,7 @@
 
 <link rel="stylesheet" href="/header.css">
 <link rel="stylesheet" href="/assets/tuition.css?v=20261022-clean-tutor-layout">
+<link rel="stylesheet" href="/assets/find-tutor-redesign.css?v=20261222">
 <script src="/config.js"></script> 
 <script src="/header.js"></script>  
 <script src="/loader.js"></script>
@@ -105,7 +106,12 @@
     <p>Fill in the details below so we can understand your tuition requirement.</p>
    </div>
 
-   <form onsubmit="return false">
+   <form action="https://formsubmit.co/grassrootedtech@gmail.com" method="POST" accept-charset="UTF-8">
+    <input type="hidden" name="_subject" value="New Parent Tutor Requirement | Saraswat Academy">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="true">
+    <input type="hidden" name="_next" value="https://www.saraswatacademy.in/thank-you-tutor.html">
+    <input type="hidden" name="Enquiry Page" value="https://www.saraswatacademy.in/home-tutor/find-a-tutor.html">
 
     <div class="form-group">
      <label for="parentName">Parent / Guardian Name <span>*</span></label>
@@ -128,7 +134,7 @@
     </div>
 
     <div class="form-group">
-     <label for="class">Class <span>*</span></label>
+     <label for="class">Class / Grade <span>*</span></label>
      <select id="class" name="Class" required>
       <option value="">Select Class</option>
       <option>Nursery</option><option>LKG</option><option>UKG</option>
@@ -147,7 +153,7 @@
     </div>
 
     <div class="form-group">
-     <label for="subject">Subject Required <span>*</span></label>
+     <label for="subject">Subject(s) Required <span>*</span></label>
      <select id="subject" name="Subject Required" required>
       <option value="">Select Subject</option>
       <option>Mathematics</option><option>Science</option><option>English</option><option>Hindi</option>
@@ -167,8 +173,8 @@
     </div>
 
     <div class="form-group">
-     <label for="location">Area / Locality</label>
-     <input type="text" id="location" name="Area / Locality" placeholder="e.g. Vaishali Nagar, Mansarovar" autocomplete="address-level2">
+     <label for="location">Area / Locality <span>*</span></label>
+     <input type="text" id="location" name="Area / Locality" placeholder="e.g. Vaishali Nagar, Mansarovar" autocomplete="address-level2" required>
     </div>
 
     <div class="form-group">
@@ -182,7 +188,8 @@
     </div>
 
     <div class="form-submit">
-     <button type="submit" class="submit-btn">Submit Tutor Requirement <span>→</span></button>
+     <button type="submit" class="submit-btn">Submit Tutor Requirement <span aria-hidden="true">→</span></button>
+     <p class="ft-privacy">Please share only your area or nearby landmark at this stage. Do not enter your complete home address in this form. Your details will be used to respond to this tuition enquiry.</p>
     
     </div>
    </form>
