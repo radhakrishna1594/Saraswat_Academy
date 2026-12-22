@@ -1,0 +1,56 @@
+/* Find-a-tutor page: focused, accessible parent enquiry experience */
+body.tuition-form-page { margin:0; background:#f5f8fc; color:#142238; font-family:"DM Sans",Arial,sans-serif; line-height:1.65; overflow-x:hidden; }
+body.tuition-form-page .breadcrumb { padding-block:15px; }
+body.tuition-form-page main > .hero {
+  position:relative; overflow:hidden; padding:clamp(58px,8vw,104px) 20px;
+  background:radial-gradient(circle at 82% 18%,rgba(244,185,66,.2),transparent 25%),linear-gradient(125deg,#0b1729 0%,#173451 58%,#176b59 100%);
+  color:#fff;
+}
+body.tuition-form-page main > .hero::after {
+  content:""; position:absolute; width:380px; height:380px; right:-120px; bottom:-230px;
+  border:1px solid rgba(255,255,255,.16); border-radius:50%; box-shadow:0 0 0 42px rgba(255,255,255,.035),0 0 0 84px rgba(255,255,255,.025);
+}
+body.tuition-form-page .hero-inner { position:relative; z-index:1; width:min(1120px,100%); margin:auto; }
+body.tuition-form-page .hero .eyebrow { color:#f6d47d; }
+body.tuition-form-page .hero h1 { max-width:850px; margin:12px 0 18px; color:#fff; font:800 clamp(39px,6.3vw,70px)/1.06 "Manrope",Arial,sans-serif; letter-spacing:-.045em; }
+body.tuition-form-page .hero h1 span { color:#f4c765; }
+body.tuition-form-page .hero p { max-width:720px; margin:0; color:#dce7f2; font-size:clamp(16px,1.8vw,19px); }
+body.tuition-form-page .hero-note { display:inline-flex; margin-top:25px; padding:9px 14px; border:1px solid rgba(255,255,255,.24); border-radius:999px; color:#fff; background:rgba(255,255,255,.08); font-size:13px; }
+body.tuition-form-page .difference { padding:68px 0; background:#fff; }
+body.tuition-form-page .difference-grid { gap:16px; margin-top:30px; }
+body.tuition-form-page .difference-card { padding:25px; border:1px solid #e1e8f0; border-top:3px solid #e8b64c; border-radius:17px; box-shadow:0 12px 34px rgba(15,31,52,.05); }
+body.tuition-form-page .difference-card h3 { font:800 19px/1.25 "Manrope",Arial,sans-serif; }
+body.tuition-form-page .form-section { padding:70px 20px 82px; background:linear-gradient(180deg,#f1f5fa,#fff); }
+body.tuition-form-page .form-wrap { width:min(940px,100%); margin:auto; }
+body.tuition-form-page .form-card { padding:clamp(22px,4vw,42px); border:1px solid #dfe7f0; border-radius:24px; background:#fff; box-shadow:0 22px 65px rgba(14,31,50,.10); }
+body.tuition-form-page .form-top { margin-bottom:26px; padding-bottom:22px; border-bottom:1px solid #e8edf3; }
+body.tuition-form-page .form-top h2 { margin:0 0 7px; color:#142238; font:800 clamp(27px,4vw,36px)/1.15 "Manrope",Arial,sans-serif; }
+body.tuition-form-page .form-top p { margin:0; color:#66758a; }
+body.tuition-form-page #hire-form form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:17px 18px; }
+body.tuition-form-page #hire-form .form-group { min-width:0; }
+body.tuition-form-page #hire-form .form-group.full-width,
+body.tuition-form-page #hire-form .form-submit { grid-column:1/-1; }
+body.tuition-form-page #hire-form label { display:block; margin:0 0 7px; color:#26364b; font-size:14px; font-weight:700; }
+body.tuition-form-page #hire-form label span { color:#b42318; }
+body.tuition-form-page #hire-form input,
+body.tuition-form-page #hire-form select,
+body.tuition-form-page #hire-form textarea {
+  width:100%; min-height:48px; padding:11px 13px; border:1px solid #cbd6e2; border-radius:10px;
+  background:#fff; color:#142238; font:inherit; font-size:15px; transition:border-color .15s,box-shadow .15s;
+}
+body.tuition-form-page #hire-form textarea { min-height:110px; resize:vertical; }
+body.tuition-form-page #hire-form input:focus,
+body.tuition-form-page #hire-form select:focus,
+body.tuition-form-page #hire-form textarea:focus { outline:none; border-color:#3977d5; box-shadow:0 0 0 3px rgba(57,119,213,.14); }
+body.tuition-form-page #hire-form .form-submit { margin-top:5px; }
+body.tuition-form-page #hire-form .submit-btn { min-height:50px; padding:13px 22px; border:0; border-radius:11px; background:#176b4d; color:#fff; font-weight:800; cursor:pointer; }
+body.tuition-form-page #hire-form .submit-btn:hover { background:#10543c; }
+body.tuition-form-page .ft-privacy { margin:10px 0 0; color:#66758a; font-size:12px; line-height:1.6; }
+body.tuition-form-page .tutor-register-card { margin-block:38px !important; }
+@media(max-width:680px) {
+ body.tuition-form-page main > .hero { padding:48px 20px 56px; }
+ body.tuition-form-page .difference,body.tuition-form-page .form-section { padding-block:48px; }
+ body.tuition-form-page #hire-form form { grid-template-columns:1fr; gap:14px; }
+ body.tuition-form-page #hire-form .form-group.full-width,body.tuition-form-page #hire-form .form-submit { grid-column:1; }
+ body.tuition-form-page .form-card { border-radius:17px; }
+}
