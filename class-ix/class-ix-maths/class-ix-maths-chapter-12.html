@@ -224,7 +224,7 @@
 <p><strong>(ii) List all angles of ABCD adjacent to ∠A. List all angles opposite to ∠A.</strong></p>
 <p><strong>(iii) Define a pair of opposite sides and a pair of opposite angles without using the names of the vertices.</strong></p>
 <p><strong>Solution:</strong></p>
-<p><strong>(i)</strong> The sides adjacent to AB are AD and BC? A side is adjacent to AB only when it has an endpoint in common with AB. Therefore the adjacent sides are AD and BC? More precisely, the sides of ABCD are AB, BC, CD and DA; only <strong>BC and DA</strong> share one endpoint with AB. The side opposite AB is <strong>CD</strong>.</p>
+<p><strong>(i)</strong> The sides adjacent to AB are <strong>BC and DA</strong>, because each shares one endpoint with AB. The side opposite AB is <strong>CD</strong>.</p>
 <p><strong>(ii)</strong> The angles adjacent to ∠A are <strong>∠B and ∠D</strong>. The angle opposite ∠A is <strong>∠C</strong>.</p>
 <p><strong>(iii)</strong> A pair of opposite sides consists of two sides that have no common endpoint. A pair of opposite angles consists of two internal angles at non-adjacent vertices.</p>
 </div>
@@ -460,10 +460,10 @@
 <h3>12. (i) Suppose ABCD is a parallelogram and M, N are midpoints of AB and CD respectively. Show that segments DM and BN trisect segment AC.</h3>
 <p><strong>(ii) Use part (i) to find a procedure to trisect any given segment PQ. Find two other ways to trisect PQ, one using Exercise 11 above and a third using the Centroid Theorem.</strong></p>
 <p><strong>Solution:</strong></p>
-<p><strong>(i)</strong> Let DM meet AC at X and BN meet AC at Y. Use coordinates for a concise proof: let A=(0,0), B=(2,0), D=(u,v), and C=(u+2,v); then M=(1,0) and N=(u+1,v). Line DM has points D+t(M−D), and its intersection with AC (points sC) occurs at t=2/3, s=1/3. Thus AX = AC/3. Similarly, BN meets AC at s=2/3, so AY=2AC/3. Hence AX = XY = YC = AC/3; the segments DM and BN trisect AC.</p>
+<p><strong>(i)</strong> Let DM meet AC at X and BN meet AC at Y. Take coordinates A=(0,0), B=(1,0), D=(u,v), and C=(u+1,v), so ABCD is a parallelogram. Then M=(1/2,0) and N=(u+1/2,v). Parametrising the line DM and setting it equal to a point sC gives s=1/3. Similarly, parametrising BN and setting it equal to sC gives s=2/3. Therefore AX=AC/3 and AY=2AC/3, so AX=XY=YC=AC/3. Hence DM and BN trisect AC.</p>
 <p><strong>(ii) Method 1:</strong> Construct a parallelogram with PQ as a diagonal (for example, choose a point R off PQ and complete parallelogram PRQS). Mark midpoints of the two opposite sides corresponding to M and N and join them to the opposite vertices as in part (i). The two intersections on diagonal PQ divide it into three equal parts.</p>
 <p><strong>Method 2 (using Exercise 11):</strong> Draw a ray from P and mark three equal consecutive segments on it. Join the third marked point to Q. Through the first and second marks draw parallels to that joining line; their intersections with PQ divide PQ into three equal parts by the proportionality result.</p>
-<p><strong>Method 3 (using the Centroid Theorem):</strong> Construct any triangle having PQ as one side. Draw the median from the opposite vertex and locate the centroid; the centroid divides the median in a 2:1 ratio, not the base. To trisect PQ, use a second auxiliary triangle and its median/centroid so that the parallel line through the centroid creates the required one-third and two-third points on PQ. The proportionality from a centroid construction supplies the two trisection points.</p>
+<p><strong>Method 3 (using the Centroid Theorem):</strong> Construct any triangle PQR. Let G be its centroid. Through G draw a line parallel to QR meeting PQ at X. Since the centroid is two-thirds of the way from P along the median, the line parallel to QR cuts side PQ at the two-thirds point: PX=2PQ/3. Through G draw a line parallel to PR meeting PQ at Y. Applying the same argument from vertex Q gives QY=2PQ/3, so PY=PQ/3. Thus Y and X trisect PQ.</p>
 </div>
 
 <div class="solution">
