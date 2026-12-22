@@ -244,13 +244,7 @@
 
 <div class="solution">
 <h3>4. Consider three non-collinear points A, B, C and draw the lines AB, BC, CA. For every possible location of point D in the plane outside these lines, decide if ABCD is self-intersecting, non-convex, or convex. (Hint: the three lines divide the plane into 7 regions.)</h3>
-<p><strong>Solution:</strong> The three lines divide the plane into seven regions: the interior of triangle ABC, three regions adjacent to its sides on the outside, and three unbounded corner regions beyond its vertices. The classification depends on the region containing D:</p>
-<ul>
-<li>If D lies in the interior of triangle ABC, the order A-B-C-D gives a simple concave quadrilateral (the side DA cuts across the triangle); its classification is non-convex.</li>
-<li>If D lies in one of the three regions adjacent to a side of triangle ABC, the four sides can be drawn without crossing and all internal angles are less than 180°; ABCD is convex when the point lies on the exterior side that gives the cyclic boundary order.</li>
-<li>If D lies in a corner region beyond A, B or C, one pair of non-adjacent sides crosses; ABCD is self-intersecting.</li>
-</ul>
-<p>For a fully systematic sketch, label the seven regions and trace segments AB, BC, CD and DA in that order. The test is whether non-adjacent sides cross; if they do not, check whether one internal angle exceeds 180° to distinguish concave from convex. No point D is on any of the three lines, so no degenerate case occurs.</p>
+<p><strong>Solution:</strong> The three lines divide the plane into seven regions. In each region, join the vertices in the prescribed order A–B–C–D. Test the two pairs of non-adjacent sides, AB with CD and BC with DA: if either pair crosses, ABCD is self-intersecting. If neither pair crosses, inspect its internal angles; one reflex angle makes it non-convex, while four angles below 180° make it convex. The region inside triangle ABC gives a simple non-convex quadrilateral. The remaining six regions must be tested separately; it is not correct to assign one common classification to all three side-regions or to all three corner-regions. This segment-intersection and angle test gives the classification directly from the figure without relying only on whether D is inside or outside triangle ABC.</p>
 </div>
 
 <div class="solution">
