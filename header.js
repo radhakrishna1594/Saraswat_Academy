@@ -133,11 +133,15 @@
     if (section) section.remove();
   }
 
-  // Load shared home-tutor enquiry and testimonial assets on all tutor pages.
-  // The enquiry script loads first so the carousel can position itself before the form.
+  // Keep the redesigned main tuition landing page self-contained. Its enquiry form
+  // is authored in HTML and must not be removed/replaced by the legacy form injector.
+  // The legacy testimonial carousel is intentionally no longer loaded because its
+  // repository data contains draft entries that require verification before display.
   function loadTutorEnquiryExperience() {
     const pathname = window.location.pathname || '';
-    if (!pathname.includes('/home-tutor/') || pathname.endsWith('/join-as-a-tutor.html')) return;
+    if (!pathname.includes('/home-tutor/') ||
+        pathname.endsWith('/join-as-a-tutor.html') ||
+        pathname.endsWith('/home-tuition-online-classes.html')) return;
 
     function ensureStylesheet(id, href) {
       if (document.getElementById(id)) return;
@@ -175,11 +179,7 @@
     }
 
     ensureStylesheet('sa-tutor-enquiry-style', '/assets/tutor-enquiry.css');
-    ensureStylesheet('sa-tutor-testimonials-style', '/assets/tutor-testimonials.css');
-
-    ensureScript('sa-tutor-enquiry-script', '/assets/tutor-enquiry.js?v=20261023-whatsapp', function () {
-      ensureScript('sa-tutor-testimonials-script', '/assets/tutor-testimonials.js');
-    });
+    ensureScript('sa-tutor-enquiry-script', '/assets/tutor-enquiry.js?v=20261023-whatsapp');
   }
 
     // Bind immediately when possible and also after the page/header is ready.
