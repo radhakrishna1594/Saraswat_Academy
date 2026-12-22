@@ -1,0 +1,111 @@
+/* Saraswat Academy home-tutor landing page redesign — scoped to this page only. */
+body.sa-tutor-redesign{--sa-green:#176b4d;--sa-deep:#102b24;--sa-gold:#e9bd62;--sa-ink:#172438;--sa-muted:#667487;--sa-line:#e3e9e5;margin:0;color:var(--sa-ink);font-family:Arial,Helvetica,sans-serif;line-height:1.65;background:#fff;padding-bottom:0}
+body.sa-tutor-redesign *{box-sizing:border-box}
+body.sa-tutor-redesign a{text-decoration:none}
+body.sa-tutor-redesign .sa-tutor-breadcrumb{max-width:1200px;margin:0 auto;padding:14px 22px;color:#68766e;font-size:13px;display:flex;gap:10px}
+body.sa-tutor-redesign .sa-tutor-breadcrumb a{color:var(--sa-green)}
+body.sa-tutor-redesign .sa-tutor-hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#102b24 0%,#174a37 58%,#1b6045 100%);color:#fff;padding:clamp(52px,7vw,94px) 22px}
+body.sa-tutor-redesign .sa-tutor-hero-inner,body.sa-tutor-redesign .sa-tutor-container{max-width:1160px;margin:0 auto;position:relative;z-index:1}
+body.sa-tutor-redesign .sa-tutor-hero-inner{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(270px,.75fr);gap:clamp(35px,7vw,90px);align-items:center}
+body.sa-tutor-redesign .sa-tutor-eyebrow{font-size:11px;letter-spacing:2px;font-weight:800;color:#b78b3e;margin:0 0 14px}
+body.sa-tutor-redesign .sa-tutor-hero .sa-tutor-eyebrow{color:#f2d58e}
+body.sa-tutor-redesign .sa-tutor-hero h1{font-size:clamp(38px,5.4vw,66px);line-height:1.08;letter-spacing:-2px;max-width:760px;margin:0 0 20px;color:#fff}
+body.sa-tutor-redesign .sa-tutor-hero h1 span{color:#f1d28a}
+body.sa-tutor-redesign .sa-tutor-lead{font-size:17px;line-height:1.8;color:#e3eee8;max-width:690px;margin:0}
+body.sa-tutor-redesign .sa-tutor-hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+body.sa-tutor-redesign .sa-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;border:1px solid transparent;border-radius:8px;padding:13px 19px;font-size:14px;font-weight:750;line-height:1.3;transition:transform .18s ease,background .18s ease}
+body.sa-tutor-redesign .sa-button:hover{transform:translateY(-2px)}
+body.sa-tutor-redesign .sa-button-primary{background:#e9bd62;color:#182b22}
+body.sa-tutor-redesign .sa-button-primary:hover{background:#f3d48e}
+body.sa-tutor-redesign .sa-button-light{background:#fff;color:#164a35}
+body.sa-tutor-redesign .sa-button-outline{border-color:#176b4d;color:#176b4d;background:transparent}
+body.sa-tutor-redesign .sa-tutor-trust-points{display:flex;flex-wrap:wrap;gap:10px 22px;padding:0;margin:26px 0 0;list-style:none;color:#d9e8df;font-size:12px}
+body.sa-tutor-redesign .sa-tutor-trust-points li:before{content:"✓";color:#f2d58e;font-weight:900;margin-right:7px}
+body.sa-tutor-redesign .sa-tutor-hero-panel{background:#fff;color:var(--sa-ink);padding:27px 29px;border-radius:14px;box-shadow:0 22px 70px #071b1470;max-width:390px;width:100%;justify-self:end}
+body.sa-tutor-redesign .sa-panel-label{font-size:10px;font-weight:850;letter-spacing:1.5px;color:#8a713e}
+body.sa-tutor-redesign .sa-panel-number{display:inline-block;color:#176b4d;font-weight:850;font-size:12px;margin-top:17px}
+body.sa-tutor-redesign .sa-tutor-hero-panel h2{display:inline-block;font-size:19px;margin:0 0 0 9px;color:#172438}
+body.sa-tutor-redesign .sa-tutor-hero-panel p{margin:3px 0 0 30px;color:#687487;font-size:13px}
+body.sa-tutor-redesign .sa-panel-rule{height:1px;background:#e8ece8;margin-top:14px}
+body.sa-tutor-redesign .sa-tutor-hero-shape{position:absolute;width:440px;height:440px;border:1px solid #ffffff12;border-radius:50%;right:-160px;bottom:-310px}
+body.sa-tutor-redesign .sa-tutor-section{padding:clamp(48px,6vw,82px) 22px}
+body.sa-tutor-redesign .sa-tutor-section-heading{max-width:720px;margin:0 auto 34px;text-align:center}
+body.sa-tutor-redesign .sa-tutor-section h2{font-size:clamp(28px,3.6vw,42px);line-height:1.2;letter-spacing:-.8px;margin:0 0 14px;color:#172438}
+body.sa-tutor-redesign .sa-tutor-section-heading>p:last-child,body.sa-tutor-redesign .sa-tutor-two-column>div>p:not(.sa-tutor-eyebrow),body.sa-tutor-locality-callout>div>p:not(.sa-tutor-eyebrow),body.sa-tutor-education-box>div>p:not(.sa-tutor-eyebrow),body.sa-register-box>div>p:not(.sa-tutor-eyebrow){color:var(--sa-muted);margin:0;line-height:1.8}
+body.sa-tutor-redesign .sa-tutor-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+body.sa-tutor-redesign .sa-tutor-service-card{border:1px solid var(--sa-line);border-radius:12px;padding:27px;background:#fff;box-shadow:0 8px 30px #183b2410}
+body.sa-tutor-redesign .sa-service-icon{display:grid;place-items:center;width:45px;height:45px;border-radius:11px;background:#edf5ef;color:#176b4d;font-size:24px;margin-bottom:17px}
+body.sa-tutor-redesign .sa-tutor-service-card h3{font-size:20px;margin:0 0 9px;color:#172438}
+body.sa-tutor-redesign .sa-tutor-service-card p{font-size:14px;line-height:1.75;color:var(--sa-muted);margin:0 0 18px}
+body.sa-tutor-redesign .sa-tutor-service-card a,body.sa-tutor-redesign .sa-text-link{color:#176b4d;font-size:13px;font-weight:800}
+body.sa-tutor-redesign .sa-tutor-classes{background:#f5f8f5}
+body.sa-tutor-redesign .sa-tutor-two-column{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+body.sa-tutor-redesign .sa-tutor-two-column>div>p:not(.sa-tutor-eyebrow){margin:0 0 20px}
+body.sa-tutor-redesign .sa-class-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+body.sa-tutor-redesign .sa-class-grid span,body.sa-tutor-redesign .sa-subject-grid span{padding:14px 9px;text-align:center;border:1px solid #dce7df;background:#fff;border-radius:8px;color:#284536;font-weight:750;font-size:13px}
+body.sa-tutor-redesign .sa-subject-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+body.sa-tutor-redesign .sa-process-grid{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:0;margin:0}
+body.sa-tutor-redesign .sa-process-grid li{padding:25px;border:1px solid var(--sa-line);border-radius:10px;background:#fff}
+body.sa-tutor-redesign .sa-process-grid li>span{color:#b18335;font-weight:900;font-size:13px}
+body.sa-tutor-redesign .sa-process-grid h3{font-size:18px;margin:10px 0 8px}
+body.sa-tutor-redesign .sa-process-grid p{color:var(--sa-muted);font-size:14px;line-height:1.7;margin:0}
+body.sa-tutor-redesign .sa-tutor-localities{background:#f6f8f6}
+body.sa-tutor-redesign .sa-tutor-locality-callout,body.sa-tutor-redesign .sa-tutor-education-box{display:flex;align-items:center;justify-content:space-between;gap:28px}
+body.sa-tutor-redesign .sa-tutor-locality-callout>div,body.sa-tutor-redesign .sa-tutor-education-box>div{max-width:740px}
+body.sa-tutor-redesign .sa-tutor-locality-callout h2,body.sa-tutor-redesign .sa-tutor-education-box h2{margin-bottom:9px}
+body.sa-tutor-redesign .sa-faq-list{max-width:850px;margin:0 auto;border-top:1px solid var(--sa-line)}
+body.sa-tutor-redesign .sa-faq-list details{border-bottom:1px solid var(--sa-line);padding:18px 4px}
+body.sa-tutor-redesign .sa-faq-list summary{cursor:pointer;font-weight:750;color:#233b2e}
+body.sa-tutor-redesign .sa-faq-list details p{color:var(--sa-muted);font-size:14px;line-height:1.75;margin:12px 0 0}
+body.sa-tutor-redesign .sa-parent-enquiry{background:#f3f7f3}
+body.sa-tutor-redesign .sa-enquiry-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:55px;align-items:start}
+body.sa-tutor-redesign .sa-enquiry-copy h2{font-size:clamp(30px,4vw,45px);line-height:1.16;margin:0 0 16px}
+body.sa-tutor-redesign .sa-enquiry-copy>p:not(.sa-tutor-eyebrow){color:var(--sa-muted);line-height:1.8}
+body.sa-tutor-redesign .sa-enquiry-phone{display:inline-flex;gap:12px;align-items:center;margin-top:20px;color:#176b4d}
+body.sa-tutor-redesign .sa-enquiry-phone>span:first-child{display:grid;place-items:center;width:43px;height:43px;border-radius:50%;background:#e2eee5;font-size:20px}
+body.sa-tutor-redesign .sa-enquiry-phone small,body.sa-tutor-redesign .sa-enquiry-phone strong{display:block}
+body.sa-tutor-redesign .sa-enquiry-phone small{font-size:12px;color:var(--sa-muted)}
+body.sa-tutor-redesign .sa-enquiry-phone strong{font-size:19px}
+body.sa-tutor-redesign .sa-enquiry-email{font-size:13px}
+body.sa-tutor-redesign .sa-enquiry-email a{color:#176b4d;font-weight:700}
+body.sa-tutor-redesign .sa-parent-form{background:#fff;border:1px solid var(--sa-line);border-radius:13px;padding:clamp(21px,3vw,34px);box-shadow:0 12px 40px #153b2410}
+body.sa-tutor-redesign .sa-parent-form h3{font-size:23px;margin:0 0 2px}
+body.sa-tutor-redesign .sa-form-required{font-size:12px;color:#7b8791;margin:0 0 22px}
+body.sa-tutor-redesign .sa-parent-form label{display:block;font-size:12px;font-weight:750;color:#33483b;margin:15px 0 6px}
+body.sa-tutor-redesign .sa-parent-form label span{font-weight:400;color:#7b8791}
+body.sa-tutor-redesign .sa-parent-form input,body.sa-tutor-redesign .sa-parent-form select,body.sa-tutor-redesign .sa-parent-form textarea{width:100%;min-width:0;border:1px solid #d5dfd8;border-radius:7px;background:#fff;padding:12px 13px;color:#1d2d23;font:inherit;font-size:14px;min-height:45px}
+body.sa-tutor-redesign .sa-parent-form input:focus,body.sa-tutor-redesign .sa-parent-form select:focus,body.sa-tutor-redesign .sa-parent-form textarea:focus{outline:3px solid #176b4d22;border-color:#176b4d}
+body.sa-tutor-redesign .sa-form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+body.sa-tutor-redesign .sa-form-submit{width:100%;margin-top:21px;border:0;cursor:pointer}
+body.sa-tutor-redesign .sa-form-privacy{font-size:11px;color:#77847b;line-height:1.6;margin:12px 0 0}
+body.sa-tutor-redesign .sa-form-status{font-size:12px;color:#176b4d}
+body.sa-tutor-redesign .sa-tutor-educational{padding-top:54px;padding-bottom:54px}
+body.sa-tutor-redesign .sa-tutor-register{background:#123b2b;color:#fff;padding:42px 22px}
+body.sa-tutor-redesign .sa-register-box{display:flex;align-items:center;justify-content:space-between;gap:25px}
+body.sa-tutor-redesign .sa-register-box h2{font-size:28px;margin:0 0 7px;color:#fff}
+body.sa-tutor-redesign .sa-register-box .sa-tutor-eyebrow{color:#f2d58e}
+body.sa-tutor-redesign .sa-register-box>div>p:not(.sa-tutor-eyebrow){color:#d6e5dc}
+body.sa-tutor-redesign .sa-mobile-contact{display:none}
+@media(max-width:800px){
+ body.sa-tutor-redesign .sa-tutor-hero-inner,body.sa-tutor-redesign .sa-tutor-two-column,body.sa-tutor-redesign .sa-enquiry-layout{grid-template-columns:1fr}
+ body.sa-tutor-redesign .sa-tutor-hero-panel{justify-self:start;max-width:100%}
+ body.sa-tutor-redesign .sa-tutor-service-grid{grid-template-columns:1fr}
+ body.sa-tutor-redesign .sa-subject-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body.sa-tutor-redesign .sa-process-grid{grid-template-columns:1fr}
+ body.sa-tutor-redesign .sa-tutor-locality-callout,body.sa-tutor-redesign .sa-tutor-education-box,body.sa-tutor-redesign .sa-register-box{align-items:flex-start;flex-direction:column}
+ body.sa-tutor-redesign .sa-mobile-contact{position:fixed;z-index:999;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid #dce5df;box-shadow:0 -5px 25px #132b1b18;padding:7px max(10px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+ body.sa-tutor-redesign .sa-mobile-contact a{display:flex;align-items:center;justify-content:center;gap:7px;color:#176b4d;font-size:12px;font-weight:800;padding:8px 4px}
+ body.sa-tutor-redesign{padding-bottom:62px}
+}
+@media(max-width:520px){
+ body.sa-tutor-redesign .sa-tutor-hero{padding:43px 18px}
+ body.sa-tutor-redesign .sa-tutor-hero h1{font-size:39px;letter-spacing:-1.2px}
+ body.sa-tutor-redesign .sa-tutor-lead{font-size:15px}
+ body.sa-tutor-redesign .sa-tutor-hero-actions .sa-button{width:100%}
+ body.sa-tutor-redesign .sa-tutor-section{padding-left:18px;padding-right:18px}
+ body.sa-tutor-redesign .sa-class-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.sa-tutor-redesign .sa-subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.sa-tutor-redesign .sa-form-row{grid-template-columns:1fr;gap:0}
+ body.sa-tutor-redesign .sa-parent-form{padding:20px 16px}
+}
+@media(prefers-reduced-motion:reduce){body.sa-tutor-redesign .sa-button{transition:none}}
