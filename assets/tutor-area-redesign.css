@@ -1,0 +1,79 @@
+/* Saraswat Academy — locality landing-page refinement */
+body.tuition-page:has(.local-area-guide) { background:#f7f9fc; }
+body.tuition-page:has(.local-area-guide) .breadcrumb { padding-block:18px; }
+body.tuition-page:has(.local-area-guide) main > .section:first-child {
+  padding:clamp(54px,8vw,100px) 0 76px;
+  background:radial-gradient(circle at 88% 12%,rgba(238,190,82,.2),transparent 28%),linear-gradient(135deg,#fff 0%,#f2f6fb 100%);
+}
+body.tuition-page:has(.local-area-guide) main > .section:first-child .container::after { content:none; }
+body.tuition-page:has(.local-area-guide) main > .section:first-child .section-title {
+  max-width:850px; font-size:clamp(38px,6vw,68px); letter-spacing:-.045em;
+}
+body.tuition-page:has(.local-area-guide) main > .section:first-child .section-intro {
+  max-width:760px; font-size:clamp(16px,1.7vw,19px); line-height:1.8;
+}
+body.tuition-page:has(.local-area-guide) main > .section:first-child .service-grid {
+  grid-template-columns:minmax(0,900px); margin-top:34px;
+}
+body.tuition-page:has(.local-area-guide) main > .section:first-child .service-card {
+  min-height:0; padding:clamp(25px,4vw,42px); border-radius:26px;
+}
+body.tuition-page:has(.local-area-guide) main > .section:first-child .service-card h2 {
+  margin:0 0 12px; font:800 clamp(22px,3vw,30px)/1.2 "Manrope",Arial,sans-serif; color:var(--sa-ink);
+}
+body.tuition-page:has(.local-area-guide) .local-area-guide {
+  padding:76px 0; background:#fff;
+}
+body.tuition-page:has(.local-area-guide) .local-area-guide .difference-grid {
+  grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:34px;
+}
+body.tuition-page:has(.local-area-guide) .local-area-guide .difference-card {
+  min-height:225px; padding:26px; border:1px solid #e1e8f0; border-top:3px solid #e8b64c;
+  border-radius:18px; background:linear-gradient(160deg,#fff,#f9fbfd); box-shadow:0 12px 34px rgba(15,31,52,.055);
+}
+body.tuition-page:has(.local-area-guide) .local-area-guide .difference-card h3 {
+  font-size:19px; line-height:1.3;
+}
+body.tuition-page:has(.local-area-guide) .local-area-guide .local-reference-points {
+  margin:28px 0 0; padding:18px 20px; border-left:4px solid #e8b64c; border-radius:0 12px 12px 0;
+  background:#fff8e8; color:#4c5666; line-height:1.75;
+}
+body.tuition-page:has(.local-area-guide) .enquiry {
+  padding:78px 0; background:linear-gradient(180deg,#f4f7fb,#fff);
+}
+body.tuition-page:has(.local-area-guide) .enquiry .section-title { font-size:clamp(34px,5vw,54px); }
+body.tuition-page:has(.local-area-guide) .enquiry-grid { gap:22px; margin-top:32px; }
+body.tuition-page:has(.local-area-guide) .contact-card,
+body.tuition-page:has(.local-area-guide) .form-card {
+  border-radius:22px; box-shadow:0 16px 42px rgba(15,31,52,.09);
+}
+body.tuition-page:has(.local-area-guide) .form-card {
+  padding:clamp(20px,3vw,32px); border:1px solid #e1e8f0; background:#fff;
+}
+body.tuition-page:has(.local-area-guide) .form-card h3 {
+  margin-top:0; font:800 25px/1.2 "Manrope",Arial,sans-serif; color:var(--sa-ink);
+}
+body.tuition-page:has(.local-area-guide) .form-card input,
+body.tuition-page:has(.local-area-guide) .form-card select,
+body.tuition-page:has(.local-area-guide) .form-card textarea {
+  min-height:46px; border:1px solid #cfd9e5; border-radius:10px; padding:11px 12px;
+}
+body.tuition-page:has(.local-area-guide) .form-card input:focus,
+body.tuition-page:has(.local-area-guide) .form-card select:focus,
+body.tuition-page:has(.local-area-guide) .form-card textarea:focus {
+  outline:3px solid rgba(61,120,255,.13); border-color:#477fe7;
+}
+body.tuition-page:has(.local-area-guide) .form-submit .btn { min-height:48px; padding:13px 22px; }
+body.tuition-page:has(.local-area-guide) .sa-enquiry-privacy { color:#66758a; font-size:12px; line-height:1.6; }
+body.tuition-page:has(.local-area-guide) .tutor-register-card { margin-block:42px !important; }
+@media(max-width:800px) {
+ body.tuition-page:has(.local-area-guide) .local-area-guide .difference-grid { grid-template-columns:1fr; }
+ body.tuition-page:has(.local-area-guide) .local-area-guide .difference-card { min-height:0; }
+ body.tuition-page:has(.local-area-guide) .enquiry-grid { grid-template-columns:1fr; }
+}
+@media(max-width:560px) {
+ body.tuition-page:has(.local-area-guide) main > .section:first-child { padding:42px 0 54px; }
+ body.tuition-page:has(.local-area-guide) .local-area-guide, body.tuition-page:has(.local-area-guide) .enquiry { padding:54px 0; }
+ body.tuition-page:has(.local-area-guide) .form-grid { grid-template-columns:1fr; }
+ body.tuition-page:has(.local-area-guide) .form-grid .field.full { grid-column:1; }
+}
