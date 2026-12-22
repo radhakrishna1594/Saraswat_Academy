@@ -133,15 +133,16 @@
     if (section) section.remove();
   }
 
-  // Keep the redesigned main tuition landing page self-contained. Its enquiry form
-  // is authored in HTML and must not be removed/replaced by the legacy form injector.
+  // Keep the redesigned landing and Find a Tutor pages self-contained. Their enquiry
+  // forms are authored in HTML and must not be removed/replaced by the legacy injector.
   // The legacy testimonial carousel is intentionally no longer loaded because its
   // repository data contains draft entries that require verification before display.
   function loadTutorEnquiryExperience() {
     const pathname = window.location.pathname || '';
     if (!pathname.includes('/home-tutor/') ||
         pathname.endsWith('/join-as-a-tutor.html') ||
-        pathname.endsWith('/home-tuition-online-classes.html')) return;
+        pathname.endsWith('/home-tuition-online-classes.html') ||
+        pathname.endsWith('/find-a-tutor.html')) return;
 
     function ensureStylesheet(id, href) {
       if (document.getElementById(id)) return;
