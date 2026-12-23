@@ -9,6 +9,7 @@
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/assets/styles.css">
 <link rel="stylesheet" href="/header.css">
+<link rel="stylesheet" href="/assets/tutor-registration-redesign.css?v=20261222">
 <script src="/config.js"></script>
 <script src="/header.js"></script>
 <script src="/loader.js"></script>
@@ -32,13 +33,12 @@
 <form class="tr-form tr-grid"
       action="https://formsubmit.co/grassrootedtech@gmail.com"
       method="POST"
-      enctype="multipart/form-data"
 >
 
     <input type="hidden" name="_subject" value="New Tutor Registration - Saraswat Academy">
     <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_captcha" value="false">
-    <input type="hidden" name="_next" value="https://www.saraswatacademy.in/home-tutor/tutor-registration-payment.html">
+    <input type="hidden" name="_captcha" value="true">
+    <input type="hidden" name="_next" value="https://www.saraswatacademy.in/thank-you-tutor.html">
 
     <div class="tr-section">1. Personal Information</div>
 
@@ -55,22 +55,6 @@
     <div class="tr-field">
         <label for="email">Email Address <span>*</span></label>
         <input type="email" id="email" name="Email Address" placeholder="Enter your email" autocomplete="email" required>
-    </div>
-
-    <div class="tr-field">
-        <label for="dob">Date of Birth</label>
-        <input type="date" id="dob" name="Date of Birth">
-    </div>
-
-    <div class="tr-field">
-        <label for="gender">Gender</label>
-        <select id="gender" name="Gender">
-            <option value="">Select</option>
-            <option>Male</option>
-            <option>Female</option>
-            <option>Other</option>
-            <option>Prefer not to say</option>
-        </select>
     </div>
 
     <div class="tr-field">
@@ -200,37 +184,7 @@
         <textarea id="teachingProfile" name="Teaching Profile" placeholder="Tell us about your teaching approach, strengths, specialisations, achievements or anything relevant."></textarea>
     </div>
 
-    <div class="tr-section">4. Identity &amp; Verification Information</div>
-
-    <div class="tr-field">
-        <label for="idType">Identity Document Type (for later verification)</label>
-        <select id="idType" name="Identity Document Type">
-            <option value="">Select document</option>
-            <option>Aadhaar Card</option>
-            <option>PAN Card</option>
-            <option>Driving Licence</option>
-            <option>Passport</option>
-            <option>Voter ID</option>
-            <option>Other Government ID</option>
-        </select>
-        <small class="tr-help">Use a government-issued identity document.</small>
-    </div>
-
-   
-
-    <div class="tr-field">
-        <label for="identityDocument">Identity Document Upload <span>*</span></label>
-        <input type="file" id="identityDocument" name="Identity Document Upload" accept=".jpg,.jpeg,.png,.pdf" required>
-        <small class="tr-help">Upload one clear image or PDF of a government-issued ID. For privacy, use a masked Aadhaar where possible. Never upload bank details, OTPs or PINs.</small>
-    </div>
-
-    <div class="tr-field">
-        <label for="tutorPhoto">Recent Photograph <span>*</span></label>
-        <input type="file" id="tutorPhoto" name="Tutor Photograph" accept=".jpg,.jpeg,.png" required>
-        <small class="tr-help">Upload a recent, clear passport-style photo in JPG or PNG format.</small>
-    </div>
-
-    <div class="tr-section">5. Additional Information</div>
+    <div class="tr-section">4. Additional Information</div>
 
     <div class="tr-field">
         <label for="languages">Languages You Can Teach In</label>
@@ -254,7 +208,7 @@
         <textarea id="additionalInfo" name="Additional Information" placeholder="Additional details about your profile or teaching availability."></textarea>
     </div>
 
-    <input type="hidden" name="Registration Status" value="Application submitted; payment confirmation pending">
+    <input type="hidden" name="Application Status" value="New tutor application received for review">
 
     <div class="tr-consent">
         <label>
@@ -268,13 +222,13 @@
     </div>
 
     <div class="tr-submit">
-        <button type="submit">Submit Registration &amp; Continue to Payment →</button>
-        <small>Your application will be emailed to Saraswat Academy. Registration is confirmed only after payment is verified.</small>
+        <button type="submit">Submit Tutor Application →</button>
+        <small>Submitting this application is free. Our team will review your details and contact you if further verification or next steps are required.</small>
     </div>
 
 </form>
 </div>
-<p class="tr-note"><strong>Privacy:</strong> Please do not upload or email full Aadhaar/PAN scans, bank details, passwords or OTPs through this form. If identity verification is needed, Saraswat Academy can explain a safer verification method separately.</p>
+<p class="tr-note"><strong>Privacy:</strong> This initial form does not request identity documents, photographs, full residential addresses or banking information. If your application progresses, we will explain any necessary verification steps separately. Never share OTPs, PINs or passwords.</p>
 </main>
 <section class="tr-bottom"><div class="tr-bottom-card"><div><h2>Looking for teaching opportunities?</h2><p>Complete your profile and tell us the areas, subjects and timings that suit you.</p></div><a class="tr-link" href="#registration-form" onclick="document.getElementById('registration-form')?.scrollIntoView({behavior:'smooth'});return false;">Go to Registration Form ↑</a></div></section>
 <div id="footer"></div>
