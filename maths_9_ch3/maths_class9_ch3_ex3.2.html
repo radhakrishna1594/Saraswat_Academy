@@ -44,7 +44,12 @@
     .answer p:first-child { margin-top:0; }
     .answer p:last-child { margin-bottom:0; }
     .answer ul { padding-left:22px; }
-    .equation { text-align:center; margin:12px 0; font-size:1.05rem; overflow-x:auto; }
+    .equation { text-align:center; margin:16px 0; font-size:1.08rem; overflow-x:auto; overflow-y:hidden; padding:4px 2px 7px; }
+    .solution-article .katex { font-size:1.08em; }
+    .solution-article .katex-display { margin:14px 0; padding:4px 0 7px; overflow-x:auto; overflow-y:hidden; }
+    .solution-article .katex-display > .katex { white-space:nowrap; }
+    .answer .equation + p { margin-top:10px; }
+    .answer hr { border:0; border-top:1px solid #e5eaf2; margin:22px 0; }
     .final-answer { display:inline-block; background:#edf7f0; border:1px solid #c8e6d0; border-radius:7px; padding:4px 10px; color:#155c2c; font-weight:700; }
     .note { padding:12px 15px; background:#fff8e8; border:1px solid #f2dfae; border-radius:8px; margin:14px 0; }
     .table-responsive { display:block; max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; margin:16px 0; }
@@ -223,24 +228,29 @@
 
   <div id="footer"></div>
   <script>
-    document.addEventListener('DOMContentLoaded', function () {
+    (function () {
       function renderPageMath() {
-        if (typeof renderMathInElement !== 'function') return;
-        renderMathInElement(document.querySelector('.solution-article'), {
+        const article = document.querySelector('.solution-article');
+        if (!article || typeof window.renderMathInElement !== 'function') return;
+        window.renderMathInElement(article, {
           delimiters: [
-            {left:'$$',right:'$$',display:true},
-            {left:'\\[',right:'\\]',display:true},
-            {left:'\\(',right:'\\)',display:false}
+            { left: '$', right: '$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '\\(', right: '\\)', display: false }
           ],
-          throwOnError:false
+          throwOnError: false,
+          strict: 'ignore',
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
         });
       }
-      if (typeof renderMathInElement === 'function') {
-        renderPageMath();
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', renderPageMath, { once: true });
       } else {
-        window.addEventListener('load', renderPageMath, {once:true});
+        renderPageMath();
       }
-    });
+      window.addEventListener('load', renderPageMath, { once: true });
+    })();
   </script>
 </body>
 </html>
