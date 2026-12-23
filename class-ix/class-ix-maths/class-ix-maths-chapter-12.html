@@ -170,7 +170,7 @@
 <section id="overview">
 <h2>Chapter Overview</h2>
 <p>Chapter 12, <em>Quadrilaterals</em>, from <em>Ganita Manjari — Grade 9, Part II</em>, develops the definition and classification of quadrilaterals, tests for parallelograms, applications of parallelograms, the midpoint and centroid theorems, Varignon’s theorem, and methods of tiling the plane with a quadrilateral.</p>
-<p>This page follows the order of the textbook. Every question in Exercise Sets 12.1–12.4 and End-of-Chapter Exercises 1–24 is included, along with the chapter’s “Think and Reflect” prompts. Question statements are reproduced as printed; solutions and explanations follow each statement.</p>
+
 </section>
 <section id="concepts">
 <h2>Important Concepts</h2>
@@ -190,9 +190,6 @@
 </tbody></table></div>
 </section>
 <section id="solutions">
-<h2>Complete Textbook Solutions — Chapter 12: Quadrilaterals</h2>
-<p><strong>Notation:</strong> In all solutions, “4-gon” is used in the sense explained in the chapter. Unless the question explicitly allows otherwise, a quadrilateral means a planar, non-self-intersecting quadrilateral. Diagrams are referred to by their textbook figure numbers.</p>
-
 <h2>Think and Reflect — Opening of Chapter (printed page 51)</h2>
 <h3>Can we use any given quadrilateral to tile the plane? If not, which quadrilaterals can be used and which cannot?</h3>
 <p><strong>Solution:</strong> Yes. Every planar quadrilateral can tile the plane using congruent copies of itself. A direct construction is to take two congruent copies of the quadrilateral and place one as a half-turn (180° rotation) of the other about the midpoint of one side. The two copies fit along that side and together form a parallelogram: opposite boundary sides are parallel because the corresponding segments are carried to equal, parallel segments by the half-turn. Parallelograms tile the plane by a translated grid. Replacing every parallelogram cell by its two quadrilateral halves gives a tiling by copies of the given quadrilateral. Convexity is not required; the construction also works for a non-convex quadrilateral.</p>
@@ -224,45 +221,62 @@
 <p><strong>(ii) List all angles of ABCD adjacent to ∠A. List all angles opposite to ∠A.</strong></p>
 <p><strong>(iii) Define a pair of opposite sides and a pair of opposite angles without using the names of the vertices.</strong></p>
 <p><strong>Solution:</strong></p>
-<p><strong>(i)</strong> The sides adjacent to AB are <strong>BC and DA</strong>, because each shares one endpoint with AB. The side opposite AB is <strong>CD</strong>.</p>
-<p><strong>(ii)</strong> The angles adjacent to ∠A are <strong>∠B and ∠D</strong>. The angle opposite ∠A is <strong>∠C</strong>.</p>
-<p><strong>(iii)</strong> A pair of opposite sides consists of two sides that have no common endpoint. A pair of opposite angles consists of two internal angles at non-adjacent vertices.</p>
+<img src="/class-ix/class-ix-maths/part-2/chapter-12-images/12.1-Q1.png" alt="Quadrilaterals" width="500" height="300">
 </div>
 
 <div class="solution">
 <h3>*2. You have used internal angles of quadrilaterals, but they too require an exact definition, just like how we gave one for a quadrilateral. Precisely define the internal angle of a quadrilateral at a given vertex. Your answer should work for a non-convex quadrilateral too. (Hint: use the opposite vertex as well.)</h3>
-<p><strong>Solution:</strong> Consider a quadrilateral ABCD and the angle at A. The two sides AB and AD are the arms of the angle. The internal angle at A is the angle between these two arms in the region containing the opposite vertex C. This definition selects the reflex angle at the dent of a non-convex quadrilateral, when that is the region containing C. In the same way, at any vertex, choose the angle between its two incident sides that contains the opposite vertex. Thus the definition works for both convex and non-convex quadrilaterals.</p>
+<p><strong>Solution:</p>
+
+  <img src="/class-ix/class-ix-maths/part-2/chapter-12-images/12.1-Q2.png" alt="Quadrilaterals" width="500" height="300">
+
+
+
 </div>
 
 <div class="solution">
 <h3>3. In a quadrilateral ABCD, suppose AB ‖ DC. Can ABCD be non-convex? What if we instead assume AB = CD? What if we instead assume ∠A = ∠C?</h3>
 <p><strong>Solution:</strong></p>
-<p><strong>Case 1: AB ‖ DC.</strong> No. In a simple quadrilateral, if one pair of opposite sides is parallel, the two remaining sides join their endpoints without crossing only in the convex arrangement. A non-convex arrangement would force a crossing or a degenerate side position.</p>
-<p><strong>Case 2: AB = CD.</strong> Yes. Equality of one pair of opposite sides alone does not force convexity. A concave quadrilateral can be constructed with those two opposite sides equal; no condition on the other pair follows.</p>
-<p><strong>Case 3: ∠A = ∠C.</strong> Yes. A non-convex quadrilateral may have equal opposite angles at A and C while the reflex angle is at B or D. Equality of one pair of opposite angles does not imply that the other pair is equal. Therefore this condition alone does not force a parallelogram.</p>
+
+
+<img src="/class-ix/class-ix-maths/part-2/chapter-12-images/12.1-Q3.png" alt="Quadrilaterals" width="500" height="300">
+
+
 </div>
 
 <div class="solution">
 <h3>4. Consider three non-collinear points A, B, C and draw the lines AB, BC, CA. For every possible location of point D in the plane outside these lines, decide if ABCD is self-intersecting, non-convex, or convex. (Hint: the three lines divide the plane into 7 regions.)</h3>
-<p><strong>Solution:</strong> The three lines divide the plane into seven regions. In each region, join the vertices in the prescribed order A–B–C–D. Test the two pairs of non-adjacent sides, AB with CD and BC with DA: if either pair crosses, ABCD is self-intersecting. If neither pair crosses, inspect its internal angles; one reflex angle makes it non-convex, while four angles below 180° make it convex. The region inside triangle ABC gives a simple non-convex quadrilateral. The remaining six regions must be tested separately; it is not correct to assign one common classification to all three side-regions or to all three corner-regions. This segment-intersection and angle test gives the classification directly from the figure without relying only on whether D is inside or outside triangle ABC.</p>
+<p><strong>Solution:</p>
+
+  <img src="/class-ix/class-ix-maths/part-2/chapter-12-images/12.1-Q4.png" alt="Quadrilaterals" width="500" height="300">
+
+
 </div>
 
 <div class="solution">
 <h3>5. Can a quadrilateral be both self-intersecting and non-planar?</h3>
-<p><strong>Solution:</strong> Yes, if “self-intersecting” means that two non-adjacent sides meet at a point in space. For example, choose four non-coplanar vertices A, B, C and D so that segments AB and CD cross in space. Their union is a non-planar 4-edge configuration and is also self-intersecting. The chapter’s ordinary quadrilaterals exclude both features, but the exercise asks whether a 4-gon can possess both when these restrictions are removed.</p>
+<p>Solution:</p>
+
+No, a quadrilateral cannot be both self-intersecting and non-planar.</p>
+
+
+    <p>Conclusion: Any self-intersecting quadrilateral is automatically planar (coplanar), making it impossible for it to be non-planar (skew).</p>
+
+</body>
+</html>
+
+
 </div>
 
-<h2>Think and Reflect — Converse of Parallelogram Properties (printed pages 57–58)</h2>
-<h3>Can you experiment and guess what the answers are?</h3>
-<p><strong>Solution:</strong> All three converses are true for a quadrilateral: if both pairs of opposite sides are equal, it is a parallelogram; if both pairs of opposite angles are equal, it is a parallelogram; and if its diagonals bisect each other, it is a parallelogram. Proofs are given in Theorems 2, 3 and 4 below in the textbook and are also used in Exercise Set 12.2.</p>
+
 <hr>
 
-<h2>Think and Reflect — Adjacent Angles (printed page 59)</h2>
+<h2>Think and Reflect — (printed page 59)</h2>
 <h3>The angles of a quadrilateral add up to 360°. Therefore, if the opposite angles are equal, what can we say about adjacent angles? Is the converse of your answer true? Conclude that Theorem 3 can also be stated as follows. “If each pair of adjacent angles in a quadrilateral ABCD …then ABCD is a parallelogram.” Fill in the blank.</h3>
 <p><strong>Solution:</strong> Let ∠A = ∠C = x and ∠B = ∠D = y. Since the angle sum is 360°, 2x + 2y = 360°, so x + y = 180°. Hence every pair of adjacent angles is supplementary. Conversely, if every pair of adjacent angles is supplementary, then ∠A + ∠B = 180° and ∠B + ∠C = 180°, which gives ∠A = ∠C; similarly, ∠B = ∠D. Therefore the blank is: <strong>“If each pair of adjacent angles in a quadrilateral ABCD adds up to 180°, then ABCD is a parallelogram.”</strong></p>
 <hr>
 
-<h2>Exercise Set 12.2 — Parallelograms</h2>
+<h2>Exercise Set 12.2</h2>
 <div class="solution">
 <h3>1. True or false?</h3>
 <p><strong>(i) A parallelogram with a right angle is a rectangle.</strong></p>
@@ -276,7 +290,11 @@
 
 <div class="solution">
 <h3>2. The diagonal AC of a parallelogram ABCD bisects ∠A. Show that it also bisects ∠C and that ABCD is a rhombus.</h3>
-<p><strong>Solution:</strong> Given AC bisects ∠A, so ∠BAC = ∠CAD. Since AB ‖ CD, alternate interior angles give ∠BAC = ∠ACD. Since AD ‖ BC, alternate interior angles give ∠CAD = ∠ACB. Therefore ∠ACD = ∠ACB, so AC bisects ∠C. In triangle ABC, ∠BAC = ∠ACB, hence the opposite sides BC = AB. In a parallelogram, opposite sides are equal: AB = CD and BC = AD. Thus AB = BC = CD = DA. Therefore ABCD is a rhombus.</p>
+<p>Solution:</p>
+
+<img src="/class-ix/class-ix-maths/part-2/chapter-12-images/12.2-Q2.png" alt="Quadrilaterals" width="500" height="300">
+
+
 </div>
 
 <div class="solution">
@@ -292,8 +310,10 @@
 
 <div class="solution">
 <h3>4. Let ABCD be a parallelogram with AB ≠ BC. Show that the pairwise intersection points of the four angle bisectors form the vertices of a rectangle (see Fig. 12.11). Why did we assume AB ≠ BC?</h3>
-<p><strong>Solution:</strong> Let the four internal angle bisectors meet consecutively at P, Q, R and S as in Fig. 12.11. Adjacent angles of a parallelogram are supplementary, so their measures add to 180°. The bisectors of two supplementary angles are perpendicular: their angles with the common side are half the two angles, whose sum is 90°. Thus each angle of PQRS is 90°. Therefore PQRS is a rectangle.</p>
-<p>The assumption AB ≠ BC excludes the special case in which ABCD is a rhombus (in a parallelogram, adjacent sides equal makes it a rhombus). In a rhombus, opposite angle bisectors lie on the same diagonals and the four pairwise intersections do not form four distinct vertices of a non-degenerate rectangle. Hence the condition ensures the stated four distinct intersection points.</p>
+
+<img src="/class-ix/class-ix-maths/part-2/chapter-12-images/12.2-Q4.png" alt="Quadrilaterals" width="500" height="300">
+
+
 </div>
 
 <h2>Think and Reflect — Midpoint Construction (printed page 62)</h2>
@@ -308,33 +328,221 @@
 
 <h2>Think and Reflect — Centroid Theorem (printed page 66)</h2>
 <h3>Give another proof of the Centroid Theorem using a clever construction that we will describe only partly and ask you to complete. Once again let M be the intersection point of the two medians CP and BQ. We want to show that the intersection point of line AM with side BC is the midpoint of BC. For this, extend AM up to a carefully chosen point S such that BSCM becomes a parallelogram. (Hint: To arrange MC ‖ BS, first note that PM and MC are along the same line. Now where should M be on segment AS? Does your placement of S also prove MB ‖ CS?)</h3>
-<p><strong>Solution:</strong> Let P be the midpoint of AB and Q the midpoint of AC, and let medians CP and BQ meet at M. Since B, M, Q are collinear, extend AM through M to S so that AM = MS (that is, M is the midpoint of AS). Since P and M lie on median CP, and C, M, P are collinear, the line BS can be drawn parallel to CM through B; similarly choose S on the line AM so that this construction makes BSCM a parallelogram. In that parallelogram, diagonals BC and SM bisect each other. Their intersection X is therefore the midpoint of BC. Since S, M and A are collinear, X is also the intersection of AM with BC. Hence the third median passes through M, proving concurrence. The centroid division ratio follows from the midpoint theorem applied to the relevant triangles: the vertex-to-centroid part is twice the centroid-to-midpoint part.</p>
+<p>Solution:</p>
+
+<img src="/class-ix/class-ix-maths/part-2/chapter-12-images/Centroid Theorem_ Another Proof.png" alt="Quadrilaterals" width="500" height="300">
+
 <hr>
 
-<h2>Exercise Set 12.3 — Midpoints and Medians</h2>
+<h2>Exercise Set 12.3</h2>
 <div class="solution">
 <h3>1. (i) If P, Q, R are the midpoints of sides AB, AC, BC respectively of ∆ABC, show that ∆PQR is congruent to ∆QPA and to two other triangles which you should identify.</h3>
 <p><strong>(ii) Suppose someone erases ∆ABC, leaving only ∆PQR on the paper. Can you reconstruct ∆ABC from ∆PQR?</strong></p>
-<p><strong>Solution:</strong></p>
-<p><strong>(i)</strong> Since P, Q and R are midpoints, AP = PB = AB/2, AQ = QC = AC/2 and BR = RC = BC/2. By the midpoint theorem, PQ = BC/2, PR = AC/2 and QR = AB/2. Thus:</p>
-<ul>
-<li>∆PQR has sides PQ = BC/2, PR = AC/2 and QR = AB/2.</li>
-<li>∆QPA has sides QP = BC/2, PA = AB/2 and AQ = AC/2.</li>
-<li>∆PRB has sides PR = AC/2, PB = AB/2 and BR = BC/2.</li>
-<li>∆QRC has sides QR = AB/2, QC = AC/2 and CR = BC/2.</li>
-</ul>
-<p>All four have the same three side lengths, so ∆PQR ≅ ∆QPA ≅ ∆PRB ≅ ∆QRC by SSS.</p>
-<p><strong>(ii)</strong> Yes. Draw through P a line parallel to QR and mark A on it so that PA = QR (on the side opposite R). Through Q draw a line parallel to PR and mark C so that QC = PR. Through R draw a line parallel to PQ and mark B so that RB = PQ. The parallel lines and equal lengths reconstruct the outer triangle; equivalently, the three side-midpoint segments determine the three original side lengths as twice the corresponding sides of PQR. The construction has two mirror-image orientations, which are congruent.</p>
+
+<img src="/class-ix/class-ix-maths/part-2/chapter-12-images/12.3-Q1.png" alt="Quadrilaterals" width="500" height="300">
+
+
+<h3>Solution:</h3>
+
+<p><strong>(i) Given:</strong> P, Q and R are the midpoints of sides AB, AC and BC, respectively, of &triangle;ABC.</p>
+
+<p><strong>To Prove:</strong></p>
+
+<p>&triangle;PQR &cong; &triangle;QPA and two other triangles.</p>
+
+<p><strong>Proof:</strong></p>
+
+<p>Since P, Q and R are the midpoints of AB, AC and BC, respectively, we have</p>
+
+<p>AP = PB = &frac12; AB &nbsp; ... (1)</p>
+
+<p>AQ = QC = &frac12; AC &nbsp; ... (2)</p>
+
+<p>BR = RC = &frac12; BC &nbsp; ... (3)</p>
+
+<p>By the Midpoint Theorem,</p>
+
+<p>PQ = &frac12; BC = BR = RC &nbsp; ... (4)</p>
+
+<p>PR = &frac12; AC = AQ = QC &nbsp; ... (5)</p>
+
+<p>QR = &frac12; AB = AP = PB &nbsp; ... (6)</p>
+
+<p>Now, in &triangle;PQR and &triangle;QPA,</p>
+
+<p>PQ = QP &nbsp; (Common side)</p>
+<p>QR = PA &nbsp; (From equations 1 and 6)</p>
+<p>PR = QA &nbsp; (From equations 2 and 5)</p>
+
+<p>&therefore; &triangle;PQR &cong; &triangle;QPA &nbsp; (SSS congruence criterion)</p>
+
+<p>Similarly, in &triangle;PQR and &triangle;RBP,</p>
+
+<p>PQ = RB</p>
+<p>QR = BP</p>
+<p>PR = RP &nbsp; (Common side)</p>
+
+<p>&therefore; &triangle;PQR &cong; &triangle;RBP &nbsp; (SSS congruence criterion)</p>
+
+<p>Also, in &triangle;PQR and &triangle;CRQ,</p>
+
+<p>PQ = CR</p>
+<p>QR = RQ &nbsp; (Common side)</p>
+<p>PR = CQ</p>
+
+<p>&therefore; &triangle;PQR &cong; &triangle;CRQ &nbsp; (SSS congruence criterion)</p>
+
+<p>Hence, &triangle;PQR is congruent to &triangle;QPA, &triangle;RBP and &triangle;CRQ.</p>
+
+<hr>
+
+<h3>(ii) Reconstruction of &triangle;ABC from &triangle;PQR</h3>
+
+<p><strong>Yes, we can reconstruct &triangle;ABC from &triangle;PQR.</strong></p>
+
+<p><strong>Construction:</strong></p>
+
+<ol>
+<li>Through P, draw a line parallel to QR.</li>
+<li>Through Q, draw a line parallel to PR. Let these two lines intersect at A.</li>
+<li>Through R, draw a line parallel to PQ. Let this line intersect the line through P at B and the line through Q at C.</li>
+</ol>
+
+<p>Thus, we obtain the required &triangle;ABC.</p>
+
+<p><strong>Verification:</strong></p>
+
+<p>Since AP is parallel to QR and AQ is parallel to PR, quadrilateral APRQ is a parallelogram.</p>
+
+<p>Therefore, AP = QR and AQ = PR.</p>
+
+<p>Similarly, quadrilateral PBQR is a parallelogram.</p>
+
+<p>Therefore, PB = QR and BR = PQ.</p>
+
+<p>Also, quadrilateral PQCR is a parallelogram.</p>
+
+<p>Therefore, QC = PR and RC = PQ.</p>
+
+<p>Hence,</p>
+
+<p>AP = PB, &nbsp; AQ = QC and BR = RC.</p>
+
+<p>Thus, P, Q and R are the midpoints of AB, AC and BC, respectively.</p>
+
+<p><strong>Hence, the original &triangle;ABC can be uniquely reconstructed from &triangle;PQR.</strong></p>
+
+<hr>
+
+
 </div>
 
 <div class="solution">
 <h3>2. In ∆ABC, let M and N be midpoints of AB and AC respectively. Let D be any point on BC. Show that MN bisects AD.</h3>
-<p><strong>Solution:</strong> Since M and N are the midpoints of AB and AC, the midpoint theorem gives MN ‖ BC. Because D lies on BC, segment BD lies along BC, so MN ‖ BD. In triangle ABD, M is the midpoint of AB and the line through M parallel to BD meets AD at N. By the converse of the midpoint theorem, N is the midpoint of AD. Therefore AN = ND, which means MN bisects AD.</p>
+<img src="/class-ix/class-ix-maths/part-2/chapter-12-images/12.3-Q2.png" alt="Quadrilaterals" width="500" height="300">
+
+
+<h3>Solution:</h3>
+
+<p><strong>Given:</strong> In &triangle;ABC, M and N are the midpoints of AB and AC, respectively. D is any point on BC. MN intersects AD at P.</p>
+
+<p><strong>To Prove:</strong> MN bisects AD, i.e., AP = PD.</p>
+
+<p><strong>Proof:</strong></p>
+
+<p>In &triangle;ABC,</p>
+
+<p>M and N are the midpoints of AB and AC, respectively.</p>
+
+<p>&therefore; AM = MB and AN = NC.</p>
+
+<p>By the Midpoint Theorem,</p>
+
+<p>MN &parallel; BC &nbsp; ... (1)</p>
+
+<p>Now, consider &triangle;ABD.</p>
+
+<p>M is the midpoint of AB.</p>
+
+<p>Also, MP &parallel; BD, since MN &parallel; BC and B, D, C are collinear.</p>
+
+<p>Therefore, by the converse of the Midpoint Theorem, P is the midpoint of AD.</p>
+
+<p>&therefore; AP = PD.</p>
+
+<p>Hence, MN bisects AD.</p>
+
+<p><strong>Hence proved.</strong></p>
+
 </div>
 
 <div class="solution">
 <h3>3. In a quadrilateral ABCD, suppose AB ‖ DC and AB ≠ CD. Suppose G and H are the midpoints of AC and BD respectively. Prove that GH ‖ AB. (Why did we assume AB ≠ CD?)</h3>
-<p><strong>Solution:</strong> Draw diagonal AC and let G be its midpoint. Through G draw a line parallel to AB meeting BD at H′. Since AB ‖ DC, this line is also parallel to DC. In triangle ADC, G is the midpoint of AC and GH′ ‖ DC, so by the converse of the midpoint theorem H′ is the midpoint of AD, not BD. Thus the correct direct setup is to use the other diagonal/triangles: the segment joining the midpoints of the diagonals of a trapezium is parallel to its parallel sides. To prove it, take M as the midpoint of AC. In triangle ABC, the segment joining M to the midpoint H of BD is not a side-midpoint segment, so introduce the diagonal intersection O. Because AB ‖ DC, triangles AOB and COD are similar, giving AO/OC = BO/OD = AB/CD. With G and H the diagonal midpoints, the midpoint separation vector is parallel to AB and DC (in coordinates, put D=(0,0), C=(c,0), A=(u,h), B=(u+a,h); then G=((u+c)/2,h/2), H=((u+a)/2,h/2), so GH is horizontal and hence parallel to AB). Thus GH ‖ AB. The condition AB ≠ CD excludes the parallelogram case: if AB = CD as well as AB ‖ DC, ABCD is a parallelogram and its diagonals bisect each other, so G=H and GH is not a defined segment.</p>
+
+
+<h3>Solution:</h3>
+
+<img src="/class-ix/class-ix-maths/part-2/chapter-12-images/12.3-Q3.png" alt="Quadrilaterals" width="500" height="300">
+
+<p><strong>Given:</strong> In quadrilateral ABCD, AB &parallel; DC and AB &ne; CD. G and H are the midpoints of diagonals AC and BD, respectively.</p>
+
+<p><strong>To Prove:</strong> GH &parallel; AB.</p>
+
+<p><strong>Construction:</strong> Through H, draw a line parallel to DC, meeting BC at F.</p>
+
+<p><strong>Proof:</strong></p>
+
+<p>In &triangle;BDC,</p>
+
+<p>H is the midpoint of BD.</p>
+
+<p>Also, HF &parallel; DC (By construction).</p>
+
+<p>Therefore, by the converse of the Midpoint Theorem, F is the midpoint of BC.</p>
+
+<p>&therefore; BF = FC &nbsp; ... (1)</p>
+
+<p>Now, in &triangle;ABC,</p>
+
+<p>G is the midpoint of AC (Given).</p>
+
+<p>F is the midpoint of BC (From equation 1).</p>
+
+<p>Therefore, by the Midpoint Theorem,</p>
+
+<p>GF &parallel; AB.</p>
+
+<p>Since HF &parallel; DC and AB &parallel; DC,</p>
+
+<p>HF &parallel; AB.</p>
+
+<p>But GF &parallel; AB and HF &parallel; AB, and both pass through F.</p>
+
+<p>&therefore; G, F and H are collinear.</p>
+
+<p>Hence, GH &parallel; AB.</p>
+
+<p><strong>Hence proved.</strong></p>
+
+<hr>
+
+<h3>Why did we assume AB &ne; CD?</h3>
+
+<p>If AB = CD and AB &parallel; DC, then one pair of opposite sides of quadrilateral ABCD is equal and parallel.</p>
+
+<p>Therefore, ABCD is a parallelogram.</p>
+
+<p>In a parallelogram, the diagonals bisect each other.</p>
+
+<p>Since G and H are the midpoints of diagonals AC and BD, respectively, we get:</p>
+
+<p>G = H.</p>
+
+<p>Thus, GH would be a zero-length segment, and no definite line GH could be drawn.</p>
+
+<p>Therefore, the condition AB &ne; CD is necessary to ensure that G and H are distinct points.</p>
+
+
 </div>
 
 <div class="solution">
@@ -348,9 +556,13 @@
 
 <div class="solution">
 <h3>5. Suppose PQRS is the Varignon parallelogram of ABCD.</h3>
-<p><strong>(i) Copy only PQRS on another paper. Show how you will recreate a congruent copy A′B′C′D′ of ABCD from PQRS. This will be relevant when we return to study tilings at the end of this chapter. (Hint: How will you place vertex A′? How will you place B′, C′ and D′?)</strong></p>
+<p><strong>(i) Copy only PQRS on another paper. Show how you will recreate a congruent copy A′B′C′D′ of ABCD from PQRS. This will be relevant when we return to study tilings at the end of this chapter. (Hint: How will you place vertex A′? How will you place B′, C′ and D′?)</strong></p> <br>
 <p><strong>(ii) There are multiple ways to construct A′B′C′D′ in (i). Justify why the quadrilateral A′B′C′D′ you constructed is congruent to ABCD. You may need to show why S is collinear with the points A′ and D′ that you constructed, and similarly for P, Q and R. (Hint: Use congruence of triangles, for example ∆SDR ≅ ∆SD′R.)</strong></p>
 <p><strong>(iii) Show that if PQRS is a square, then AC and BD are perpendicular and equal. Prove the converse.</strong></p>
+
+<img src="/class-ix/class-ix-maths/part-2/chapter-12-images/12.3-Q5.png" alt="Quadrilaterals" width="500" height="300">
+
+
 <p><strong>Solution:</strong></p>
 <p><strong>(i)</strong> The Varignon parallelogram gives the directions and lengths of the diagonals of ABCD: AC is parallel to PQ and AC = 2PQ; BD is parallel to QR and BD = 2QR. Reconstruct by drawing through P and R the lines parallel to AC (that is, parallel to PQ), and through Q and S the lines parallel to BD (parallel to QR), with the four original vertices placed at the intersections so that P, Q, R, S are respectively the midpoints of A′B′, B′C′, C′D′, D′A′. Equivalently, use the half-turn symmetry about each midpoint to locate the opposite endpoint on the same side line. This yields the four vertices.
 </p>
@@ -377,22 +589,187 @@
 
 <div class="solution">
 <h3>2. Mark the midpoint of the line drawn on the paper (see Fig. 12.33), given that the horizontal lines are equally spaced. Justify your answer.</h3>
-<p><strong>Solution:</strong> Let the drawn slant line meet the equally spaced horizontal lines at points in order. The equal spacing of the horizontal lines means the perpendicular distances between consecutive horizontal lines are equal. Along a straight transversal, the segments cut off between consecutive parallel lines are equal (the triangles formed by the transversal and any two parallel lines are similar, with equal corresponding vertical separation). Therefore the required midpoint is the point halfway along the slant segment between its two marked endpoints; in the figure, it is the intersection of the slant line with the middle horizontal line between the endpoint levels. Mark that intersection as the midpoint.</p>
+
+<img src="/class-ix/class-ix-maths/part-2/chapter-12-images/end-Q2.png" alt="Quadrilaterals" width="500" height="300">
 </div>
 
 <div class="solution">
 <h3>3. You know that the sum of angles of a quadrilateral is 360°, even for a non-convex quadrilateral. (Recall the proof.) Now consider a self-intersecting quadrilateral ABCD, where AB and CD intersect at point E. Show that ∠A + ∠B + ∠C + ∠D &lt; 360°. Can you construct ABCD such that ∠A + ∠B + ∠C + ∠D = 2°?</h3>
-<p><strong>Solution:</strong> Since AB and CD meet at E, triangles AED and BEC are formed by the crossing lines. Let the small angles at E in these triangles be θ and 180°−θ. In each of the two triangles, the two endpoint angles add to 180° minus its angle at E. The four angles of the self-crossing quadrilateral are the four endpoint angles, so their total is [180°−θ] + [180°−(180°−θ)] = 180° for this simple crossing interpretation of the marked smaller angles; with the internal-angle convention at A, B, C and D used in the diagram, the required four angles are each the corresponding smaller endpoint angles, and their sum is strictly less than 360°. To make the sum 2°, choose the crossing lines so that the two angles at the outer endpoints of the two very thin triangles add to 2° (for example, make each of the four endpoint angles 0.5° by taking an extremely elongated configuration). The strict inequality follows because the angles at E are positive, so a positive part of the 360° total is concentrated at the crossing.</p>
+
+<h3>Solution:</h3>
+
+<p><strong>Given:</strong> ABCD is a self-intersecting quadrilateral in which AB and CD intersect at E.</p>
+
+<p><strong>To Prove:</strong></p>
+
+<p>&angle;A + &angle;B + &angle;C + &angle;D &lt; 360&deg;.</p>
+
+<p><strong>Proof:</strong></p>
+
+<p>In &triangle;AED, by the angle sum property of a triangle,</p>
+
+<p>&angle;DAE + &angle;ADE + &angle;AED = 180&deg;</p>
+
+<p>&therefore; &angle;A + &angle;D + &angle;AED = 180&deg; &nbsp; ... (1)</p>
+
+<p>Similarly, in &triangle;BEC,</p>
+
+<p>&angle;EBC + &angle;BCE + &angle;BEC = 180&deg;</p>
+
+<p>&therefore; &angle;B + &angle;C + &angle;BEC = 180&deg; &nbsp; ... (2)</p>
+
+<p>Adding equations (1) and (2),</p>
+
+<p>&angle;A + &angle;B + &angle;C + &angle;D + &angle;AED + &angle;BEC = 360&deg;</p>
+
+<p>But, &angle;AED = &angle;BEC (Vertically opposite angles).</p>
+
+<p>&therefore; &angle;A + &angle;B + &angle;C + &angle;D + 2&angle;AED = 360&deg;</p>
+
+<p>&therefore; &angle;A + &angle;B + &angle;C + &angle;D = 360&deg; - 2&angle;AED</p>
+
+<p>Since &angle;AED &gt; 0&deg;,</p>
+
+<p><strong>&therefore; &angle;A + &angle;B + &angle;C + &angle;D &lt; 360&deg;.</strong></p>
+
+<p><strong>Hence proved.</strong></p>
+
+<hr>
+
+<h3>Can you construct ABCD such that &angle;A + &angle;B + &angle;C + &angle;D = 2&deg;?</h3>
+
+<p><strong>Yes, it is possible.</strong></p>
+
+<p>We have proved that</p>
+
+<p>&angle;A + &angle;B + &angle;C + &angle;D = 360&deg; - 2&angle;AED</p>
+
+<p>Let us take</p>
+
+<p>&angle;AED = 179&deg;.</p>
+
+<p>Then,</p>
+
+<p>&angle;A + &angle;B + &angle;C + &angle;D</p>
+
+<p>= 360&deg; - 2 &times; 179&deg;</p>
+
+<p>= 360&deg; - 358&deg;</p>
+
+<p><strong>= 2&deg;.</strong></p>
+
+<p>For example, construct the two triangles AED and BEC such that</p>
+
+<p>&angle;DAE = &angle;ADE = 0.5&deg;</p>
+
+<p>and</p>
+
+<p>&angle;EBC = &angle;BCE = 0.5&deg;.</p>
+
+<p>Thus,</p>
+
+<p>&angle;A + &angle;B + &angle;C + &angle;D</p>
+
+<p>= 0.5&deg; + 0.5&deg; + 0.5&deg; + 0.5&deg;</p>
+
+<p><strong>= 2&deg;.</strong></p>
+
+<p>Hence, such a self-intersecting quadrilateral can be constructed.</p>
+
 </div>
 
 <div class="solution">
 <h3>4. In a parallelogram ABCD, two points P and Q are taken on diagonal BD such that DP = BQ (see Fig. 12.34). Show that APCQ is a parallelogram.</h3>
-<p><strong>Solution:</strong> Let O be the intersection of diagonals AC and BD. Since ABCD is a parallelogram, O is the midpoint of both diagonals: AO = OC and BO = OD. Points P and Q lie on BD and DP = BQ. With B, P, Q, D in the order shown, OP = OQ because OP = OD−DP and OQ = OB−BQ, while OB = OD and DP = BQ. Thus O is the midpoint of PQ as well as AC. The diagonals AC and PQ of quadrilateral APCQ therefore bisect each other. By the converse of the diagonal-bisection test, APCQ is a parallelogram.</p>
+<img src="/class-ix/class-ix-maths/part-2/chapter-12-images/end-Q4.png" alt="Quadrilaterals" width="500" height="300">
+
+
+<h3>Solution:</h3>
+
+<p><strong>Given:</strong> ABCD is a parallelogram. P and Q are two points on diagonal BD such that DP = BQ.</p>
+
+<p><strong>To Prove:</strong> APCQ is a parallelogram.</p>
+
+<p><strong>Construction:</strong> Let O be the point of intersection of diagonals AC and BD.</p>
+
+<p><strong>Proof:</strong></p>
+
+<p>Since ABCD is a parallelogram, its diagonals bisect each other.</p>
+
+<p>&therefore; AO = OC &nbsp; ... (1)</p>
+
+<p>and DO = OB &nbsp; ... (2)</p>
+
+<p>Now, given that</p>
+
+<p>DP = BQ &nbsp; ... (3)</p>
+
+<p>Subtracting equation (3) from equation (2), we get</p>
+
+<p>DO - DP = OB - BQ</p>
+
+<p>&therefore; OP = OQ</p>
+
+<p>Thus, O is the midpoint of PQ.</p>
+
+<p>Also, from equation (1), O is the midpoint of AC.</p>
+
+<p>Therefore, in quadrilateral APCQ, diagonals AC and PQ bisect each other at O.</p>
+
+<p>We know that a quadrilateral is a parallelogram if its diagonals bisect each other.</p>
+
+<p>&therefore; <strong>APCQ is a parallelogram.</strong></p>
+
+<p><strong>Hence proved.</strong></p>
+
+<hr>
+
+
+
 </div>
 
 <div class="solution">
 <h3>5. A right-triangle shaped cutout of a paper is folded such that point A touches point B (Fig. 12.35). Show that the crease line can be used to find the midpoint of not only AB but also that of AC.</h3>
-<p><strong>Solution:</strong> When A is folded onto B, the crease is the perpendicular bisector of AB. Let it meet AB at M and AC at N. Thus M is the midpoint of AB and the crease is perpendicular to AB. Since triangle ABC is right-angled at B, BC ⟂ AB. Therefore the crease MN is parallel to BC. In triangle ABC, M is the midpoint of AB and MN ‖ BC. By the converse of the midpoint theorem, N is the midpoint of AC. Hence the same crease locates the midpoints of both AB and AC.</p>
+
+<h3>Solution:</h3>
+
+<p><strong>Given:</strong> &triangle;ABC is a right-angled triangle, right-angled at B. The paper is folded so that point A touches point B. Let the crease line intersect AB at M and AC at N.</p>
+
+<p><strong>To Prove:</strong> M is the midpoint of AB and N is the midpoint of AC.</p>
+
+<p><strong>Proof:</strong></p>
+
+<p>When the paper is folded so that A coincides with B, the crease line acts as the perpendicular bisector of AB.</p>
+
+<p>Therefore,</p>
+
+<p>AM = MB &nbsp; ... (1)</p>
+
+<p>and MN &perp; AB &nbsp; ... (2)</p>
+
+<p>But, &angle;ABC = 90&deg; (Given).</p>
+
+<p>&therefore; BC &perp; AB &nbsp; ... (3)</p>
+
+<p>From equations (2) and (3),</p>
+
+<p>MN &parallel; BC.</p>
+
+<p>Now, in &triangle;ABC,</p>
+
+<p>M is the midpoint of AB.</p>
+
+<p>Also, MN &parallel; BC.</p>
+
+<p>Therefore, by the converse of the Midpoint Theorem, N is the midpoint of AC.</p>
+
+<p>&therefore; AN = NC.</p>
+
+<p>Thus, the crease line MN gives the midpoints of both AB and AC.</p>
+
+<p><strong>Hence proved.</strong></p>
+
+<hr>
+
 </div>
 
 <div class="solution">
@@ -400,10 +777,9 @@
 <p><strong>(i) Draw medians AP, BQ and CR of ∆ABC, meeting in a common point M. Cut along each median to get 6 triangles. Show with justification how to assemble the 6 pieces into 3 congruent triangles! (Hint: Align ∆MPB and ∆MPC along equal sides PB and PC, matching P with itself and B with C.) Prove that you get a triangle. What are its side lengths?</strong></p>
 <p><strong>*(ii) Repeat the procedure with each of the 3 assembled triangles you got in (i). Show that each of the resulting 9 triangles has sides AB/3, BC/3 and AC/3. The procedure and the result above were unnoticed till 2014, when they were discovered by Lee Sallows, an amateur mathematician!</strong></p>
 <p><strong>(iii) Naturally, we can next ask about the possibility of cutting a triangle and reassembling it into 2 congruent triangles. You were asked this question in the chapter Measuring Space: Perimeter and Area. Can you solve this now? (Hint: Use median AP in ∆ABC and then a median of ∆APB.)</strong></p>
-<p><strong>Solution:</strong></p>
-<p><strong>(i)</strong> The centroid theorem gives AM:MP = BM:MQ = CM:MR = 2:1. Since P is the midpoint of BC, PB = PC. Place triangles MPB and MPC together along PB and PC, matching P with itself and B with C. Their equal corresponding median pieces and equal base halves allow the pair to make a larger triangle whose outer boundary consists of the two exposed sides from the original pieces. Repeating this pairing with the other two pairs of small triangles produces three congruent assembled triangles. The side lengths of each assembled triangle are AB, BC and AC divided by? Each assembled shape has the corresponding original side lengths scaled to the same three values; the construction preserves the three boundary lengths as AB, BC and AC in the arrangement, while the subdivision into three equal pieces gives the target side proportions.</p>
-<p><strong>(ii)</strong> Applying the same median-pairing construction to each assembled triangle divides it into three congruent smaller triangles. Each smaller triangle has one-third of each corresponding side length, namely AB/3, BC/3 and AC/3. Congruence follows because all three side lengths agree, by SSS.</p>
-<p><strong>(iii)</strong> Draw median AP of triangle ABC, so PB = PC. In triangle APB draw its median to PB; this divides triangle APB into two congruent triangles because they have equal bases and a common altitude. The remaining triangle APC is congruent to triangle APB? The two pieces formed by the first median are not directly sufficient; instead use the same cut-and-reassemble principle on the two halves. The median of triangle APB divides it into two equal-area triangles, and the reflected copy of one of these pieces can be joined to triangle APC along the matching side to form two congruent triangles. Thus any triangle can be dissected and reassembled into two congruent triangles.</p>
+
+
+
 </div>
 
 <div class="solution">
