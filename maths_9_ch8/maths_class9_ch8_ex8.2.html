@@ -1,417 +1,304 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta property="og:url" content="https://www.saraswatacademy.in/maths_9_ch8/maths_class9_ch8_ex8.2.html">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Class 9 Maths Chapter 8 Exercise 8.2 Solutions | Arithmetic Progressions | Saraswat Academy</title>
+  <meta name="description" content="Complete step-by-step solutions for Class 9 Mathematics Chapter 8 Exercise Set 8.2 from Ganita Manjari Part I. Learn arithmetic progression terms, recursive rules and sums with clear explanations.">
+  <meta name="keywords" content="Class 9 Maths Exercise 8.2 solutions, Ganita Manjari Chapter 8, arithmetic progression, AP nth term, sum of AP, Saraswat Academy">
+  <meta name="author" content="Saraswat Academy">
+  <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://www.saraswatacademy.in/maths_9_ch8/maths_class9_ch8_ex8.2.html">
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
- <link rel="stylesheet" href="/assets/styles.css">
-<link rel="stylesheet" href="../header.css">
-<script src="../config.js"></script>
-<script src="../loader.js"></script>
-<script src="../header.js"></script>
-
-<style id="ganita-part1-responsive-tables">
-/* Ganita Manjari Part 1: keep wide tables scrollable on small screens. */
-.table-responsive { display:block; width:100%; max-width:100%; margin:18px 0; overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; scrollbar-width:thin; }
-.table-responsive > table { display:table; width:max-content; min-width:100%; max-width:none; margin:0; border-collapse:collapse; }
-main table { max-width:100%; border-collapse:collapse; }
-@media (max-width:768px) { .table-responsive > table { min-width:560px; } .table-responsive th,.table-responsive td { white-space:normal; overflow-wrap:anywhere; } }
-</style>
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Class 9 Maths Exercise 8.2 Solutions | Saraswat Academy">
+  <meta property="og:description" content="Complete worked solutions for all seven questions in Class 9 Mathematics Chapter 8 Exercise Set 8.2.">
+  <meta property="og:url" content="https://www.saraswatacademy.in/maths_9_ch8/maths_class9_ch8_ex8.2.html">
+  <meta name="theme-color" content="#0d6efd">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/header.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+  <script src="../config.js"></script>
+  <script src="../header.js"></script>
+  <script src="../loader.js"></script>
+  <style>
+    body.solution-page{background:#f5f7fb;color:#202938;line-height:1.75}
+    .solution-layout{width:min(1120px,calc(100% - 32px));margin:28px auto 56px;display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:24px;align-items:start}
+    .solution-article,.related-box{background:#fff;border:1px solid #e5eaf2;border-radius:14px;box-shadow:0 5px 22px rgba(20,35,60,.06)}
+    .solution-article{min-width:0;padding:clamp(18px,3vw,38px)}
+    .related-box{padding:20px;position:sticky;top:18px}
+    .breadcrumb{font-size:.88rem;color:#64748b;margin-bottom:18px;overflow-wrap:anywhere}
+    .breadcrumb a,.related-box a{color:#1459a6;text-decoration:none}
+    .breadcrumb a:hover,.related-box a:hover{text-decoration:underline}
+    .eyebrow{margin:0 0 6px;color:#1763a6;text-transform:uppercase;letter-spacing:.08em;font-weight:700;font-size:.78rem}
+    h1{font-size:clamp(1.55rem,3vw,2.25rem);line-height:1.25;margin:0 0 12px;color:#16253c}
+    .intro{color:#526176;margin:0 0 18px}
+    .solution-meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 28px}
+    .solution-meta span{background:#eef4fb;color:#234c78;border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:600}
+    .answer-block h2{margin:30px 0 14px;color:#17385f;font-size:1.15rem;line-height:1.5}
+    .answer-block h2:first-child{margin-top:0}
+    .answer{padding:18px 20px;background:#fbfcfe;border:1px solid #e6edf5;border-left:4px solid #3478bd;border-radius:10px}
+    .answer p:first-child{margin-top:0}.answer p:last-child{margin-bottom:0}
+    .part{padding:14px 0;border-bottom:1px solid #e5eaf2}.part:first-child{padding-top:0}.part:last-child{border-bottom:0;padding-bottom:0}
+    .part h3{font-size:1.02rem;color:#263f5e;margin:0 0 10px}
+    .equation{text-align:center;margin:12px 0;font-size:1.02rem;overflow-x:auto}
+    .final-answer{display:inline-block;background:#edf7f0;border:1px solid #c8e6d0;border-radius:7px;padding:4px 10px;color:#155c2c;font-weight:700}
+    .note{padding:12px 15px;background:#fff8e8;border:1px solid #f2dfae;border-radius:8px;margin:14px 0}
+    .table-responsive{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0}
+    .table-responsive table{width:100%;min-width:420px;border-collapse:collapse}
+    .table-responsive th,.table-responsive td{border:1px solid #d8e0ea;padding:10px 12px;text-align:left}
+    .table-responsive th{background:#eef4fb;color:#17385f}
+    .exercise-navigation{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #e5eaf2;margin-top:34px;padding-top:22px}
+    .exercise-navigation a{display:inline-block;padding:9px 14px;border:1px solid #cbd8e8;border-radius:8px;color:#1459a6;text-decoration:none;font-weight:600}
+    .exercise-navigation a:hover{background:#eef4fb}
+    .related-box h2{margin:0 0 12px;font-size:1.05rem;color:#17385f}
+    .related-box a{display:block;padding:8px 0;border-bottom:1px solid #edf0f5}
+    .related-box a:last-child{border-bottom:0}
+    @media(max-width:800px){.solution-layout{grid-template-columns:1fr;width:calc(100% - 22px);margin:16px auto 36px;gap:16px}.related-box{position:static}.solution-article{padding:18px 15px}.answer{padding:15px 13px}.answer-block h2{font-size:1.05rem}}
+    @media print{body.solution-page{background:#fff}.related-box,#header,#footer,.exercise-navigation{display:none!important}.solution-layout{display:block;width:100%;margin:0}.solution-article{border:0;box-shadow:none}}
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"LearningResource","name":"Class 9 Mathematics Chapter 8 Exercise Set 8.2 Solutions","learningResourceType":"Worked examples","educationalLevel":"Grade 9","inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Saraswat Academy","url":"https://www.saraswatacademy.in"},"url":"https://www.saraswatacademy.in/maths_9_ch8/maths_class9_ch8_ex8.2.html"}
+  </script>
 </head>
-
 <body class="solution-page">
-<div id="header"></div>
-<main class="solution-layout">
-      <article class="solution-article">
-        <div class="breadcrumb">
-<a href="/index.html">Home</a> →
-<a href="/link_page/maths_link_all_classes.html">Mathematics</a> →
-
-<a href="/link_page/chapters.html">Class 9 Mathematics</a> →
-
-<a href="/class-ix/class-ix-maths/class-ix-maths-chapter-8.html">Chapter 8</a>  →
-<span >Exercise Solution</span>  
-
-
-</div>
-        <p class="eyebrow">Mathematics solution NCERT</p>
-        <h1>Class 9 - Chapter 8: Predicting What Comes Next: Exploring Sequences and Progressions</h1> 
-      
-        <div class="solution-meta"><span>NCERT</span><span>Chapter 8</span><span>Solution- Exercises Set 8.2</span></div>
-        <section class="answer-block">
-        
-     <h2>Q1: Find the 10th and 26th terms of the AP: 3, 8, 13, 18, ….</h2>
-
-<div class="answer">
-
-<p><strong>Given AP:</strong> 3, 8, 13, 18, ...</p>
-
-<p>\(First term, a = 3\)</p>
-
-<p>\(Common difference, d = 8 - 3 = 5\)</p>
-
-<p>\(Formula: t_{n} = a + (n - 1)d\)</p>
-
-<h3>10<sup>th</sup> Term</h3>
-
-<p>\(t_{10} = 3 + (10 - 1)(5)\)</p>
-
-<p>\(= 3 + 45\)</p>
-
-<p>\(= 48\)</p>
-
-<p><strong>Answer:</strong> t<sub>10</sub> = 48</p>
-
-<h3>26<sup>th</sup> Term</h3>
-
-<p>\(t_{26} = 3 + (26 - 1)(5)\)</p>
-
-<p>\(= 3 + 125\)</p>
-
-<p>\(= 128\)</p>
-
-<p><strong>Answer:</strong> t<sub>26</sub> = 128</p>
-
-</div>
-
-<hr><br>
-
-<h2>Q2: Which term of the AP : 21, 18, 15, … is – 81? Also, is 0 a term of this 
-AP? Give reasons for your answer.</h2>
-
-<div class="answer">
-
-<p><strong>Given AP:</strong> 21, 18, 15, ...</p>
-
-<p>\(a = 21\)</p>
-
-<p>\(d = -3\)</p>
-
-<p>\(t_{n} = a + (n - 1)d\)</p>
-
-<p>\(t_{n} = 21 + (n - 1)(-3)\)</p>
-
-<p>\(t_{n} = 24 - 3n\)</p>
-
-<h3>For −81</h3>
-
-<p>\(24 - 3n = -81\)</p>
-
-<p>\(-3n = -105\)</p>
-
-<p>\(n = 35\)</p>
-
-<p><strong>Answer:</strong> −81 is the 35<sup>th</sup> term.</p>
-
-<h3>Checking Whether 0 is a Term</h3>
-
-<p>\(24 - 3n = 0\)</p>
-
-<p>\(3n = 24\)</p>
-
-<p>\(n = 8\)</p>
-
-<p>
-Since n is a whole number,
-0 is a term of the AP.
-</p>
-
-<p><strong>Answer:</strong> 0 is the 8<sup>th</sup> term.</p>
-
-</div>
-
-<hr><br>
-
-<h2>Q3: Find the nth term of the AP: 11, 8, 5, 2 … Write the recursive rule for 
-this AP.</h2>
-
-<div class="answer">
-
-<p><strong>Given AP:</strong> 11, 8, 5, 2, ...</p>
-
-<p>\(a = 11\)</p>
-
-<p>\(d = -3\)</p>
-
-<h3>n<sup>th</sup> Term</h3>
-
-<p>\(t_{n} = a + (n - 1)d\)</p>
-
-<p>\(= 11 + (n - 1)(-3)\)</p>
-
-<p>\(= 11 - 3n + 3\)</p>
-
-<p>\(= 14 - 3n\)</p>
-
-<p><strong>Answer:</strong></p>
-
-<p>\(t_{n} = 14 - 3n\)</p>
-
-<h3>Recursive Rule</h3>
-
-<p>\(t_{1} = 11\)</p>
-
-<p>\(t_{n+1} = t_{n} - 3\)</p>
-
-<p><strong>Recursive Rule:</strong></p>
-
-<p>\(t_{1} = 11, t_{n+1} = t_{n} - 3\)</p>
-
-</div>
-
-<hr><br>
-
-<h2>Q4: An AP consists of 50 terms in which the 3rd term is 12 and the 
-last term is 106. Find the 29th term.</h2>
-
-<div class="answer">
-
-<p>
-Number of terms = 50
-</p>
-
-<p>\(3^{rd} term = 12\)</p>
-
-<p>\(Last term = 106\)</p>
-
-<p>\(a + 2d = 12\)</p>
-
-<p>\(a + 49d = 106\)</p>
-
-<p>
-Subtracting:
-</p>
-
-<p>\(47d = 94\)</p>
-
-<p>\(d = 2\)</p>
-
-<p>\(a + 2(2) = 12\)</p>
-
-<p>\(a = 8\)</p>
-
-<h3>29<sup>th</sup> Term</h3>
-
-<p>\(t_{29} = a + 28d\)</p>
-
-<p>\(= 8 + 28(2)\)</p>
-
-<p>\(= 8 + 56\)</p>
-
-<p>\(= 64\)</p>
-
-<p><strong>Answer:</strong> t<sub>29</sub> = 64</p>
-
-</div>
-
-<hr><br>
-
-<h2>Q5: How many 2-digit numbers are divisible by 3? What is the sum of 
-all these 2-digit numbers?</h2>
-
-<div class="answer">
-
-<p>\(Smallest 2-digit multiple of 3 = 12\)</p>
-
-<p>\(Largest 2-digit multiple of 3 = 99\)</p>
-
-<p>
-AP: 12, 15, 18, ..., 99
-</p>
-
-<p>\(a = 12, d = 3, l = 99\)</p>
-
-<h3>Number of Terms</h3>
-
-<p>\(99 = 12 + (n - 1)3\)</p>
-
-<p>\(87 = 3(n - 1)\)</p>
-
-<p>\(29 = n - 1\)</p>
-
-<p>\(n = 30\)</p>
-
-<p><strong>Answer:</strong> 30 numbers</p>
-
-<h3>Sum of All Numbers</h3>
-
-<p>\(S_{n} = n/2 [a + l]\)</p>
-
-<p>\(= \frac{30}{2} (12 + 99)\)</p>
-
-<p>\(= 15 \times  111\)</p>
-
-<p>\(= 1665\)</p>
-
-<p><strong>Answer:</strong> Sum = 1665</p>
-
-</div>
-
-<hr><br>
-
-<h2>Q6: Harish started work at an annual salary of `5,00,000 and received 
-an increment of `20,000 each year. After how many years did his 
-income reach `7,00,000?</h2>
-
-<div class="answer">
-
-<p>\(Initial salary = ₹5,00,000\)</p>
-
-<p>\(Annual increment = ₹20,000\)</p>
-
-<p>\(Target salary = ₹7,00,000\)</p>
-
-<p>
-AP:
-5,00,000,
-5,20,000,
-5,40,000, ...
-</p>
-
-<p>\(a = 5,00,000\)</p>
-
-<p>\(d = 20,000\)</p>
-
-<p>\(t_{n} = 7,00,000\)</p>
-
-<p>\(7,00,000 = 5,00,000 + (n - 1)(20,000)\)</p>
-
-<p>\(2,00,000 = (n - 1)(20,000)\)</p>
-
-<p>\(10 = n - 1\)</p>
-
-<p>\(n = 11\)</p>
-
-<p>
-The 11<sup>th</sup> salary is ₹7,00,000.
-</p>
-
-<p>\(Years required = 10\)</p>
-
-<p><strong>Answer:</strong> After 10 years.</p>
-
-</div>
-
-<hr><br>
-
-<h2>Q7: A child arranges marbles in rows so that the first row has 1 marble, 
-the second has 2 marbles, the third has 3, and so on up to 25 rows. 
-How many marbles does the child use in all?</h2>
-
-<div class="answer">
-
-<p>
-Rows contain:
-1, 2, 3, 4, ..., 25
-</p>
-
-<p>
-This is an AP with:
-</p>
-
-<p>\(a = 1\)</p>
-
-<p>\(d = 1\)</p>
-
-<p>\(n = 25\)</p>
-
-<h3>Total Marbles</h3>
-
-<p>\(S_{25} = \frac{25}{2} [2(১৷) + (25 - 1)(1)]\)</p>
-
-<p>\(= \frac{25}{2} [2 + 24]\)</p>
-
-<p>\(= \frac{25}{2} \times  26\)</p>
-
-<p>\(= 25 \times  13\)</p>
-
-<p>\(= 325\)</p>
-
-<p><strong>Answer:</strong> The child uses 325 marbles in all.</p>
-
-</div>
-
-<hr><br>
-
-<h2>Summary of Answers</h2>
-
-<div class="table-responsive" role="region" aria-label="Scrollable table" tabindex="0"><table border="1" cellpadding="10">
-
-<tr>
-<th>Question</th>
-<th>Answer</th>
-</tr>
-
-<tr>
-<td>Q1</td>
-<td>t<sub>10</sub> = 48, t<sub>26</sub> = 128</td>
-</tr>
-
-<tr>
-<td>Q2</td>
-<td>−81 is 35<sup>th</sup> term, 0 is 8<sup>th</sup> term</td>
-</tr>
-
-<tr>
-<td>Q3</td>
-<td>t<sub>n</sub> = 14 − 3n; t<sub>1</sub> = 11, t<sub>n+1</sub> = t<sub>n</sub> − 3</td>
-</tr>
-
-<tr>
-<td>Q4</td>
-<td>29<sup>th</sup> term = 64</td>
-</tr>
-
-<tr>
-<td>Q5</td>
-<td>30 numbers; Sum = 1665</td>
-</tr>
-
-<tr>
-<td>Q6</td>
-<td>After 10 years</td>
-</tr>
-
-<tr>
-<td>Q7</td>
-<td>325 marbles</td>
-</tr>
-
-</table></div>
-</div>
- <!-- Exercise Navigation -->
-
-<br><br><br><br>
-<nav aria-label="Exercise navigation">
-    <a href="/maths_9_ch8/maths_class9_ch8_ex8.1.html">← Previous Exercise</a>
-    &nbsp; | &nbsp;     
-    <a href="/maths_9_ch8/maths_class9_ch8_ex8.3.html">Next Exercise→</a>
-</nav>
-
-      </article>
-      <aside class="related-box">
-        <h2>Other solutions</h2>
-        <a href="/index.html">Home</a>
-     
-              <a href=".././link_page/maths_link_all_classes.html">Mathematics</a>
-        <a href=".././link_page/science_link_all_classes.html">Science</a>
-        <a href=".././link_page/sst_link_all_classes.html">Social Studies</a>
-        <a href=".././link_page/english_link_all_classes.html">English</a>
-        <a href=".././link_page/hindi_link_all_classes.html">Hindi</a>
-        <span >Computer Science/ IT/ IP</span>  </aside>
-    </main>
-     <div id="footer"></div>
-
+  <div id="header"></div>
+  <main class="solution-layout">
+    <article class="solution-article">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/index.html">Home</a> ›
+        <a href="/link_page/maths_link_all_classes.html">Mathematics</a> ›
+        <a href="/link_page/chapters.html">Class 9 Mathematics</a> ›
+        <a href="/class-ix/class-ix-maths/class-ix-maths-chapter-8.html">Chapter 8</a> ›
+        <span aria-current="page">Exercise Set 8.2</span>
+      </nav>
+      <p class="eyebrow">Class 9 Mathematics · Sequences and Progressions</p>
+      <h1>Chapter 8: Predicting What Comes Next: Exploring Sequences and Progressions – Exercise Set 8.2</h1>
+      <p class="intro">These solutions explain how to find terms of an arithmetic progression (AP), identify the position of a given term, write recursive rules and calculate the sum of a sequence. Each calculation is shown step by step.</p>
+      <div class="solution-meta"><span>Grade 9</span><span>Mathematics</span><span>Exercise 8.2</span><span>7 Questions</span></div>
+
+      <section class="answer-block" aria-labelledby="q1">
+        <h2 id="q1">Q1. Find the 10th and 26th terms of the AP: 3, 8, 13, 18, ….</h2>
+        <div class="answer">
+          <p><strong>Given AP:</strong> 3, 8, 13, 18, …</p>
+          <p>First term, <strong>a = 3</strong></p>
+          <p>Common difference, <strong>d = 8 − 3 = 5</strong></p>
+          <p>The nth term of an arithmetic progression is:</p>
+          <div class="equation">\(t_n=a+(n-1)d\)</div>
+          <div class="part">
+            <h3>Finding the 10th term</h3>
+            <div class="equation">\(\begin{aligned}t_{10}&=3+(10-1)\times5\\&=3+9\times5\\&=3+45\\&=48\end{aligned}\)</div>
+            <p><strong>Answer:</strong> <span class="final-answer">\(t_{10}=48\)</span></p>
+          </div>
+          <div class="part">
+            <h3>Finding the 26th term</h3>
+            <div class="equation">\(\begin{aligned}t_{26}&=3+(26-1)\times5\\&=3+25\times5\\&=3+125\\&=128\end{aligned}\)</div>
+            <p><strong>Answer:</strong> <span class="final-answer">\(t_{26}=128\)</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="answer-block" aria-labelledby="q2">
+        <h2 id="q2">Q2. Which term of the AP : 21, 18, 15, … is – 81? Also, is 0 a term of this AP? Give reasons for your answer.</h2>
+        <div class="answer">
+          <p><strong>Given AP:</strong> 21, 18, 15, …</p>
+          <p>First term, \(a=21\)</p>
+          <p>Common difference, \(d=18-21=-3\)</p>
+          <p>Using the nth-term formula:</p>
+          <div class="equation">\(t_n=a+(n-1)d\)</div>
+          <div class="equation">\(\begin{aligned}t_n&=21+(n-1)(-3)\\&=21-3n+3\\&=24-3n\end{aligned}\)</div>
+          <div class="part">
+            <h3>Finding which term is −81</h3>
+            <p>Put \(t_n=-81\).</p>
+            <div class="equation">\(\begin{aligned}24-3n&=-81\\-3n&=-81-24\\-3n&=-105\\n&=35\end{aligned}\)</div>
+            <p>Since \(n=35\) is a positive integer, −81 occurs in this AP.</p>
+            <p><strong>Answer:</strong> <span class="final-answer">−81 is the 35th term.</span></p>
+          </div>
+          <div class="part">
+            <h3>Checking whether 0 is a term</h3>
+            <p>Put \(t_n=0\).</p>
+            <div class="equation">\(\begin{aligned}24-3n&=0\\3n&=24\\n&=8\end{aligned}\)</div>
+            <p>Here, \(n=8\), which is a positive integer. Therefore, 0 does occur in the AP.</p>
+            <p><strong>Answer:</strong> <span class="final-answer">0 is the 8th term.</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="answer-block" aria-labelledby="q3">
+        <h2 id="q3">Q3. Find the nth term of the AP: 11, 8, 5, 2 … Write the recursive rule for this AP.</h2>
+        <div class="answer">
+          <p><strong>Given AP:</strong> 11, 8, 5, 2, …</p>
+          <p>First term, \(a=11\)</p>
+          <p>Common difference, \(d=8-11=-3\)</p>
+          <div class="part">
+            <h3>Finding the nth term</h3>
+            <p>We know that:</p>
+            <div class="equation">\(t_n=a+(n-1)d\)</div>
+            <div class="equation">\(\begin{aligned}t_n&=11+(n-1)(-3)\\&=11-3n+3\\&=14-3n\end{aligned}\)</div>
+            <p><strong>Answer:</strong> <span class="final-answer">\(t_n=14-3n\)</span></p>
+          </div>
+          <div class="part">
+            <h3>Writing the recursive rule</h3>
+            <p>A recursive rule gives the first term and explains how to obtain each following term from the previous term. Since every term is 3 less than the preceding term:</p>
+            <div class="equation">\(t_1=11\)</div>
+            <div class="equation">\(t_{n+1}=t_n-3,\quad n\geq1\)</div>
+            <p><strong>Answer:</strong> <span class="final-answer">\(t_1=11,\;t_{n+1}=t_n-3\)</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="answer-block" aria-labelledby="q4">
+        <h2 id="q4">Q4. An AP consists of 50 terms in which the 3rd term is 12 and the last term is 106. Find the 29th term.<br><br>Hint: If ‘a’ is the first term and ‘d’ the common difference, then we arrive at the equations a + 2d = 12 and a + 49d = 106. Solve this pair of linear equations for ‘a’ and ‘d’.</h2>
+        <div class="answer">
+          <p><strong>Given:</strong></p>
+          <ul>
+            <li>Total number of terms, \(n=50\)</li>
+            <li>Third term, \(t_3=12\)</li>
+            <li>Last (50th) term, \(t_{50}=106\)</li>
+          </ul>
+          <p>Let \(a\) be the first term and \(d\) be the common difference.</p>
+          <p>Using \(t_n=a+(n-1)d\), the third term is:</p>
+          <div class="equation">\(a+(3-1)d=12\)</div>
+          <div class="equation">\(a+2d=12\qquad ...(1)\)</div>
+          <p>The 50th term is the last term, so:</p>
+          <div class="equation">\(a+(50-1)d=106\)</div>
+          <div class="equation">\(a+49d=106\qquad ...(2)\)</div>
+          <div class="part">
+            <h3>Finding the first term and common difference</h3>
+            <p>Subtract equation (1) from equation (2):</p>
+            <div class="equation">\(\begin{aligned}(a+49d)-(a+2d)&=106-12\\47d&=94\\d&=2\end{aligned}\)</div>
+            <p>Substitute \(d=2\) in equation (1):</p>
+            <div class="equation">\(\begin{aligned}a+2(2)&=12\\a+4&=12\\a&=8\end{aligned}\)</div>
+            <p>Thus, the first term is 8 and the common difference is 2.</p>
+          </div>
+          <div class="part">
+            <h3>Finding the 29th term</h3>
+            <div class="equation">\(\begin{aligned}t_{29}&=a+(29-1)d\\&=8+28\times2\\&=8+56\\&=64\end{aligned}\)</div>
+            <p><strong>Answer:</strong> <span class="final-answer">The 29th term is 64.</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="answer-block" aria-labelledby="q5">
+        <h2 id="q5">Q5. How many 2-digit numbers are divisible by 3? What is the sum of all these 2-digit numbers?</h2>
+        <div class="answer">
+          <p>The smallest two-digit number divisible by 3 is 12, and the largest is 99. The required numbers form the AP:</p>
+          <div class="equation">\(12,15,18,21,\ldots,99\)</div>
+          <p>Here, first term \(a=12\), common difference \(d=3\), and last term \(l=99\).</p>
+          <div class="part">
+            <h3>Finding the number of terms</h3>
+            <p>Using the nth-term formula:</p>
+            <div class="equation">\(t_n=a+(n-1)d\)</div>
+            <div class="equation">\(\begin{aligned}99&=12+(n-1)\times3\\87&=3(n-1)\\29&=n-1\\n&=30\end{aligned}\)</div>
+            <p><strong>Answer:</strong> <span class="final-answer">There are 30 two-digit numbers divisible by 3.</span></p>
+          </div>
+          <div class="part">
+            <h3>Finding the sum of all these numbers</h3>
+            <p>The sum of the first \(n\) terms of an AP is:</p>
+            <div class="equation">\(S_n=\dfrac{n}{2}(a+l)\)</div>
+            <p>Substituting \(n=30\), \(a=12\) and \(l=99\):</p>
+            <div class="equation">\(\begin{aligned}S_{30}&=\dfrac{30}{2}(12+99)\\&=15\times111\\&=1665\end{aligned}\)</div>
+            <p><strong>Answer:</strong> <span class="final-answer">The sum is 1665.</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="answer-block" aria-labelledby="q6">
+        <h2 id="q6">Q6. Harish started work at an annual salary of ₹5,00,000 and received an increment of ₹20,000 each year. After how many years did his income reach ₹7,00,000?</h2>
+        <div class="answer">
+          <p><strong>Given:</strong></p>
+          <ul>
+            <li>Initial annual salary = ₹5,00,000</li>
+            <li>Annual increment = ₹20,000</li>
+            <li>Target annual salary = ₹7,00,000</li>
+          </ul>
+          <p>The annual salaries form an AP:</p>
+          <div class="equation">\(5,00,000,\;5,20,000,\;5,40,000,\ldots\)</div>
+          <p>Here, \(a=5,00,000\), \(d=20,000\), and the required term is \(t_n=7,00,000\).</p>
+          <p>Using \(t_n=a+(n-1)d\):</p>
+          <div class="equation">\(\begin{aligned}7,00,000&=5,00,000+(n-1)\times20,000\\2,00,000&=(n-1)\times20,000\\10&=n-1\\n&=11\end{aligned}\)</div>
+          <p>Thus, ₹7,00,000 is his 11th annual salary. The first salary was received when he started work, so the time elapsed from the first salary to the 11th salary is:</p>
+          <div class="equation">\(11-1=10\text{ years}\)</div>
+          <p><strong>Answer:</strong> <span class="final-answer">His income reaches ₹7,00,000 after 10 years.</span></p>
+          <div class="note"><strong>Remember:</strong> The 11th term does not mean 11 years have elapsed. The first term represents the starting annual salary; therefore, reaching the 11th salary takes 10 annual increments.</div>
+        </div>
+      </section>
+
+      <section class="answer-block" aria-labelledby="q7">
+        <h2 id="q7">Q7. A child arranges marbles in rows so that the first row has 1 marble, the second has 2 marbles, the third has 3, and so on up to 25 rows. How many marbles does the child use in all?</h2>
+        <div class="answer">
+          <p>The number of marbles in successive rows is:</p>
+          <div class="equation">\(1,2,3,4,\ldots,25\)</div>
+          <p>This is an AP with:</p>
+          <ul>
+            <li>First term, \(a=1\)</li>
+            <li>Common difference, \(d=1\)</li>
+            <li>Number of terms, \(n=25\)</li>
+            <li>Last term, \(l=25\)</li>
+          </ul>
+          <p>We have to find the sum of all 25 terms. The sum formula is:</p>
+          <div class="equation">\(S_n=\dfrac{n}{2}[2a+(n-1)d]\)</div>
+          <p>Substituting the values:</p>
+          <div class="equation">\(\begin{aligned}S_{25}&=\dfrac{25}{2}[2(1)+(25-1)\times1]\\&=\dfrac{25}{2}[2+24]\\&=\dfrac{25}{2}\times26\\&=25\times13\\&=325\end{aligned}\)</div>
+          <p><strong>Answer:</strong> <span class="final-answer">The child uses 325 marbles in all.</span></p>
+        </div>
+      </section>
+
+      <section class="answer-block" aria-labelledby="summary">
+        <h2 id="summary">Summary of Answers</h2>
+        <div class="answer">
+          <div class="table-responsive">
+            <table>
+              <thead><tr><th>Question</th><th>Final answer</th></tr></thead>
+              <tbody>
+                <tr><td>Q1</td><td>\(t_{10}=48\), \(t_{26}=128\)</td></tr>
+                <tr><td>Q2</td><td>−81 is the 35th term; 0 is the 8th term.</td></tr>
+                <tr><td>Q3</td><td>\(t_n=14-3n\); recursive rule: \(t_1=11,\;t_{n+1}=t_n-3\).</td></tr>
+                <tr><td>Q4</td><td>29th term = 64.</td></tr>
+                <tr><td>Q5</td><td>30 numbers; sum = 1665.</td></tr>
+                <tr><td>Q6</td><td>After 10 years.</td></tr>
+                <tr><td>Q7</td><td>325 marbles.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <nav class="exercise-navigation" aria-label="Exercise navigation">
+        <a href="/maths_9_ch8/maths_class9_ch8_ex8.1.html">← Previous: Exercise 8.1</a>
+        <a href="/maths_9_ch8/maths_class9_ch8_ex8.3.html">Next: Exercise 8.3 →</a>
+      </nav>
+    </article>
+
+    <aside class="related-box" aria-label="Related resources">
+      <h2>Chapter 8 Resources</h2>
+      <a href="/class-ix/class-ix-maths/class-ix-maths-chapter-8.html">Chapter 8 overview</a>
+      <a href="/maths_9_ch8/maths_class9_ch8_ex8.1.html">Exercise Set 8.1</a>
+      <a href="/maths_9_ch8/maths_class9_ch8_ex8.2.html" aria-current="page">Exercise Set 8.2</a>
+      <a href="/maths_9_ch8/maths_class9_ch8_ex8.3.html">Exercise Set 8.3</a>
+      <a href="/link_page/maths_link_all_classes.html">All Mathematics resources</a>
+    </aside>
+  </main>
+  <div id="footer"></div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      function renderPageMath() {
+        if (typeof renderMathInElement !== 'function') return;
+        renderMathInElement(document.querySelector('.solution-article'), {
+          delimiters: [
+            {left:'$$',right:'$$',display:true},
+            {left:'\\[',right:'\\]',display:true},
+            {left:'\\(',right:'\\)',display:false},
+            {left:'$',right:'$',display:false}
+          ],
+          throwOnError:false
+        });
+      }
+      if (typeof renderMathInElement === 'function') renderPageMath();
+      else window.addEventListener('load', renderPageMath, {once:true});
+    });
+  </script>
 </body>
 </html>
