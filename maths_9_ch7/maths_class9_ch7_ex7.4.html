@@ -1,296 +1,241 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta property="og:url" content="https://www.saraswatacademy.in/maths_9_ch7/maths_class9_ch7_ex7.4.html">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Class 9 Maths Chapter 7 Exercise 7.4 Solutions | Introduction to Probability | Saraswat Academy</title>
+  <meta name="description" content="Complete step-by-step solutions for Class 9 Mathematics Chapter 7 Exercise 7.4, including tree diagrams, sample spaces and probability calculations.">
+  <meta name="keywords" content="Class 9 Maths Exercise 7.4 solutions, probability tree diagram, sample space, probability with replacement, Saraswat Academy">
+  <meta name="author" content="Saraswat Academy">
+  <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://www.saraswatacademy.in/maths_9_ch7/maths_class9_ch7_ex7.4.html">
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
- <script src="../config.js"></script>
-<script src="../header.js"></script>
-<script src="../loader.js"></script>
-
-<style id="ganita-part1-responsive-tables">
-/* Ganita Manjari Part 1: keep wide tables scrollable on small screens. */
-.table-responsive { display:block; width:100%; max-width:100%; margin:18px 0; overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; scrollbar-width:thin; }
-.table-responsive > table { display:table; width:max-content; min-width:100%; max-width:none; margin:0; border-collapse:collapse; }
-main table { max-width:100%; border-collapse:collapse; }
-@media (max-width:768px) { .table-responsive > table { min-width:560px; } .table-responsive th,.table-responsive td { white-space:normal; overflow-wrap:anywhere; } }
-</style>
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Class 9 Maths Exercise 7.4 Solutions | Saraswat Academy">
+  <meta property="og:description" content="Worked solutions to tree diagram and probability questions in Class 9 Mathematics Chapter 7.">
+  <meta property="og:url" content="https://www.saraswatacademy.in/maths_9_ch7/maths_class9_ch7_ex7.4.html">
+  <meta name="theme-color" content="#0d6efd">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/header.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+  <script src="../config.js"></script>
+  <script src="../header.js"></script>
+  <script src="../loader.js"></script>
+  <style>
+    body.solution-page{background:#f5f7fb;color:#202938;line-height:1.75}
+    .solution-layout{width:min(1120px,calc(100% - 32px));margin:28px auto 56px;display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:24px;align-items:start}
+    .solution-article,.related-box{background:#fff;border:1px solid #e5eaf2;border-radius:14px;box-shadow:0 5px 22px rgba(20,35,60,.06)}
+    .solution-article{min-width:0;padding:clamp(18px,3vw,38px)}
+    .related-box{padding:20px;position:sticky;top:18px}
+    .breadcrumb{font-size:.88rem;color:#64748b;margin-bottom:18px;overflow-wrap:anywhere}
+    .breadcrumb a,.related-box a{color:#1459a6;text-decoration:none}
+    .breadcrumb a:hover,.related-box a:hover{text-decoration:underline}
+    .eyebrow{margin:0 0 6px;color:#1763a6;text-transform:uppercase;letter-spacing:.08em;font-weight:700;font-size:.78rem}
+    h1{font-size:clamp(1.55rem,3vw,2.25rem);line-height:1.25;margin:0 0 12px;color:#16253c}
+    .intro{color:#526176;margin:0 0 18px}
+    .solution-meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 28px}
+    .solution-meta span{background:#eef4fb;color:#234c78;border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:600}
+    .answer-block h2{margin:30px 0 14px;color:#17385f;font-size:1.15rem;line-height:1.5}
+    .answer-block h2:first-child{margin-top:0}
+    .answer{padding:18px 20px;background:#fbfcfe;border:1px solid #e6edf5;border-left:4px solid #3478bd;border-radius:10px}
+    .answer p:first-child{margin-top:0}.answer p:last-child{margin-bottom:0}
+    .part{padding:14px 0;border-bottom:1px solid #e5eaf2}.part:first-child{padding-top:0}.part:last-child{border-bottom:0;padding-bottom:0}
+    .part h3{font-size:1.02rem;color:#263f5e;margin:0 0 10px}
+    .equation{text-align:center;margin:12px 0;font-size:1.02rem;overflow-x:auto}
+    .final-answer{display:inline-block;background:#edf7f0;border:1px solid #c8e6d0;border-radius:7px;padding:4px 10px;color:#155c2c;font-weight:700}
+    .note{padding:12px 15px;background:#fff8e8;border:1px solid #f2dfae;border-radius:8px;margin:14px 0}
+    .tree{background:#f0f5fb;border:1px solid #dce7f3;border-radius:9px;padding:15px 18px;overflow-x:auto}
+    .tree ul{list-style:none;margin:6px 0 6px 18px;padding-left:18px;border-left:2px solid #9bb5d1}
+    .tree li{position:relative;padding:5px 0 5px 12px;white-space:nowrap}
+    .tree li:before{content:"";position:absolute;left:-18px;top:17px;width:22px;border-top:2px solid #9bb5d1}
+    .tree strong{color:#174d80}
+    .table-responsive{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0}
+    .table-responsive table{width:100%;min-width:420px;border-collapse:collapse}
+    .table-responsive th,.table-responsive td{border:1px solid #d8e0ea;padding:10px 12px;text-align:left}
+    .table-responsive th{background:#eef4fb;color:#17385f}
+    .exercise-navigation{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #e5eaf2;margin-top:34px;padding-top:22px}
+    .exercise-navigation a{display:inline-block;padding:9px 14px;border:1px solid #cbd8e8;border-radius:8px;color:#1459a6;text-decoration:none;font-weight:600}
+    .exercise-navigation a:hover{background:#eef4fb}
+    .related-box h2{margin:0 0 12px;font-size:1.05rem;color:#17385f}
+    .related-box a{display:block;padding:8px 0;border-bottom:1px solid #edf0f5}
+    .related-box a:last-child{border-bottom:0}
+    @media(max-width:800px){.solution-layout{grid-template-columns:1fr;width:calc(100% - 22px);margin:16px auto 36px;gap:16px}.related-box{position:static}.solution-article{padding:18px 15px}.answer{padding:15px 13px}.answer-block h2{font-size:1.05rem}}
+    @media print{body.solution-page{background:#fff}.related-box,#header,#footer,.exercise-navigation{display:none!important}.solution-layout{display:block;width:100%;margin:0}.solution-article{border:0;box-shadow:none}}
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"LearningResource","name":"Class 9 Mathematics Chapter 7 Exercise Set 7.4 Solutions","learningResourceType":"Worked examples","educationalLevel":"Grade 9","inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Saraswat Academy","url":"https://www.saraswatacademy.in"},"url":"https://www.saraswatacademy.in/maths_9_ch7/maths_class9_ch7_ex7.4.html"}
+  </script>
 </head>
-
- <div id="header"></div>
-   
-  <body class="solution-page">
-
-<main class="solution-layout">
-      <article class="solution-article">
-        <div class="breadcrumb">
-<a href="/index.html">Home</a> →
-<a href="/link_page/maths_link_all_classes.html">Mathematics</a> →
-
-<a href="/link_page/chapters.html">Class 9 Mathematics</a> →
-
-<a href="/class-ix/class-ix-maths/class-ix-maths-chapter-7.html">Chapter 7</a>  →
-<span >Exercise Solution</span>  
-
-
-</div>
-        <p class="eyebrow">Mathematics solution NCERT</p>
-        <h1>Class 9 - Chapter 7: The mathematics of maybe: Introduction to Probability</h1> 
-      
-        <div class="solution-meta"><span>NCERT</span><span>Chapter 7</span><span>Solution- Exercises Set 7.4</span></div>
-        <section class="answer-block">
-        
-       <h2>Q1: There are two fruit baskets A and B. Basket A has one apple and two 
-oranges. Basket B has one banana and one mango. You randomly 
-pick one fruit from each basket. <br>
-(i) Draw a tree diagram showing all possible pairs of fruits. <br>
-(ii) List the sample space. <br>
-(iii) What is the probability of picking one apple and one 
-banana?</h2>
-
-<div class="answer">
-
-<p><strong>Given:</strong></p>
-
-<ul>
-<li>Basket A: 1 Apple (A), 2 Oranges (O)</li>
-<li>Basket B: 1 Banana (B), 1 Mango (M)</li>
-</ul>
-
-<h3>(i) Tree Diagram</h3>
-
-<pre>
-Basket A
-│
-├── Apple
-│    ├── Banana  → (Apple, Banana)
-│    └── Mango   → (Apple, Mango)
-│
-├── Orange
-│    ├── Banana  → (Orange, Banana)
-│    └── Mango   → (Orange, Mango)
-│
-└── Orange
-     ├── Banana  → (Orange, Banana)
-     └── Mango   → (Orange, Mango)
-</pre>
-
-<h3>(ii) Sample Space</h3>
-
-<p>
-S =
-{
-(Apple, Banana),
-(Apple, Mango),
-(Orange, Banana),
-(Orange, Mango),
-(Orange, Banana),
-(Orange, Mango)
-}
-</p>
-
-<p>\(Total possible outcomes = 6\)</p>
-
-<h3>(iii) Probability of Picking One Apple and One Banana</h3>
-
-<p>Favourable outcome:</p>
-
-<p>
-(Apple, Banana)
-</p>
-
-<p>\(Number of favourable outcomes = 1\)</p>
-
-<p>\(Total outcomes = 6\)</p>
-
-<p>\(P(Apple and Banana) = \frac{1}{6}\)</p>
-
-<p><strong>Answer:</strong> 1/6</p>
-
-</div>
-
-<hr><br>
-
-<h2>Q2: Let us say that you have a box containing 3 red pens, 4 black pens 
-and 2 green pens. You pick a pen (without looking) from the box 
-and put it back. Then your friend does the same. <br><br>
-(i) What are the possible outcomes of the pen colours? Can you 
-draw a tree diagram representing the possible outcomes?<br>
-(ii) Can you use the tree diagram to guess the probability that 
-both you and your friend pick pens of the same colour?</h2>
-
-<div class="answer">
-
-<p><strong>Given:</strong></p>
-
-<ul>
-<li>3 Red pens</li>
-<li>4 Black pens</li>
-<li>2 Green pens</li>
-</ul>
-
-<p>\(Total pens = 9\)</p>
-
-<p>Pen is replaced after the first pick.</p>
-
-<h3>(i) Possible Outcomes</h3>
-
-<p>Let:</p>
-
-<ul>
-<li>R = Red</li>
-<li>B = Black</li>
-<li>G = Green</li>
-</ul>
-
-<p>Sample Space:</p>
-
-<p>
-S =
-{
-(R,R),
-(R,B),
-(R,G),
-(B,R),
-(B,B),
-(B,G),
-(G,R),
-(G,B),
-(G,G)
-}
-</p>
-
-<h3>Tree Diagram</h3>
-
-<pre>
-You
-│
-├── Red
-│    ├── Red    → (R,R)
-│    ├── Black  → (R,B)
-│    └── Green  → (R,G)
-│
-├── Black
-│    ├── Red    → (B,R)
-│    ├── Black  → (B,B)
-│    └── Green  → (B,G)
-│
-└── Green
-     ├── Red    → (G,R)
-     ├── Black  → (G,B)
-     └── Green  → (G,G)
-</pre>
-
-<h3>(ii) Probability That Both Pick Pens of the Same Colour</h3>
-
-<p>Since replacement is done:</p>
-
-<p>\(P(Red) = \frac{3}{9} = \frac{1}{3}\)</p>
-
-<p>\(P(Black) = \frac{4}{9}\)</p>
-
-<p>\(P(Green) = \frac{2}{9}\)</p>
-
-<p>Probability both pick Red:</p>
-
-<p>\((\frac{1}{3})(\frac{1}{3}) = \frac{1}{9}\)</p>
-
-<p>Probability both pick Black:</p>
-
-<p>\((\frac{4}{9})(\frac{4}{9}) = \frac{16}{81}\)</p>
-
-<p>Probability both pick Green:</p>
-
-<p>\((\frac{2}{9})(\frac{2}{9}) = \frac{4}{81}\)</p>
-
-<p>Total probability:</p>
-
-<p>\(\frac{1}{9} + \frac{16}{81} + \frac{4}{81}\)</p>
-
-<p>\(= \frac{9}{81} + \frac{16}{81} + \frac{4}{81}\)</p>
-
-<p>\(= \frac{29}{81}\)</p>
-
-<p><strong>Answer:</strong></p>
-
-<p>\(P(Same Colour) = \frac{29}{81}\)</p>
-
-<p>
-≈ 0.358
-</p>
-
-<p>\(≈ 35.8%\)</p>
-
-</div>
-
-<hr><br>
-
-<h3>Summary Table</h3>
-
-<div class="table-responsive"><table border="1" cellpadding="10" cellspacing="0">
-
-<tr>
-<th>Question</th>
-<th>Answer</th>
-</tr>
-
-<tr>
-<td>Q1(ii)</td>
-<td>6 outcomes</td>
-</tr>
-
-<tr>
-<td>Q1(iii)</td>
-<td>1/6</td>
-</tr>
-
-<tr>
-<td>Q2(i)</td>
-<td>9 possible colour pairs</td>
-</tr>
-
-<tr>
-<td>Q2(ii)</td>
-<td>29/81 ≈ 35.8%</td>
-</tr>
-
-</table>
-</div>
-     
- <!-- Exercise Navigation -->
-
-<br><br><br><br>
-<nav aria-label="Exercise navigation">
-    <a href="/maths_9_ch7/maths_class9_ch7_ex7.3.html">← Previous Exercise</a>
-    &nbsp; | &nbsp;     
-    <a href="/maths_9_ch7/maths_class9_ch7_end.html">Next Exercise→</a>
-</nav>
-
-      </article>
-      <aside class="related-box">
-        <h2>Other solutions</h2>
-        <a href="/index.html">Home</a>
-    
-              <a href=".././link_page/maths_link_all_classes.html">Mathematics</a>
-        <a href=".././link_page/science_link_all_classes.html">Science</a>
-        <a href=".././link_page/sst_link_all_classes.html">Social Studies</a>
-        <a href=".././link_page/english_link_all_classes.html">English</a>
-        <a href=".././link_page/hindi_link_all_classes.html">Hindi</a>
-        <span >Computer Science/ IT/ IP</span>  </aside>
-    </main>
-     <div id="footer"></div>
-
-
+<body class="solution-page">
+  <div id="header"></div>
+  <main class="solution-layout">
+    <article class="solution-article">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/index.html">Home</a> ›
+        <a href="/link_page/maths_link_all_classes.html">Mathematics</a> ›
+        <a href="/link_page/chapters.html">Class 9 Mathematics</a> ›
+        <a href="/class-ix/class-ix-maths/class-ix-maths-chapter-7.html">Chapter 7</a> ›
+        <span aria-current="page">Exercise Set 7.4</span>
+      </nav>
+      <p class="eyebrow">Class 9 Mathematics · Probability</p>
+      <h1>Chapter 7: The Mathematics of Maybe – Introduction to Probability | Exercise Set 7.4</h1>
+      <p class="intro">These solutions use tree diagrams and sample spaces to calculate probabilities. Each branch is explained carefully, including the effect of repeated objects and replacement.</p>
+      <div class="solution-meta"><span>Grade 9</span><span>Mathematics</span><span>Exercise 7.4</span><span>2 Questions</span></div>
+
+      <section class="answer-block" aria-labelledby="q1">
+        <h2 id="q1">Q1. There are two fruit baskets A and B. Basket A has one apple and two oranges. Basket B has one banana and one mango. You randomly pick one fruit from each basket.<br>(i) Draw a tree diagram showing all possible pairs of fruits.<br>(ii) List the sample space.<br>(iii) What is the probability of picking one apple and one banana?</h2>
+        <div class="answer">
+          <p><strong>Given:</strong></p>
+          <ul>
+            <li>Basket A contains 1 apple and 2 oranges (two individual oranges).</li>
+            <li>Basket B contains 1 banana and 1 mango.</li>
+          </ul>
+          <p>One fruit is selected from each basket. There are 3 equally likely individual fruits in Basket A and 2 equally likely fruits in Basket B.</p>
+
+          <div class="part">
+            <h3>(i) Tree diagram</h3>
+            <p>To show all equally likely selections clearly, label the two oranges as O₁ and O₂. Each fruit from Basket A can be paired with either fruit from Basket B.</p>
+            <div class="tree" role="img" aria-label="Tree diagram showing Apple, Orange 1 and Orange 2 from basket A, each branching to Banana and Mango from basket B">
+              <strong>Choose from Basket A</strong>
+              <ul>
+                <li><strong>Apple (A)</strong>
+                  <ul><li>Banana (B) → (A, B)</li><li>Mango (M) → (A, M)</li></ul>
+                </li>
+                <li><strong>Orange 1 (O₁)</strong>
+                  <ul><li>Banana (B) → (O₁, B)</li><li>Mango (M) → (O₁, M)</li></ul>
+                </li>
+                <li><strong>Orange 2 (O₂)</strong>
+                  <ul><li>Banana (B) → (O₂, B)</li><li>Mango (M) → (O₂, M)</li></ul>
+                </li>
+              </ul>
+            </div>
+            <p>There are \(3\times2=6\) equally likely elementary outcomes.</p>
+          </div>
+
+          <div class="part">
+            <h3>(ii) Sample space</h3>
+            <p>When the two oranges are distinguished as individual fruits, the sample space is:</p>
+            <div class="equation">\(\begin{aligned}S=\{&(A,B),(A,M),\\ &(O_1,B),(O_1,M),\\ &(O_2,B),(O_2,M)\}\end{aligned}\)</div>
+            <p>Thus,</p>
+            <div class="equation">\(n(S)=6\)</div>
+            <p>If we record only fruit types and do not distinguish between the two oranges, the distinct type-pairs are \(\{(Apple,Banana),(Apple,Mango),(Orange,Banana),(Orange,Mango)\}\). These four type-pairs are <strong>not equally likely</strong>, because an orange can be selected in two different ways.</p>
+          </div>
+
+          <div class="part">
+            <h3>(iii) Probability of picking one apple and one banana</h3>
+            <p>The probability of selecting an apple from Basket A is:</p>
+            <div class="equation">\(P(A)=\dfrac{1}{3}\)</div>
+            <p>The probability of selecting a banana from Basket B is:</p>
+            <div class="equation">\(P(B)=\dfrac{1}{2}\)</div>
+            <p>Since one selection is made independently from each separate basket, multiply the probabilities:</p>
+            <div class="equation">\(\begin{aligned}P(\text{Apple and Banana})&=\dfrac13\times\dfrac12\\&=\dfrac16\end{aligned}\)</div>
+            <p><strong>Answer:</strong> <span class="final-answer">\(\dfrac16\)</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="answer-block" aria-labelledby="q2">
+        <h2 id="q2">Q2. Let us say that you have a box containing 3 red pens, 4 black pens and 2 green pens. You pick a pen (without looking) from the box and put it back. Then your friend does the same.<br>(i) What are the possible outcomes of the pen colours? Can you draw a tree diagram representing the possible outcomes?<br>(ii) Can you use the tree diagram to guess the probability that both you and your friend pick pens of the same colour?</h2>
+        <div class="answer">
+          <p><strong>Given:</strong></p>
+          <ul><li>Red pens = 3</li><li>Black pens = 4</li><li>Green pens = 2</li></ul>
+          <div class="equation">\(\text{Total pens}=3+4+2=9\)</div>
+          <p>The first pen is replaced before the second person picks. Therefore, the box again contains 9 pens for the second selection. The two picks are independent and the colour probabilities remain unchanged.</p>
+
+          <div class="part">
+            <h3>(i) Possible outcomes and tree diagram</h3>
+            <p>Let R represent Red, B represent Black and G represent Green. The first pick can have any of these three colours. From each first branch, the second pick can again be R, B or G.</p>
+            <div class="tree" role="img" aria-label="Two-stage tree diagram: first pick red, black or green; each branch leads to a second pick of red, black or green">
+              <strong>Your pick</strong>
+              <ul>
+                <li><strong>Red (R)</strong>
+                  <ul><li>Red → (R,R)</li><li>Black → (R,B)</li><li>Green → (R,G)</li></ul>
+                </li>
+                <li><strong>Black (B)</strong>
+                  <ul><li>Red → (B,R)</li><li>Black → (B,B)</li><li>Green → (B,G)</li></ul>
+                </li>
+                <li><strong>Green (G)</strong>
+                  <ul><li>Red → (G,R)</li><li>Black → (G,B)</li><li>Green → (G,G)</li></ul>
+                </li>
+              </ul>
+            </div>
+            <p>The sample space of ordered colour-pairs is:</p>
+            <div class="equation">\(\begin{aligned}S=\{&(R,R),(R,B),(R,G),\\ &(B,R),(B,B),(B,G),\\ &(G,R),(G,B),(G,G)\}\end{aligned}\)</div>
+            <p>Hence, there are \(3\times3=9\) possible colour-pairs.</p>
+          </div>
+
+          <div class="part">
+            <h3>(ii) Probability that both pick pens of the same colour</h3>
+            <p>The event “same colour” occurs in exactly three cases: (R,R), (B,B) and (G,G).</p>
+            <p><strong>Case 1: Both pens are red</strong></p>
+            <div class="equation">\(P(R,R)=\dfrac39\times\dfrac39=\dfrac19\)</div>
+            <p><strong>Case 2: Both pens are black</strong></p>
+            <div class="equation">\(P(B,B)=\dfrac49\times\dfrac49=\dfrac{16}{81}\)</div>
+            <p><strong>Case 3: Both pens are green</strong></p>
+            <div class="equation">\(P(G,G)=\dfrac29\times\dfrac29=\dfrac4{81}\)</div>
+            <p>These three cases cannot occur together, so add their probabilities:</p>
+            <div class="equation">\(\begin{aligned}P(\text{same colour})&=\dfrac19+\dfrac{16}{81}+\dfrac4{81}\\&=\dfrac9{81}+\dfrac{16}{81}+\dfrac4{81}\\&=\dfrac{29}{81}\end{aligned}\)</div>
+            <p>In decimal and percentage form:</p>
+            <div class="equation">\(\dfrac{29}{81}\approx0.3580\approx35.8\%\)</div>
+            <p><strong>Answer:</strong> <span class="final-answer">\(P(\text{same colour})=\dfrac{29}{81}\approx35.8\%\)</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="answer-block" aria-labelledby="summary">
+        <h2 id="summary">Summary of Answers</h2>
+        <div class="answer">
+          <div class="table-responsive">
+            <table>
+              <thead><tr><th>Question</th><th>Result</th></tr></thead>
+              <tbody>
+                <tr><td>Q1(i)</td><td>Tree has 3 first branches and 2 second branches from each.</td></tr>
+                <tr><td>Q1(ii)</td><td>6 equally likely elementary outcomes.</td></tr>
+                <tr><td>Q1(iii)</td><td>\(P(\text{Apple and Banana})=\dfrac16\)</td></tr>
+                <tr><td>Q2(i)</td><td>9 ordered colour-pairs.</td></tr>
+                <tr><td>Q2(ii)</td><td>\(P(\text{same colour})=\dfrac{29}{81}\approx35.8\%\)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <nav class="exercise-navigation" aria-label="Exercise navigation">
+        <a href="/maths_9_ch7/maths_class9_ch7_ex7.3.html">← Previous: Exercise 7.3</a>
+        <a href="/maths_9_ch7/maths_class9_ch7_end.html">Chapter 7 Review →</a>
+      </nav>
+    </article>
+
+    <aside class="related-box" aria-label="Related resources">
+      <h2>Chapter 7 Resources</h2>
+      <a href="/class-ix/class-ix-maths/class-ix-maths-chapter-7.html">Chapter 7 overview</a>
+      <a href="/maths_9_ch7/maths_class9_ch7_ex7.1.html">Exercise Set 7.1</a>
+      <a href="/maths_9_ch7/maths_class9_ch7_ex7.2.html">Exercise Set 7.2</a>
+      <a href="/maths_9_ch7/maths_class9_ch7_ex7.3.html">Exercise Set 7.3</a>
+      <a href="/maths_9_ch7/maths_class9_ch7_ex7.4.html" aria-current="page">Exercise Set 7.4</a>
+      <a href="/maths_9_ch7/maths_class9_ch7_end.html">Chapter review</a>
+    </aside>
+  </main>
+  <div id="footer"></div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      function renderPageMath() {
+        if (typeof renderMathInElement !== 'function') return;
+        renderMathInElement(document.querySelector('.solution-article'), {
+          delimiters: [
+            {left:'$$',right:'$$',display:true},
+            {left:'\\[',right:'\\]',display:true},
+            {left:'\\(',right:'\\)',display:false},
+            {left:'$',right:'$',display:false}
+          ],
+          throwOnError:false
+        });
+      }
+      if (typeof renderMathInElement === 'function') renderPageMath();
+      else window.addEventListener('load', renderPageMath, {once:true});
+    });
+  </script>
 </body>
 </html>
