@@ -192,6 +192,56 @@
       }
     }
 
+
+    /* Consistent responsive treatment for every table on this chapter page. */
+    body.chapter-page main .table-responsive {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      margin: 18px 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      scrollbar-width: thin;
+      border-radius: 8px;
+    }
+    body.chapter-page main .table-responsive > table {
+      width: 100%;
+      min-width: 560px;
+      max-width: none;
+      margin: 0;
+      border-collapse: collapse;
+      table-layout: auto;
+    }
+    body.chapter-page main table th,
+    body.chapter-page main table td {
+      box-sizing: border-box;
+      padding: 10px 12px;
+      vertical-align: top;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: normal;
+    }
+    body.chapter-page main table img {
+      max-width: 100%;
+      height: auto;
+    }
+    @media (max-width: 600px) {
+      body.chapter-page main .table-responsive {
+        margin: 14px 0;
+        max-width: 100%;
+      }
+      body.chapter-page main .table-responsive > table {
+        min-width: 520px;
+        font-size: 0.88rem;
+      }
+      body.chapter-page main table th,
+      body.chapter-page main table td {
+        padding: 8px 9px;
+      }
+    }
+
   </style>
 </head>
 
@@ -1682,6 +1732,7 @@ m = (y<sub>2</sub> - y<sub>1</sub>) /
 
 Answers
 
+<div class="table-responsive">
 <table border="1" cellpadding="8" cellspacing="0">
 <tr>
 <th>Diagram</th>
@@ -1709,6 +1760,7 @@ Answers
 <td>Undefined</td>
 </tr>
 </table>
+</div>
 
 <hr>
 
@@ -2317,6 +2369,7 @@ z + 8 = 15
 
 Step 3: Final values of the shapes
 
+<div class="table-responsive">
 <table border="1" cellpadding="8" cellspacing="0">
     <tr>
         <th>Shape</th>
@@ -2339,6 +2392,7 @@ Step 3: Final values of the shapes
         <td><strong>4</strong></td>
     </tr>
 </table>
+</div>
 
 Step 4: Verification using column sums
 
@@ -2480,6 +2534,7 @@ Substitute the obtained value of y in Equation (3) to find x.
 
 (iii) Advantages and Disadvantages of Both Methods
 
+<div class="table-responsive">
 <table border="1" cellpadding="8" cellspacing="0">
     <tr>
         <th>Method</th>
@@ -2505,6 +2560,7 @@ Substitute the obtained value of y in Equation (3) to find x.
         </td>
     </tr>
 </table>
+</div>
 
 
 
@@ -2622,6 +2678,7 @@ This means that both equations represent the same linear equation. Therefore, ev
 For example:
 </p>
 
+<div class="table-responsive">
 <table border="1" cellpadding="8" cellspacing="0">
     <tr>
         <th>x</th>
@@ -2644,6 +2701,7 @@ For example:
         <td>6</td>
     </tr>
 </table>
+</div>
 
 <p>
 All these pairs satisfy both equations. In fact, there are infinitely many such solutions.
@@ -2709,6 +2767,7 @@ Conclusion:
 From the above examples, we conclude that a pair of linear equations in two variables does not always have a unique solution.
 </p>
 
+<div class="table-responsive">
 <table border="1" cellpadding="8" cellspacing="0">
     <tr>
         <th>Result of Elimination</th>
@@ -2727,6 +2786,7 @@ From the above examples, we conclude that a pair of linear equations in two vari
         <td>No solution</td>
     </tr>
 </table>
+</div>
 
 
 
@@ -2792,6 +2852,7 @@ Therefore, every solution of one equation is also a solution of the other equati
 For example, some common solutions are:
 </p>
 
+<div class="table-responsive">
 <table border="1" cellpadding="8" cellspacing="0">
     <tr>
         <th>x</th>
@@ -2818,6 +2879,7 @@ For example, some common solutions are:
         <td>8</td>
     </tr>
 </table>
+</div>
 
 <p>
 Thus, the given pair of equations has <strong>infinitely many solutions.</strong>
@@ -3364,6 +3426,7 @@ Conclusion:
 The number of solutions of a pair of linear equations depends on the position of their corresponding straight lines.
 </p>
 
+<div class="table-responsive">
 <table border="1" cellpadding="8" cellspacing="0">
     <tr>
         <th>Position of the lines</th>
@@ -3386,6 +3449,7 @@ The number of solutions of a pair of linear equations depends on the position of
         <td>Infinite solutions</td>
     </tr>
 </table>
+</div>
 
 <p>
 <strong>Hence, the graphical method helps us determine the number of solutions of a pair of linear equations by observing the position of their corresponding straight lines.</strong>
