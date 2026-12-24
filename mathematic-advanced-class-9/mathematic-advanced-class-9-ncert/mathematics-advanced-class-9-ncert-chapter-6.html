@@ -131,6 +131,35 @@ ADVANCED LEVEL
         ]
     }
     </script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer>
+document.addEventListener("DOMContentLoaded", function () {
+  if (typeof renderMathInElement !== "function") return;
+  renderMathInElement(document.querySelector(".sa-chapter-main-content"), {
+    delimiters: [
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false}
+    ],
+    throwOnError: false,
+    strict: "warn"
+  });
+});
+</script>
+<style>
+.sa-chapter-main-content .sa-math-display {
+  margin: 0.55rem 0 0.85rem;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.15rem 0;
+}
+.sa-chapter-main-content .katex-display > .katex { text-align: left; }
+.sa-chapter-main-content .katex { font-size: 1.08em; }
+</style>
+
 </head>
 
 <body>
@@ -355,39 +384,7 @@ ADVANCED LEVEL
                     </a>
 
 
-                      <a
-                        class="sa-chapter-resource-link"
-                        href="/sanskrit-class-9/link-page-sanskrit-class-9/chapters.html"
-                    >
-                        Sanskrit
-                    </a>
-                </div>
-
-            </aside>
-
-
-            <!-- =====================================
-                 RIGHT MAIN CONTENT
-            ====================================== -->
-
-            <div class="sa-chapter-main-content">
-
-
-                <!-- =================================
-                     CHAPTER OVERVIEW
-                ================================== -->
-
-                <section
-                    class="sa-chapter-section sa-chapter-overview-section"
-                    id="chapter-overview"
-                >
-
-                    
-<div class="sa-chapter-section-heading">
-<div><span class="sa-chapter-section-label">Chapter Solution</span><h2 class="sa-chapter-section-title">Chapter-6</h2></div>
-</div>
-
-<div class="sa-chapter-highlight-box"><p class="sa-chapter-highlight-text">EXERCISE 6.1</p></div>
+              <div class="sa-chapter-highlight-box"><div class="sa-math-display">\[EXERCISE 6.1\]</div></div>
 
 <h3>1. Find the sum of the series 0.15 + 0.015 + 0.0015 + ... to 15 terms.</h3>
 
@@ -395,7 +392,7 @@ ADVANCED LEVEL
 
 <p>The given series is</p>
 
-<p>0.15 + 0.015 + 0.0015 + ...</p>
+<div class="sa-math-display">\[0.15 + 0.015 + 0.0015 + ...\]</div>
 
 <p>This is a geometric progression (G.P.) in which</p>
 
@@ -407,17 +404,17 @@ ADVANCED LEVEL
 
 <p>The sum of the first n terms of a G.P. is</p>
 
-<p>S<sub>n</sub> = a(1 - r<sup>n</sup>) / (1 - r), &nbsp; r &ne; 1</p>
+<div class="sa-math-display">\[S_{n} = a(1 - r^{n}) / (1 - r), r \ne 1\]</div>
 
 <p>Substituting the values, we get</p>
 
-<p>S<sub>15</sub> = 0.15(1 - (0.1)<sup>15</sup>) / (1 - 0.1)</p>
+<div class="sa-math-display">\[S_{15} = 0.15(1 - (0.1)^{15}) / (1 - 0.1)\]</div>
 
-<p>= 0.15(1 - 10<sup>-15</sup>) / 0.9</p>
+<div class="sa-math-display">\[= 0.15(1 - 10^{-15}) / 0.9\]</div>
 
-<p>= (1 / 6)(1 - 10<sup>-15</sup>)</p>
+<div class="sa-math-display">\[= (1 / 6)(1 - 10^{-15})\]</div>
 
-<p><strong>Therefore, S<sub>15</sub> = 0.1666666666666665 (approximately).</strong></p>
+<div class="sa-math-display">\[\boxed{Therefore, S_{15} = 0.1666666666666665 (approximately).}\]</div>
 
 <hr>
 
@@ -427,23 +424,23 @@ ADVANCED LEVEL
 
 <p>The given series is</p>
 
-<p>S<sub>n</sub> = 0.9 + 0.99 + 0.999 + ...</p>
+<div class="sa-math-display">\[S_{n} = 0.9 + 0.99 + 0.999 + ...\]</div>
 
 <p>Using the given hint, we can write</p>
 
-<p>0.9 = 1 - 0.1</p>
+<div class="sa-math-display">\[0.9 = 1 - 0.1\]</div>
 
-<p>0.99 = 1 - 0.01</p>
+<div class="sa-math-display">\[0.99 = 1 - 0.01\]</div>
 
-<p>0.999 = 1 - 0.001</p>
+<div class="sa-math-display">\[0.999 = 1 - 0.001\]</div>
 
 <p>Therefore,</p>
 
-<p>S<sub>n</sub> = (1 - 0.1) + (1 - 0.01) + (1 - 0.001) + ... to n terms</p>
+<div class="sa-math-display">\[S_{n} = (1 - 0.1) + (1 - 0.01) + (1 - 0.001) + ... to n terms\]</div>
 
 <p>Separating the terms, we get</p>
 
-<p>S<sub>n</sub> = n - (0.1 + 0.01 + 0.001 + ... to n terms)</p>
+<div class="sa-math-display">\[S_{n} = n - (0.1 + 0.01 + 0.001 + ... to n terms)\]</div>
 
 <p>The series inside the brackets is a G.P. with</p>
 
@@ -455,17 +452,17 @@ ADVANCED LEVEL
 
 <p>Its sum is</p>
 
-<p>S = a(1 - r<sup>n</sup>) / (1 - r)</p>
+<div class="sa-math-display">\[S = a(1 - r^{n}) / (1 - r)\]</div>
 
-<p>= 0.1(1 - (0.1)<sup>n</sup>) / (1 - 0.1)</p>
+<div class="sa-math-display">\[= 0.1(1 - (0.1)^{n}) / (1 - 0.1)\]</div>
 
-<p>= (1 / 9)(1 - 10<sup>-n</sup>)</p>
+<div class="sa-math-display">\[= (1 / 9)(1 - 10^{-n})\]</div>
 
 <p>Hence,</p>
 
-<p>S<sub>n</sub> = n - (1 / 9)(1 - 10<sup>-n</sup>)</p>
+<div class="sa-math-display">\[S_{n} = n - (1 / 9)(1 - 10^{-n})\]</div>
 
-<p><strong>Therefore, S<sub>n</sub> = n - (1 - 10<sup>-n</sup>) / 9.</strong></p>
+<div class="sa-math-display">\[\boxed{Therefore, S_{n} = n - (1 - 10^{-n}) / 9.}\]</div>
 
 <hr>
 
@@ -475,51 +472,51 @@ ADVANCED LEVEL
 
 <p>The given series is</p>
 
-<p>5 + 55 + 555 + ...</p>
+<div class="sa-math-display">\[5 + 55 + 555 + ...\]</div>
 
 <p>We can express its terms as</p>
 
-<p>5 = 5(1)</p>
+<div class="sa-math-display">\[5 = 5(1)\]</div>
 
-<p>55 = 5(11)</p>
+<div class="sa-math-display">\[55 = 5(11)\]</div>
 
-<p>555 = 5(111)</p>
+<div class="sa-math-display">\[555 = 5(111)\]</div>
 
 <p>Thus,</p>
 
-<p>S<sub>n</sub> = 5 + 55 + 555 + ... to n terms</p>
+<div class="sa-math-display">\[S_{n} = 5 + 55 + 555 + ... to n terms\]</div>
 
-<p>Each term can be written using powers of 10:</p>
+<div class="sa-math-display">\[Each term can be written using powers of 10:\]</div>
 
-<p>5 = 5(10 - 1) / 9</p>
+<div class="sa-math-display">\[5 = 5(10 - 1) / 9\]</div>
 
-<p>55 = 5(10<sup>2</sup> - 1) / 9</p>
+<div class="sa-math-display">\[55 = 5(10^{2} - 1) / 9\]</div>
 
-<p>555 = 5(10<sup>3</sup> - 1) / 9</p>
+<div class="sa-math-display">\[555 = 5(10^{3} - 1) / 9\]</div>
 
 <p>In general, the k-th term is</p>
 
-<p>a<sub>k</sub> = 5(10<sup>k</sup> - 1) / 9</p>
+<div class="sa-math-display">\[a_{k} = 5(10^{k} - 1) / 9\]</div>
 
 <p>Therefore,</p>
 
-<p>S<sub>n</sub> = (5 / 9)[(10 - 1) + (10<sup>2</sup> - 1) + (10<sup>3</sup> - 1) + ... + (10<sup>n</sup> - 1)]</p>
+<div class="sa-math-display">\[S_{n} = (5 / 9)[(10 - 1) + (10^{2} - 1) + (10^{3} - 1) + ... + (10^{n} - 1)]\]</div>
 
 <p>Separating the terms, we get</p>
 
-<p>S<sub>n</sub> = (5 / 9)[(10 + 10<sup>2</sup> + 10<sup>3</sup> + ... + 10<sup>n</sup>) - n]</p>
+<div class="sa-math-display">\[S_{n} = (5 / 9)[(10 + 10^{2} + 10^{3} + ... + 10^{n}) - n]\]</div>
 
 <p>The sum of the G.P. 10 + 10<sup>2</sup> + ... + 10<sup>n</sup> is</p>
 
-<p>= 10(10<sup>n</sup> - 1) / (10 - 1)</p>
+<div class="sa-math-display">\[= 10(10^{n} - 1) / (10 - 1)\]</div>
 
-<p>= 10(10<sup>n</sup> - 1) / 9</p>
+<div class="sa-math-display">\[= 10(10^{n} - 1) / 9\]</div>
 
 <p>Substituting this value, we get</p>
 
-<p>S<sub>n</sub> = (5 / 9)[10(10<sup>n</sup> - 1) / 9 - n]</p>
+<div class="sa-math-display">\[S_{n} = (5 / 9)[10(10^{n} - 1) / 9 - n]\]</div>
 
-<p><strong>Therefore, S<sub>n</sub> = 5[10(10<sup>n</sup> - 1) - 9n] / 81.</strong></p>
+<div class="sa-math-display">\[\boxed{Therefore, S_{n} = 5[10(10^{n} - 1) - 9n] / 81.}\]</div>
 
 <hr>
 
@@ -529,7 +526,7 @@ ADVANCED LEVEL
 
 <p>The given sequence is</p>
 
-<p>3, 6, 12, ...</p>
+<div class="sa-math-display">\[3, 6, 12, ...\]</div>
 
 <p>This is a G.P. with</p>
 
@@ -541,76 +538,76 @@ ADVANCED LEVEL
 
 <p>Using the sum formula for a G.P.,</p>
 
-<p>S<sub>n</sub> = a(r<sup>n</sup> - 1) / (r - 1), &nbsp; r &ne; 1</p>
+<div class="sa-math-display">\[S_{n} = a(r^{n} - 1) / (r - 1), r \ne 1\]</div>
 
 <p>Substituting the values, we get</p>
 
-<p>381 = 3(2<sup>n</sup> - 1) / (2 - 1)</p>
+<div class="sa-math-display">\[381 = 3(2^{n} - 1) / (2 - 1)\]</div>
 
-<p>381 = 3(2<sup>n</sup> - 1)</p>
+<div class="sa-math-display">\[381 = 3(2^{n} - 1)\]</div>
 
 <p>Dividing both sides by 3,</p>
 
-<p>127 = 2<sup>n</sup> - 1</p>
+<div class="sa-math-display">\[127 = 2^{n} - 1\]</div>
 
-<p>2<sup>n</sup> = 128</p>
+<div class="sa-math-display">\[2^{n} = 128\]</div>
 
 <p>Since 128 = 2<sup>7</sup>,</p>
 
-<p>2<sup>n</sup> = 2<sup>7</sup></p>
+<div class="sa-math-display">\[2^{n} = 2^{7}\]</div>
 
 <p>Therefore, n = 7.</p>
 
-<p><strong>Hence, the required number of terms is n = 7.</strong></p>
+<div class="sa-math-display">\[\boxed{Hence, the required number of terms is n = 7.}\]</div>
 
 <hr>
 
 ```html
 <h3>5. Find the sum to n terms of the series</h3>
 
-<p>x(x + y) + x<sup>2</sup>(x<sup>2</sup> + y<sup>2</sup>) + x<sup>3</sup>(x<sup>3</sup> + y<sup>3</sup>) + ...</p>
+<div class="sa-math-display">\[x(x + y) + x^{2}(x^{2} + y^{2}) + x^{3}(x^{3} + y^{3}) + ...\]</div>
 
 <p><strong>Solution:</strong></p>
 
 <p>The given series is</p>
 
-<p>S<sub>n</sub> = x(x + y) + x<sup>2</sup>(x<sup>2</sup> + y<sup>2</sup>) + x<sup>3</sup>(x<sup>3</sup> + y<sup>3</sup>) + ...</p>
+<div class="sa-math-display">\[S_{n} = x(x + y) + x^{2}(x^{2} + y^{2}) + x^{3}(x^{3} + y^{3}) + ...\]</div>
 
 <p>Expanding the terms, we get</p>
 
-<p>S<sub>n</sub> = (x<sup>2</sup> + xy) + (x<sup>4</sup> + x<sup>2</sup>y<sup>2</sup>) + (x<sup>6</sup> + x<sup>3</sup>y<sup>3</sup>) + ...</p>
+<div class="sa-math-display">\[S_{n} = (x^{2} + xy) + (x^{4} + x^{2}y^{2}) + (x^{6} + x^{3}y^{3}) + ...\]</div>
 
 <p>Separating the terms,</p>
 
-<p>S<sub>n</sub> = (x<sup>2</sup> + x<sup>4</sup> + x<sup>6</sup> + ... + x<sup>2n</sup>) + (xy + x<sup>2</sup>y<sup>2</sup> + x<sup>3</sup>y<sup>3</sup> + ... + x<sup>n</sup>y<sup>n</sup>)</p>
+<div class="sa-math-display">\[S_{n} = (x^{2} + x^{4} + x^{6} + ... + x^{2n}) + (xy + x^{2}y^{2} + x^{3}y^{3} + ... + x^{n}y^{n})\]</div>
 
 <p>The first bracket is a G.P. with first term x<sup>2</sup> and common ratio x<sup>2</sup>.</p>
 
 <p>Its sum is</p>
 
-<p>= x<sup>2</sup>(1 - x<sup>2n</sup>) / (1 - x<sup>2</sup>)</p>
+<div class="sa-math-display">\[= x^{2}(1 - x^{2n}) / (1 - x^{2})\]</div>
 
 <p>The second bracket is a G.P. with first term xy and common ratio xy.</p>
 
 <p>Its sum is</p>
 
-<p>= xy(1 - (xy)<sup>n</sup>) / (1 - xy)</p>
+<div class="sa-math-display">\[= xy(1 - (xy)^{n}) / (1 - xy)\]</div>
 
 <p>Therefore, for x<sup>2</sup> &ne; 1 and xy &ne; 1,</p>
 
-<p><strong>S<sub>n</sub> = x<sup>2</sup>(1 - x<sup>2n</sup>) / (1 - x<sup>2</sup>) + xy(1 - (xy)<sup>n</sup>) / (1 - xy).</strong></p>
+<div class="sa-math-display">\[\boxed{S_{n} = x^{2}(1 - x^{2n}) / (1 - x^{2}) + xy(1 - (xy)^{n}) / (1 - xy).}\]</div>
 
 <hr>
 
 <h3>6. Find the sum of the infinite terms of the series</h3>
 
-<p>1 + 1/2 + 1/3<sup>2</sup> + 1/2<sup>2</sup> + 1/3<sup>4</sup> + 1/2<sup>3</sup> + 1/3<sup>6</sup> + ...</p>
+<div class="sa-math-display">\[1 + 1/2 + 1/3^{2} + 1/2^{2} + 1/3^{4} + 1/2^{3} + 1/3^{6} + ...\]</div>
 
 <p><strong>Solution:</strong></p>
 
 <p>The given series can be rearranged as</p>
 
-<p>S = (1 + 1/3<sup>2</sup> + 1/3<sup>4</sup> + ...) + (1/2 + 1/2<sup>2</sup> + 1/2<sup>3</sup> + ...)</p>
+<div class="sa-math-display">\[S = (1 + 1/3^{2} + 1/3^{4} + ...) + (1/2 + 1/2^{2} + 1/2^{3} + ...)\]</div>
 
 <p>Both brackets are infinite G.P.s.</p>
 
@@ -622,11 +619,11 @@ ADVANCED LEVEL
 
 <p>Since |r| &lt; 1, its sum to infinity is</p>
 
-<p>S<sub>1</sub> = a / (1 - r)</p>
+<div class="sa-math-display">\[S_{1} = a / (1 - r)\]</div>
 
-<p>= 1 / (1 - 1/9)</p>
+<div class="sa-math-display">\[= 1 / (1 - 1/9)\]</div>
 
-<p>= 9/8</p>
+<div class="sa-math-display">\[= 9/8\]</div>
 
 <p>For the second G.P.,</p>
 
@@ -636,19 +633,19 @@ ADVANCED LEVEL
 
 <p>Its sum to infinity is</p>
 
-<p>S<sub>2</sub> = a / (1 - r)</p>
+<div class="sa-math-display">\[S_{2} = a / (1 - r)\]</div>
 
-<p>= (1/2) / (1 - 1/2)</p>
+<div class="sa-math-display">\[= (1/2) / (1 - 1/2)\]</div>
 
-<p>= 1</p>
+<div class="sa-math-display">\[= 1\]</div>
 
 <p>Therefore,</p>
 
-<p>S = S<sub>1</sub> + S<sub>2</sub></p>
+<div class="sa-math-display">\[S = S_{1} + S_{2}\]</div>
 
-<p>= 9/8 + 1</p>
+<div class="sa-math-display">\[= 9/8 + 1\]</div>
 
-<p><strong>S = 17/8.</strong></p>
+<div class="sa-math-display">\[\boxed{S = 17/8.}\]</div>
 
 <hr>
 
@@ -660,41 +657,41 @@ ADVANCED LEVEL
 
 <p>The sum to infinity of a G.P. is</p>
 
-<p>S<sub>&infin;</sub> = a / (1 - r)</p>
+<div class="sa-math-display">\[S_{\infty} = a / (1 - r)\]</div>
 
-<p>Given that S<sub>&infin;</sub> = 6,</p>
+<div class="sa-math-display">\[Given that S_{\infty} = 6,\]</div>
 
-<p>a / (1 - r) = 6</p>
+<div class="sa-math-display">\[a / (1 - r) = 6\]</div>
 
 <p>Therefore,</p>
 
-<p>a = 6(1 - r) &nbsp; ... (1)</p>
+<div class="sa-math-display">\[a = 6(1 - r) ... (1)\]</div>
 
 <p>The squares of the terms form another G.P. with first term a<sup>2</sup> and common ratio r<sup>2</sup>.</p>
 
 <p>The sum of the squares to infinity is</p>
 
-<p>a<sup>2</sup> / (1 - r<sup>2</sup>) = 12</p>
+<div class="sa-math-display">\[a^{2} / (1 - r^{2}) = 12\]</div>
 
 <p>Substituting a = 6(1 - r),</p>
 
-<p>36(1 - r)<sup>2</sup> / (1 - r<sup>2</sup>) = 12</p>
+<div class="sa-math-display">\[36(1 - r)^{2} / (1 - r^{2}) = 12\]</div>
 
 <p>Since 1 - r<sup>2</sup> = (1 - r)(1 + r),</p>
 
-<p>36(1 - r) / (1 + r) = 12</p>
+<div class="sa-math-display">\[36(1 - r) / (1 + r) = 12\]</div>
 
 <p>Dividing both sides by 12,</p>
 
-<p>3(1 - r) = 1 + r</p>
+<div class="sa-math-display">\[3(1 - r) = 1 + r\]</div>
 
-<p>3 - 3r = 1 + r</p>
+<div class="sa-math-display">\[3 - 3r = 1 + r\]</div>
 
-<p>2 = 4r</p>
+<div class="sa-math-display">\[2 = 4r\]</div>
 
-<p>r = 1/2</p>
+<div class="sa-math-display">\[r = 1/2\]</div>
 
-<p><strong>Therefore, the common ratio is r = 1/2.</strong></p>
+<div class="sa-math-display">\[\boxed{Therefore, the common ratio is r = 1/2.}\]</div>
 
 <hr>
 
@@ -708,25 +705,25 @@ ADVANCED LEVEL
 
 <p>Common ratio = r</p>
 
-<p>Sum to infinity = S</p>
+<div class="sa-math-display">\[Sum to infinity = S\]</div>
 
 <p>Using the formula,</p>
 
-<p>S = a / (1 - r)</p>
+<div class="sa-math-display">\[S = a / (1 - r)\]</div>
 
 <p>Substituting a = 1,</p>
 
-<p>S = 1 / (1 - r)</p>
+<div class="sa-math-display">\[S = 1 / (1 - r)\]</div>
 
 <p>Therefore,</p>
 
-<p>S(1 - r) = 1</p>
+<div class="sa-math-display">\[S(1 - r) = 1\]</div>
 
-<p>1 - r = 1/S</p>
+<div class="sa-math-display">\[1 - r = 1/S\]</div>
 
-<p>r = 1 - 1/S</p>
+<div class="sa-math-display">\[r = 1 - 1/S\]</div>
 
-<p><strong>Hence, r = (S - 1) / S.</strong></p>
+<div class="sa-math-display">\[\boxed{Hence, r = (S - 1) / S.}\]</div>
 
 <hr>
 
@@ -736,11 +733,11 @@ ADVANCED LEVEL
 
 <p>Let</p>
 
-<p>P = 4<sup>1/2</sup> &middot; 4<sup>1/4</sup> &middot; 4<sup>1/8</sup> &middot; 4<sup>1/16</sup> &middot; ...</p>
+<div class="sa-math-display">\[P = 4^{1/2} \cdot 4^{1/4} \cdot 4^{1/8} \cdot 4^{1/16} \cdot ...\]</div>
 
 <p>Using the law of exponents, a<sup>m</sup> &middot; a<sup>n</sup> = a<sup>m+n</sup>, we get</p>
 
-<p>P = 4<sup>(1/2 + 1/4 + 1/8 + 1/16 + ...)</sup></p>
+<div class="sa-math-display">\[P = 4^{(1/2 + 1/4 + 1/8 + 1/16 + ...)}\]</div>
 
 <p>The exponents form an infinite G.P. with</p>
 
@@ -750,17 +747,17 @@ ADVANCED LEVEL
 
 <p>Since |r| &lt; 1, the sum to infinity is</p>
 
-<p>S<sub>&infin;</sub> = a / (1 - r)</p>
+<div class="sa-math-display">\[S_{\infty} = a / (1 - r)\]</div>
 
-<p>= (1/2) / (1 - 1/2)</p>
+<div class="sa-math-display">\[= (1/2) / (1 - 1/2)\]</div>
 
-<p>= 1</p>
+<div class="sa-math-display">\[= 1\]</div>
 
 <p>Therefore,</p>
 
-<p>P = 4<sup>1</sup></p>
+<div class="sa-math-display">\[P = 4^{1}\]</div>
 
-<p><strong>Hence, the required value is 4.</strong></p>
+<div class="sa-math-display">\[\boxed{Hence, the required value is 4.}\]</div>
 
 <hr>
 ```html
@@ -768,11 +765,11 @@ ADVANCED LEVEL
 
 <p><strong>Solution:</strong></p>
 
-<p>Each side of the equilateral triangle ABC is 16 cm.</p>
+<div class="sa-math-display">\[Each side of the equilateral triangle ABC is 16 cm.\]</div>
 
 <p>Therefore, the perimeter of triangle ABC is</p>
 
-<p>P<sub>1</sub> = 3 &times; 16 = 48 cm</p>
+<div class="sa-math-display">\[P_{1} = 3 \times 16 = 48 cm\]</div>
 
 <p>Since D, E and F are the midpoints of the sides of triangle ABC, each side of triangle DEF is half the side of triangle ABC.</p>
 
@@ -780,13 +777,13 @@ ADVANCED LEVEL
 
 <p>Therefore, its perimeter is</p>
 
-<p>P<sub>2</sub> = 3 &times; 8 = 24 cm</p>
+<div class="sa-math-display">\[P_{2} = 3 \times 8 = 24 cm\]</div>
 
 <p>Similarly, the side of the next triangle is 4 cm, and its perimeter is 12 cm.</p>
 
 <p>Thus, the perimeters of the triangles form the G.P.</p>
 
-<p>48 + 24 + 12 + 6 + ...</p>
+<div class="sa-math-display">\[48 + 24 + 12 + 6 + ...\]</div>
 
 <p>Here,</p>
 
@@ -796,15 +793,15 @@ ADVANCED LEVEL
 
 <p>Since |r| &lt; 1, the sum of the infinite G.P. is</p>
 
-<p>S<sub>&infin;</sub> = a / (1 - r)</p>
+<div class="sa-math-display">\[S_{\infty} = a / (1 - r)\]</div>
 
-<p>= 48 / (1 - 1/2)</p>
+<div class="sa-math-display">\[= 48 / (1 - 1/2)\]</div>
 
-<p>= 48 / (1/2)</p>
+<div class="sa-math-display">\[= 48 / (1/2)\]</div>
 
-<p>= 96 cm</p>
+<div class="sa-math-display">\[= 96 cm\]</div>
 
-<p><strong>Hence, the sum of the perimeters of all the triangles, including the original triangle, is 96 cm.</strong></p>
+<div class="sa-math-display">\[\boxed{Hence, the sum of the perimeters of all the triangles, including the original triangle, is 96 cm.}\]</div>
 
 <hr>
 
@@ -814,49 +811,49 @@ ADVANCED LEVEL
 
 <p>Given,</p>
 
-<p>f(x) = 2x + 1</p>
+<div class="sa-math-display">\[f(x) = 2x + 1\]</div>
 
 <p>Substituting 2x for x,</p>
 
-<p>f(2x) = 2(2x) + 1 = 4x + 1</p>
+<div class="sa-math-display">\[f(2x) = 2(2x) + 1 = 4x + 1\]</div>
 
 <p>Similarly,</p>
 
-<p>f(4x) = 2(4x) + 1 = 8x + 1</p>
+<div class="sa-math-display">\[f(4x) = 2(4x) + 1 = 8x + 1\]</div>
 
 <p>Therefore, the three terms are</p>
 
-<p>2x + 1, 4x + 1, 8x + 1</p>
+<div class="sa-math-display">\[2x + 1, 4x + 1, 8x + 1\]</div>
 
 <p>For three numbers a, b and c to be in a G.P.,</p>
 
-<p>b<sup>2</sup> = ac</p>
+<div class="sa-math-display">\[b^{2} = ac\]</div>
 
 <p>Therefore,</p>
 
-<p>(4x + 1)<sup>2</sup> = (2x + 1)(8x + 1)</p>
+<div class="sa-math-display">\[(4x + 1)^{2} = (2x + 1)(8x + 1)\]</div>
 
 <p>Expanding both sides,</p>
 
-<p>16x<sup>2</sup> + 8x + 1 = 16x<sup>2</sup> + 10x + 1</p>
+<div class="sa-math-display">\[16x^{2} + 8x + 1 = 16x^{2} + 10x + 1\]</div>
 
 <p>Cancelling the common terms,</p>
 
-<p>8x = 10x</p>
+<div class="sa-math-display">\[8x = 10x\]</div>
 
-<p>2x = 0</p>
+<div class="sa-math-display">\[2x = 0\]</div>
 
-<p>x = 0</p>
+<div class="sa-math-display">\[x = 0\]</div>
 
 <p>When x = 0, the three terms are 1, 1, 1, which are in a G.P. with common ratio 1.</p>
 
-<p><strong>Hence, there is exactly one value of x, namely x = 0.</strong></p>
+<div class="sa-math-display">\[\boxed{Hence, there is exactly one value of x, namely x = 0.}\]</div>
 
 <hr>
 
 <h3>12. Let t<sub>1</sub>, t<sub>2</sub>, t<sub>3</sub>, t<sub>4</sub>, ... be the terms of a G.P. whose common ratio is r, where -1 &lt; r &lt; 1. Evaluate the following:</h3>
 
-<p>(t<sub>1</sub> - t<sub>3</sub> + t<sub>5</sub> - ...)/(t<sub>2</sub> - t<sub>4</sub> + t<sub>6</sub> - ...)</p>
+<div class="sa-math-display">\[(t_{1} - t_{3} + t_{5} - ...)/(t_{2} - t_{4} + t_{6} - ...)\]</div>
 
 <p><strong>Solution:</strong></p>
 
@@ -864,45 +861,45 @@ ADVANCED LEVEL
 
 <p>Then,</p>
 
-<p>t<sub>1</sub> = a, t<sub>2</sub> = ar, t<sub>3</sub> = ar<sup>2</sup>, t<sub>4</sub> = ar<sup>3</sup>, ...</p>
+<div class="sa-math-display">\[t_{1} = a, t_{2} = ar, t_{3} = ar^{2}, t_{4} = ar^{3}, ...\]</div>
 
 <p>The numerator is</p>
 
-<p>N = t<sub>1</sub> - t<sub>3</sub> + t<sub>5</sub> - ...</p>
+<div class="sa-math-display">\[N = t_{1} - t_{3} + t_{5} - ...\]</div>
 
-<p>= a - ar<sup>2</sup> + ar<sup>4</sup> - ar<sup>6</sup> + ...</p>
+<div class="sa-math-display">\[= a - ar^{2} + ar^{4} - ar^{6} + ...\]</div>
 
-<p>= a(1 - r<sup>2</sup> + r<sup>4</sup> - r<sup>6</sup> + ...)</p>
+<div class="sa-math-display">\[= a(1 - r^{2} + r^{4} - r^{6} + ...)\]</div>
 
 <p>This is an infinite G.P. with first term a and common ratio -r<sup>2</sup>.</p>
 
 <p>Since |r| &lt; 1, we have |r<sup>2</sup>| &lt; 1. Therefore,</p>
 
-<p>N = a / (1 - (-r<sup>2</sup>))</p>
+<div class="sa-math-display">\[N = a / (1 - (-r^{2}))\]</div>
 
-<p>N = a / (1 + r<sup>2</sup>)</p>
+<div class="sa-math-display">\[N = a / (1 + r^{2})\]</div>
 
 <p>The denominator is</p>
 
-<p>D = t<sub>2</sub> - t<sub>4</sub> + t<sub>6</sub> - ...</p>
+<div class="sa-math-display">\[D = t_{2} - t_{4} + t_{6} - ...\]</div>
 
-<p>= ar - ar<sup>3</sup> + ar<sup>5</sup> - ar<sup>7</sup> + ...</p>
+<div class="sa-math-display">\[= ar - ar^{3} + ar^{5} - ar^{7} + ...\]</div>
 
-<p>= ar(1 - r<sup>2</sup> + r<sup>4</sup> - r<sup>6</sup> + ...)</p>
+<div class="sa-math-display">\[= ar(1 - r^{2} + r^{4} - r^{6} + ...)\]</div>
 
 <p>Therefore,</p>
 
-<p>D = ar / (1 + r<sup>2</sup>)</p>
+<div class="sa-math-display">\[D = ar / (1 + r^{2})\]</div>
 
 <p>Hence, the required expression is</p>
 
-<p>N / D = [a / (1 + r<sup>2</sup>)] / [ar / (1 + r<sup>2</sup>)]</p>
+<div class="sa-math-display">\[N / D = [a / (1 + r^{2})] / [ar / (1 + r^{2})]\]</div>
 
-<p>= 1 / r</p>
+<div class="sa-math-display">\[= 1 / r\]</div>
 
-<p><strong>Therefore, the required value is 1/r, provided r &ne; 0.</strong></p>
+<div class="sa-math-display">\[\boxed{Therefore, the required value is 1/r, provided r \ne 0.}\]</div>
 
-<p><strong>Note:</strong> If r = 0, the denominator of the given expression is zero, so the expression is undefined.</p>
+<div class="sa-math-display">\[\boxed{Note:} If r = 0, the denominator of the given expression is zero, so the expression is undefined.\]</div>
 
 <hr>
 
@@ -914,15 +911,15 @@ ADVANCED LEVEL
 
 <p>After striking the floor for the first time, the ball rebounds to</p>
 
-<p>90 &times; 3/5 = 54 m</p>
+<div class="sa-math-display">\[90 \times 3/5 = 54 m\]</div>
 
 <p>After the second strike, it rebounds to</p>
 
-<p>54 &times; 3/5 = 162/5 = 32.4 m</p>
+<div class="sa-math-display">\[54 \times 3/5 = 162/5 = 32.4 m\]</div>
 
 <p>Similarly, the successive rebound heights are</p>
 
-<p>54, 54(3/5), 54(3/5)<sup>2</sup>, ...</p>
+<div class="sa-math-display">\[54, 54(3/5), 54(3/5)^{2}, ...\]</div>
 
 <p>These heights form an infinite G.P. with</p>
 
@@ -932,32 +929,32 @@ ADVANCED LEVEL
 
 <p>The sum of all rebound heights is</p>
 
-<p>S<sub>&infin;</sub> = a / (1 - r)</p>
+<div class="sa-math-display">\[S_{\infty} = a / (1 - r)\]</div>
 
-<p>= 54 / (1 - 3/5)</p>
+<div class="sa-math-display">\[= 54 / (1 - 3/5)\]</div>
 
-<p>= 54 / (2/5)</p>
+<div class="sa-math-display">\[= 54 / (2/5)\]</div>
 
-<p>= 54 &times; 5/2</p>
+<div class="sa-math-display">\[= 54 \times 5/2\]</div>
 
-<p>= 135 m</p>
+<div class="sa-math-display">\[= 135 m\]</div>
 
 <p>For every rebound, the ball travels the rebound height twice: once while moving upwards and once while falling downwards.</p>
 
 <p>Therefore, the total distance travelled is</p>
 
-<p>D = Initial falling distance + 2 &times; (sum of rebound heights)</p>
+<div class="sa-math-display">\[D = Initial falling distance + 2 \times (sum of rebound heights)\]</div>
 
-<p>D = 90 + 2 &times; 135</p>
+<div class="sa-math-display">\[D = 90 + 2 \times 135\]</div>
 
-<p>D = 90 + 270</p>
+<div class="sa-math-display">\[D = 90 + 270\]</div>
 
-<p><strong>Hence, the total distance travelled by the ball before coming to rest is 360 metres.</strong></p>
+<div class="sa-math-display">\[\boxed{Hence, the total distance travelled by the ball before coming to rest is 360 metres.}\]</div>
 
 <hr>
 
 
-<div class="sa-chapter-highlight-box"><p class="sa-chapter-highlight-text">EXERCISE 6.2</p></div>
+<div class="sa-chapter-highlight-box"><div class="sa-math-display">\[EXERCISE 6.2\]</div></div>
 
 <h3>1. Find the nth term and the sum of the first n terms of the series 1 + 9 + 24 + 46 + 75 + ...</h3>
 
@@ -965,7 +962,7 @@ ADVANCED LEVEL
 
 <p>The given series is</p>
 
-<p>1 + 9 + 24 + 46 + 75 + ...</p>
+<div class="sa-math-display">\[1 + 9 + 24 + 46 + 75 + ...\]</div>
 
 <p>Writing the terms and their differences, we get</p>
 
@@ -979,63 +976,63 @@ ADVANCED LEVEL
 
 <p>Let the nth term be</p>
 
-<p>t<sub>n</sub> = an<sup>2</sup> + bn + c</p>
+<div class="sa-math-display">\[t_{n} = an^{2} + bn + c\]</div>
 
-<p>For a quadratic sequence, the constant second difference is 2a.</p>
+<div class="sa-math-display">\[For a quadratic sequence, the constant second difference is 2a.\]</div>
 
 <p>Therefore,</p>
 
-<p>2a = 7</p>
+<div class="sa-math-display">\[2a = 7\]</div>
 
-<p>a = 7/2</p>
+<div class="sa-math-display">\[a = 7/2\]</div>
 
 <p>Thus,</p>
 
-<p>t<sub>n</sub> = (7/2)n<sup>2</sup> + bn + c</p>
+<div class="sa-math-display">\[t_{n} = (7/2)n^{2} + bn + c\]</div>
 
 <p>For n = 1, t<sub>1</sub> = 1:</p>
 
-<p>7/2 + b + c = 1</p>
+<div class="sa-math-display">\[7/2 + b + c = 1\]</div>
 
-<p>b + c = -5/2 ... (1)</p>
+<div class="sa-math-display">\[b + c = -5/2 ... (1)\]</div>
 
 <p>For n = 2, t<sub>2</sub> = 9:</p>
 
-<p>14 + 2b + c = 9</p>
+<div class="sa-math-display">\[14 + 2b + c = 9\]</div>
 
-<p>2b + c = -5 ... (2)</p>
+<div class="sa-math-display">\[2b + c = -5 ... (2)\]</div>
 
 <p>Subtracting equation (1) from equation (2),</p>
 
-<p>b = -5/2</p>
+<div class="sa-math-display">\[b = -5/2\]</div>
 
 <p>Substituting in equation (1),</p>
 
-<p>c = 0</p>
+<div class="sa-math-display">\[c = 0\]</div>
 
 <p>Therefore,</p>
 
-<p><strong>t<sub>n</sub> = n(7n - 5)/2.</strong></p>
+<div class="sa-math-display">\[\boxed{t_{n} = n(7n - 5)/2.}\]</div>
 
 <p>Now, the sum of the first n terms is</p>
 
-<p>S<sub>n</sub> = &Sigma;<sub>k=1</sub><sup>n</sup> (7k<sup>2</sup> - 5k)/2</p>
+<div class="sa-math-display">\[S_{n} = \sum_{k=1}^{n} (7k^{2} - 5k)/2\]</div>
 
-<p>= (1/2)[7&Sigma;k<sup>2</sup> - 5&Sigma;k]</p>
+<div class="sa-math-display">\[= (1/2)[7\sumk^{2} - 5\sumk]\]</div>
 
 <p>Using the formulas</p>
 
-<p>&Sigma;k = n(n + 1)/2</p>
+<div class="sa-math-display">\[\sumk = n(n + 1)/2\]</div>
 
-<p>&Sigma;k<sup>2</sup> = n(n + 1)(2n + 1)/6</p>
+<div class="sa-math-display">\[\sumk^{2} = n(n + 1)(2n + 1)/6\]</div>
 
 <p>We get</p>
 
-<p>S<sub>n</sub> = (1/2)[7n(n + 1)(2n + 1)/6 - 5n(n + 1)/2]</p>
+<div class="sa-math-display">\[S_{n} = (1/2)[7n(n + 1)(2n + 1)/6 - 5n(n + 1)/2]\]</div>
 
-<p>= n(n + 1)(14n - 8)/24</p>
+<div class="sa-math-display">\[= n(n + 1)(14n - 8)/24\]</div>
 
-<p><strong>Hence, S<sub>n</sub> = n(n + 1)(7n - 4)/12.</strong></p>
+<div class="sa-math-display">\[\boxed{Hence, S_{n} = n(n + 1)(7n - 4)/12.}\]</div>
 
 <hr>
 
@@ -1045,7 +1042,7 @@ ADVANCED LEVEL
 
 <p>The given series is</p>
 
-<p>4 + 5 + 9 + 16 + 26 + ...</p>
+<div class="sa-math-display">\[4 + 5 + 9 + 16 + 26 + ...\]</div>
 
 <p>First differences: 1, 4, 7, 10, ...</p>
 
@@ -1053,75 +1050,75 @@ ADVANCED LEVEL
 
 <p>Since the second differences are constant, let</p>
 
-<p>t<sub>n</sub> = an<sup>2</sup> + bn + c</p>
+<div class="sa-math-display">\[t_{n} = an^{2} + bn + c\]</div>
 
 <p>Since the second difference is 3,</p>
 
-<p>2a = 3</p>
+<div class="sa-math-display">\[2a = 3\]</div>
 
-<p>a = 3/2</p>
+<div class="sa-math-display">\[a = 3/2\]</div>
 
 <p>Therefore,</p>
 
-<p>t<sub>n</sub> = (3/2)n<sup>2</sup> + bn + c</p>
+<div class="sa-math-display">\[t_{n} = (3/2)n^{2} + bn + c\]</div>
 
 <p>For n = 1, t<sub>1</sub> = 4:</p>
 
-<p>3/2 + b + c = 4</p>
+<div class="sa-math-display">\[3/2 + b + c = 4\]</div>
 
-<p>b + c = 5/2 ... (1)</p>
+<div class="sa-math-display">\[b + c = 5/2 ... (1)\]</div>
 
 <p>For n = 2, t<sub>2</sub> = 5:</p>
 
-<p>6 + 2b + c = 5</p>
+<div class="sa-math-display">\[6 + 2b + c = 5\]</div>
 
-<p>2b + c = -1 ... (2)</p>
+<div class="sa-math-display">\[2b + c = -1 ... (2)\]</div>
 
 <p>Subtracting equation (1) from equation (2),</p>
 
-<p>b = -7/2</p>
+<div class="sa-math-display">\[b = -7/2\]</div>
 
 <p>Substituting in equation (1),</p>
 
-<p>c = 6</p>
+<div class="sa-math-display">\[c = 6\]</div>
 
 <p>Thus,</p>
 
-<p>t<sub>n</sub> = (3/2)n<sup>2</sup> - (7/2)n + 6</p>
+<div class="sa-math-display">\[t_{n} = (3/2)n^{2} - (7/2)n + 6\]</div>
 
 <p>Therefore,</p>
 
-<p>t<sub>n</sub> = (3n<sup>2</sup> - 7n + 12)/2</p>
+<div class="sa-math-display">\[t_{n} = (3n^{2} - 7n + 12)/2\]</div>
 
-<p><strong>Finding the 10th term:</strong></p>
+<div class="sa-math-display">\[\boxed{Finding the 10th term:}\]</div>
 
-<p>t<sub>10</sub> = (3 &times; 10<sup>2</sup> - 7 &times; 10 + 12)/2</p>
+<div class="sa-math-display">\[t_{10} = (3 \times 10^{2} - 7 \times 10 + 12)/2\]</div>
 
-<p>= (300 - 70 + 12)/2</p>
+<div class="sa-math-display">\[= (300 - 70 + 12)/2\]</div>
 
-<p>= 242/2</p>
+<div class="sa-math-display">\[= 242/2\]</div>
 
-<p><strong>t<sub>10</sub> = 121.</strong></p>
+<div class="sa-math-display">\[\boxed{t_{10} = 121.}\]</div>
 
-<p><strong>Finding the sum of the first 10 terms:</strong></p>
+<div class="sa-math-display">\[\boxed{Finding the sum of the first 10 terms:}\]</div>
 
-<p>S<sub>n</sub> = &Sigma;<sub>k=1</sub><sup>n</sup> (3k<sup>2</sup> - 7k + 12)/2</p>
+<div class="sa-math-display">\[S_{n} = \sum_{k=1}^{n} (3k^{2} - 7k + 12)/2\]</div>
 
-<p>= (1/2)[3&Sigma;k<sup>2</sup> - 7&Sigma;k + 12n]</p>
+<div class="sa-math-display">\[= (1/2)[3\sumk^{2} - 7\sumk + 12n]\]</div>
 
 <p>Using the formulas for &Sigma;k and &Sigma;k<sup>2</sup>,</p>
 
-<p>S<sub>n</sub> = (1/2)[n(n + 1)(2n + 1)/2 - 7n(n + 1)/2 + 12n]</p>
+<div class="sa-math-display">\[S_{n} = (1/2)[n(n + 1)(2n + 1)/2 - 7n(n + 1)/2 + 12n]\]</div>
 
-<p>= n(n<sup>2</sup> - 2n + 9)/2</p>
+<div class="sa-math-display">\[= n(n^{2} - 2n + 9)/2\]</div>
 
 <p>Putting n = 10,</p>
 
-<p>S<sub>10</sub> = 10(100 - 20 + 9)/2</p>
+<div class="sa-math-display">\[S_{10} = 10(100 - 20 + 9)/2\]</div>
 
-<p>= 10 &times; 89/2</p>
+<div class="sa-math-display">\[= 10 \times 89/2\]</div>
 
-<p><strong>S<sub>10</sub> = 445.</strong></p>
+<div class="sa-math-display">\[\boxed{S_{10} = 445.}\]</div>
 
 <hr>
 
@@ -1131,7 +1128,7 @@ ADVANCED LEVEL
 
 <p>The given series is</p>
 
-<p>3 + 6 + 11 + 18 + 27 + ...</p>
+<div class="sa-math-display">\[3 + 6 + 11 + 18 + 27 + ...\]</div>
 
 <p>First differences: 3, 5, 7, 9, ...</p>
 
@@ -1139,57 +1136,57 @@ ADVANCED LEVEL
 
 <p>Let the nth term be</p>
 
-<p>t<sub>n</sub> = an<sup>2</sup> + bn + c</p>
+<div class="sa-math-display">\[t_{n} = an^{2} + bn + c\]</div>
 
 <p>Since the second difference is 2,</p>
 
-<p>2a = 2</p>
+<div class="sa-math-display">\[2a = 2\]</div>
 
-<p>a = 1</p>
+<div class="sa-math-display">\[a = 1\]</div>
 
 <p>Therefore,</p>
 
-<p>t<sub>n</sub> = n<sup>2</sup> + bn + c</p>
+<div class="sa-math-display">\[t_{n} = n^{2} + bn + c\]</div>
 
 <p>For n = 1, t<sub>1</sub> = 3:</p>
 
-<p>1 + b + c = 3</p>
+<div class="sa-math-display">\[1 + b + c = 3\]</div>
 
-<p>b + c = 2 ... (1)</p>
+<div class="sa-math-display">\[b + c = 2 ... (1)\]</div>
 
 <p>For n = 2, t<sub>2</sub> = 6:</p>
 
-<p>4 + 2b + c = 6</p>
+<div class="sa-math-display">\[4 + 2b + c = 6\]</div>
 
-<p>2b + c = 2 ... (2)</p>
+<div class="sa-math-display">\[2b + c = 2 ... (2)\]</div>
 
 <p>Subtracting equation (1) from equation (2),</p>
 
-<p>b = 0</p>
+<div class="sa-math-display">\[b = 0\]</div>
 
 <p>Therefore, c = 2.</p>
 
 <p>Hence,</p>
 
-<p><strong>t<sub>n</sub> = n<sup>2</sup> + 2.</strong></p>
+<div class="sa-math-display">\[\boxed{t_{n} = n^{2} + 2.}\]</div>
 
-<p><strong>Finding the sum of the first 12 terms:</strong></p>
+<div class="sa-math-display">\[\boxed{Finding the sum of the first 12 terms:}\]</div>
 
-<p>S<sub>12</sub> = &Sigma;<sub>k=1</sub><sup>12</sup> (k<sup>2</sup> + 2)</p>
+<div class="sa-math-display">\[S_{12} = \sum_{k=1}^{12} (k^{2} + 2)\]</div>
 
-<p>= &Sigma;k<sup>2</sup> + 2 &times; 12</p>
+<div class="sa-math-display">\[= \sumk^{2} + 2 \times 12\]</div>
 
 <p>Using the formula</p>
 
-<p>&Sigma;k<sup>2</sup> = n(n + 1)(2n + 1)/6</p>
+<div class="sa-math-display">\[\sumk^{2} = n(n + 1)(2n + 1)/6\]</div>
 
 <p>We get</p>
 
-<p>S<sub>12</sub> = 12 &times; 13 &times; 25/6 + 24</p>
+<div class="sa-math-display">\[S_{12} = 12 \times 13 \times 25/6 + 24\]</div>
 
-<p>= 650 + 24</p>
+<div class="sa-math-display">\[= 650 + 24\]</div>
 
-<p><strong>S<sub>12</sub> = 674.</strong></p>
+<div class="sa-math-display">\[\boxed{S_{12} = 674.}\]</div>
 
 <hr>
 
@@ -1199,7 +1196,7 @@ ADVANCED LEVEL
 
 <p>The given series is</p>
 
-<p>4 + 13 + 28 + 49 + 76 + ...</p>
+<div class="sa-math-display">\[4 + 13 + 28 + 49 + 76 + ...\]</div>
 
 <p>First differences: 9, 15, 21, 27, ...</p>
 
@@ -1207,17 +1204,72 @@ ADVANCED LEVEL
 
 <p>Let the nth term be</p>
 
-<p>t<sub>n</sub> = an<sup>2</sup> + bn + c</p>
+<div class="sa-math-display">\[t_{n} = an^{2} + bn + c\]</div>
 
 <p>Since the second difference is 6,</p>
 
-<p>2a = 6</p>
+<div class="sa-math-display">\[2a = 6\]</div>
 
-<p>a = 3</p>
+<div class="sa-math-display">\[a = 3\]</div>
 
 <p>Therefore,</p>
 
-<p>t<sub>n</sub> = 3n<sup>2</sup> + bn + c</p>
+<div class="sa-math-display">\[t_{n} = 3n^{2} + bn + c\]</div>
+
+<p>For n = 1, t<sub>1</sub> = 4:</p>
+
+<div class="sa-math-display">\[3 + b + c = 4\]</div>
+
+<div class="sa-math-display">\[b + c = 1 ... (1)\]</div>
+
+<p>For n = 2, t<sub>2</sub> = 13:</p>
+
+<div class="sa-math-display">\[12 + 2b + c = 13\]</div>
+
+<div class="sa-math-display">\[2b + c = 1 ... (2)\]</div>
+
+<p>Subtracting equation (1) from equation (2),</p>
+
+<div class="sa-math-display">\[b = 0\]</div>
+
+<p>Therefore, c = 1.</p>
+
+<p>Hence,</p>
+
+<div class="sa-math-display">\[\boxed{t_{n} = 3n^{2} + 1.}\]</div>
+
+<div class="sa-math-display">\[\boxed{Finding the 8th term:}\]</div>
+
+<div class="sa-math-display">\[t_{8} = 3 \times 8^{2} + 1\]</div>
+
+<div class="sa-math-display">\[= 3 \times 64 + 1\]</div>
+
+<div class="sa-math-display">\[\boxed{t_{8} = 193.}\]</div>
+
+<div class="sa-math-display">\[\boxed{Finding the sum of the first 8 terms:}\]</div>
+
+<div class="sa-math-display">\[S_{n} = \sum_{k=1}^{n} (3k^{2} + 1)\]</div>
+
+<div class="sa-math-display">\[= 3\sumk^{2} + n\]</div>
+
+<p>Using the formula for the sum of squares,</p>
+
+<div class="sa-math-display">\[S_{n} = 3n(n + 1)(2n + 1)/6 + n\]</div>
+
+<div class="sa-math-display">\[= n(n + 1)(2n + 1)/2 + n\]</div>
+
+<p>Putting n = 8,</p>
+
+<div class="sa-math-display">\[S_{8} = 8 \times 9 \times 17/2 + 8\]</div>
+
+<div class="sa-math-display">\[= 612 + 8\]</div>
+
+<div class="sa-math-display">\[\boxed{S_{8} = 620.}\]</div>
+
+<hr>
+
+
+> + bn + c</p>
 
 <p>For n = 1, t<sub>1</sub> = 4:</p>
 
