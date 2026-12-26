@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magic Square | Saraswat Academy Mind Games</title>
+  <meta name="description" content="Play the Magic Square puzzle at Saraswat Academy. Use the numbers 1 to 9 to make every row, column and diagonal total 15.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://www.saraswatacademy.in/mind-games/magic-square.html">
+  <meta name="theme-color" content="#0a2540">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/header.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/mind-games/mind-games.css">
+  <script src="/config.js" defer></script>
+  <script src="/loader.js" defer></script>
+  <script src="/header.js" defer></script>
+  <script src="/mind-games/magic-square.js" defer></script>
+</head>
+<body>
+  <a class="mg-skip" href="#main-content">Skip to main content</a>
+  <div id="header"></div>
+  <main id="main-content" class="mg-page mg-single-game">
+    <nav class="mg-breadcrumb" aria-label="Breadcrumb"><a href="/index.html">Home</a><span aria-hidden="true">›</span><a href="/mind-games/index.html">Mind Games</a><span aria-hidden="true">›</span><span aria-current="page">Magic Square</span></nav>
+    <a class="mg-back-link" href="/mind-games/index.html">← All Mind Games</a>
+
+    <section class="mg-game-section" id="magic-square" aria-labelledby="magic-title">
+      <div class="mg-game-heading"><div><span class="mg-section-kicker">GAME 02 · NUMBER PATTERNS</span><h1 id="magic-title">Magic Square</h1><p>Arrange the numbers 1 to 9 so that every row, every column and both diagonals add up to 15. Can you find the hidden pattern?</p>
+        <details class="mg-help"><summary>How to play Magic Square</summary><ol><li>Fill all nine boxes using each number from 1 to 9 exactly once.</li><li>Every horizontal row must total 15.</li><li>Every vertical column must total 15.</li><li>Both diagonals must also total 15.</li><li>Use the hint if you need help, then check your answer.</li></ol></details></div><div class="mg-game-badge" aria-hidden="true">Σ 15</div></div>
+      <div class="magic-shell"><div class="magic-toolbar"><div class="magic-levels" role="group" aria-label="Choose Magic Square difficulty"><button type="button" class="magic-level active" data-magic-level="easy" aria-pressed="true">Easy</button><button type="button" class="magic-level" data-magic-level="medium" aria-pressed="false">Medium</button><button type="button" class="magic-level" data-magic-level="hard" aria-pressed="false">Hard</button></div><span id="magic-level-note">More clues · A friendly start</span></div>
+        <div class="magic-main"><div class="magic-play-area"><div class="magic-target"><span>MAGIC TOTAL</span><strong>15</strong><small>Every row, column &amp; diagonal</small></div><div class="magic-grid" id="magic-grid" role="group" aria-label="Magic Square 3 by 3 grid"></div><div class="magic-progress-text" id="magic-progress" aria-live="polite">0 of 9 boxes filled</div></div>
+          <aside class="magic-side"><div class="magic-status"><span class="sudoku-mini-label">YOUR CHALLENGE</span><strong id="magic-status-title">Ready to find the pattern?</strong><p id="magic-status-text" role="status" aria-live="polite">Enter numbers in the empty boxes. Each number from 1 to 9 can be used only once.</p></div><div class="magic-actions"><button type="button" class="sudoku-action-primary" id="magic-check">Check my square</button><button type="button" class="sudoku-action-secondary" id="magic-hint">Get a hint</button><button type="button" class="sudoku-action-secondary" id="magic-reset">Reset puzzle</button><button type="button" class="sudoku-action-text" id="magic-new">New puzzle ↗</button></div><div class="sudoku-tip"><span aria-hidden="true">💡</span><p><strong>Hint</strong> The centre of a 3 × 3 magic square using 1 to 9 is always 5.</p></div></aside>
+        </div>
+      </div><p class="mg-game-footnote">This classic 3 × 3 magic square uses the numbers 1–9 once each. Its magic total is always 15.</p>
+    </section>
+  </main>
+  <div id="footer"></div>
+</body>
+</html>
