@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LCM Calculator Online | Least Common Multiple - Saraswat Academy</title>
+<meta name="description" content="Calculate the LCM of two or more positive integers online for free. Get the least common multiple with prime factorisation steps.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.saraswatacademy.in/calculators/lcm-calculator.html">
+<meta name="theme-color" content="#0a2540">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="/assets/styles.css">
+<script src="/config.js" defer></script><script src="/loader.js" defer></script><script src="/header.js" defer></script>
+<style>
+.math-tool{max-width:1080px;margin:0 auto;padding:25px 22px 65px;color:#17233b}.tool-breadcrumb{font-size:14px;color:#64748b;margin-bottom:22px}.tool-breadcrumb a{color:#2457a6;text-decoration:none}
+.tool-heading{text-align:center;margin:0 auto 28px;max-width:760px}.tool-eyebrow{color:#a36a19;text-transform:uppercase;font-size:11px;letter-spacing:1.5px;font-weight:850}.tool-heading h1{font-size:clamp(30px,4vw,42px);line-height:1.2;color:#102b49;margin:10px 0}.tool-heading p{color:#65748a;line-height:1.75;margin:0}
+.tool-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:22px;align-items:start}.tool-panel{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:26px;box-shadow:0 8px 26px rgba(15,39,68,.06);min-width:0}.tool-panel h2{font-size:20px;color:#122e4d;margin:0 0 8px}.tool-help{font-size:14px;color:#6b778b;line-height:1.65;margin:0 0 20px}
+.number-label{display:block;font-weight:750;color:#34445c;font-size:13px;margin-bottom:8px}.number-input{width:100%;min-height:50px;border:1px solid #ccd6e2;border-radius:10px;padding:12px 14px;font-size:16px;color:#17233b;background:#fff;outline:none}.number-input:focus{border-color:#3475b9;box-shadow:0 0 0 3px rgba(52,117,185,.13)}.number-input::placeholder{color:#a0aaba}
+.input-wrap{margin-bottom:16px}.input-tip{font-size:12px;color:#7a8798;margin-top:7px}.tool-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.tool-btn{border:0;border-radius:10px;padding:13px 20px;font-size:14px;font-weight:800;cursor:pointer;min-height:46px}.tool-btn-primary{background:#123c65;color:#fff}.tool-btn-primary:hover{background:#1d5689}.tool-btn-secondary{background:#edf2f7;color:#33445a}.tool-btn:focus-visible{outline:3px solid #9bc5ef;outline-offset:2px}
+.result-box{border:1px solid #dce9f6;background:linear-gradient(145deg,#f5f9ff,#fff);border-radius:14px;padding:21px;margin-top:18px}.result-label{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;font-weight:850;color:#6e7f94}.result-number{font-size:clamp(34px,5vw,46px);font-weight:850;color:#124d82;line-height:1.2;margin:8px 0;overflow-wrap:anywhere}.result-sub{font-size:13px;color:#65748a;line-height:1.6}.steps{margin-top:18px;padding-top:17px;border-top:1px solid #dfe8f1}.steps h3{font-size:15px;color:#193a5c;margin:0 0 10px}.steps p{font-size:13px;line-height:1.7;color:#53647a;margin:6px 0;overflow-wrap:anywhere}.factor-line{font-family:ui-monospace,monospace;background:#edf3fa;padding:9px 11px;border-radius:8px;overflow-wrap:anywhere}
+.form-error{display:none;margin-top:14px;color:#a52929;font-size:13px;line-height:1.5;background:#fff4f3;border:1px solid #f2cdca;padding:10px 12px;border-radius:9px}.form-error.show{display:block}
+.explain-panel{margin-top:22px}.explain-panel p,.explain-panel li{color:#58677c;line-height:1.8;font-size:14px}.explain-panel h2{font-size:20px;color:#132f50;margin:0 0 12px}.explain-panel ul{padding-left:21px;margin:10px 0}.formula{padding:15px 18px;background:#f6f8fb;border-left:4px solid #c8943d;border-radius:8px;color:#203954;font-weight:750;overflow-wrap:anywhere;margin:15px 0}
+@media(max-width:760px){.math-tool{padding:18px 15px 45px}.tool-layout{grid-template-columns:1fr}.tool-panel{padding:21px}.tool-heading{text-align:left}.tool-actions .tool-btn{flex:1}.tool-breadcrumb{margin-bottom:18px}}
+</style>
+</head>
+<body>
+<div id="header"></div>
+<main class="math-tool">
+<nav class="tool-breadcrumb" aria-label="Breadcrumb"><a href="/index.html">Home</a> › <a href="/calculators.html">Calculators</a> › <span aria-current="page">LCM Calculator</span></nav>
+<header class="tool-heading"><span class="tool-eyebrow">Saraswat Academy · Maths Tools</span><h1>LCM Calculator</h1><p>Find the Least Common Multiple of two or more numbers. Enter positive whole numbers separated by commas or spaces.</p></header>
+<div class="tool-layout">
+<section class="tool-panel">
+<h2>Enter your numbers</h2><p class="tool-help">You can calculate the LCM of two or more integers at the same time.</p>
+<form id="lcm-form" novalidate>
+<label class="number-label" for="lcm-numbers">Numbers</label>
+<div class="input-wrap"><input class="number-input" id="lcm-numbers" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 12, 18, 24" aria-describedby="lcm-tip"><div class="input-tip" id="lcm-tip">Separate numbers with commas or spaces. Maximum 20 numbers.</div></div>
+<div class="tool-actions"><button class="tool-btn tool-btn-primary" type="submit">Calculate LCM</button><button class="tool-btn tool-btn-secondary" type="button" id="lcm-reset">Clear</button></div>
+<div class="form-error" id="lcm-error" role="alert"></div>
+</form>
+<div class="result-box" id="lcm-result" aria-live="polite" hidden><div class="result-label">Least Common Multiple</div><div class="result-number" id="lcm-answer"></div><div class="result-sub" id="lcm-summary"></div><div class="steps" id="lcm-steps"></div></div>
+</section>
+<aside class="tool-panel"><h2>What is the LCM?</h2><p class="tool-help">The Least Common Multiple (LCM) of two or more non-zero integers is the smallest positive number that is exactly divisible by each of them.</p><div class="formula">LCM = Product of the highest powers of all prime factors</div><p class="tool-help" style="margin-bottom:0">Example: The LCM of 4 and 6 is 12, because 12 is the smallest positive number divisible by both 4 and 6.</p></aside>
+</div>
+<section class="tool-panel explain-panel"><h2>How to use the LCM calculator</h2><ul><li>Enter two or more positive whole numbers.</li><li>Separate the numbers using commas or spaces.</li><li>Select <strong>Calculate LCM</strong> to see the answer.</li><li>The calculator also shows the prime factorisation used to obtain the result.</li></ul><h2>LCM by prime factorisation</h2><p>Write each number as a product of prime factors. Select every prime factor with its greatest exponent among the given numbers. The product of these selected prime powers gives the LCM.</p></section>
+</main>
+<script>
+(function(){
+const form=document.getElementById('lcm-form'),input=document.getElementById('lcm-numbers'),error=document.getElementById('lcm-error'),result=document.getElementById('lcm-result');
+function gcd(a,b){while(b){const t=a%b;a=b;b=t;}return a;}
+function primeFactors(n){const f=[];for(let p=2;p*p<=n;p+=(p===2?1:2)){let e=0;while(n%p===0){n/=p;e++;}if(e)f.push([p,e]);}if(n>1)f.push([n,1]);return f;}
+function parse(){const raw=input.value.trim();if(!raw)throw Error('Please enter at least two positive whole numbers.');const tokens=raw.split(/[\s,]+/).filter(Boolean);if(tokens.length<2)throw Error('Please enter at least two numbers to calculate the LCM.');if(tokens.length>20)throw Error('Please enter no more than 20 numbers at a time.');const nums=tokens.map(t=>{if(!/^\d+$/.test(t))throw Error('Use positive whole numbers only. Do not enter decimals or negative values.');const n=Number(t);if(!Number.isSafeInteger(n)||n<1)throw Error('Each number must be a positive whole number within the safe integer range.');return n;});return nums;}
+function calculate(nums){let value=1n;for(const n of nums){const b=BigInt(n);value=(value/gcdBig(value,b))*b;}return value;}
+function gcdBig(a,b){while(b!==0n){const t=a%b;a=b;b=t;}return a;}
+form.addEventListener('submit',e=>{e.preventDefault();error.classList.remove('show');result.hidden=true;try{const nums=parse(),lcm=calculate(nums);document.getElementById('lcm-answer').textContent=lcm.toString();document.getElementById('lcm-summary').textContent='LCM of '+nums.join(', ')+' is '+lcm.toString()+'.';const maxMap=new Map();nums.forEach(n=>primeFactors(n).forEach(([p,e])=>maxMap.set(p,Math.max(maxMap.get(p)||0,e))));const factorText=[...maxMap.entries()].sort((a,b)=>a[0]-b[0]).map(([p,e])=>p+(e>1?'^'+e:'')).join(' × ')||'1';document.getElementById('lcm-steps').innerHTML='<h3>Prime factorisation method</h3><p>Prime factors of each number are combined by taking the highest power of every prime factor.</p><p class="factor-line">'+factorText+'</p><p>Therefore, LCM = '+lcm.toString()+'.</p>';result.hidden=false;}catch(err){error.textContent=err.message;error.classList.add('show');}});
+document.getElementById('lcm-reset').addEventListener('click',()=>{input.value='';error.classList.remove('show');result.hidden=true;input.focus();});
+})();
+</script>
+</body>
+</html>
