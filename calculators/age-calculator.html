@@ -100,13 +100,16 @@ function calculate(){
  let years=asOf.getUTCFullYear()-birth.getUTCFullYear();
  let anniversary=birthdayInYear(birth,asOf.getUTCFullYear());
  if(anniversary>asOf) years--;
- let cursor=birthdayInYear(birth,birth.getUTCFullYear()+years);
  let months=0;
- while(months<11){
-  const candidate=new Date(Date.UTC(cursor.getUTCFullYear(),cursor.getUTCMonth()+1,cursor.getUTCDate()));
-  if(candidate>asOf)break;
-  cursor=candidate;months++;
- }
+ const addBirthMonths=count=>{
+  const monthIndex=birth.getUTCMonth()+count;
+  const targetYear=birth.getUTCFullYear()+years+Math.floor(monthIndex/12);
+  const targetMonth=monthIndex%12;
+  const lastDay=new Date(Date.UTC(targetYear,targetMonth+1,0)).getUTCDate();
+  return new Date(Date.UTC(targetYear,targetMonth,Math.min(birth.getUTCDate(),lastDay)));
+ };
+ while(months<11&&addBirthMonths(months+1)<=asOf)months++;
+ const cursor=addBirthMonths(months);
  const days=dayDiff(cursor,asOf);
  const totalDays=dayDiff(birth,asOf);
  let nextYear=asOf.getUTCFullYear();
