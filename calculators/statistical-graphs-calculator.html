@@ -107,7 +107,7 @@ function parseGrouped(){
  rows.sort((a,b)=>a.lo-b.lo);
  for(let i=1;i<rows.length;i++){if(rows[i].lo<rows[i-1].hi)throw Error('Class intervals must not overlap. Please check the boundaries.');}
  if(rows.reduce((a,r)=>a+r.f,0)<=0)throw Error('The total frequency must be greater than zero.');
- return {mode:'grouped',rows,values:rows.flatMap(r=>Array(Math.min(r.f,5000)).fill(r.mid))};
+ return {mode:'grouped',rows};
 }
 function quantile(sorted,p){const pos=(sorted.length-1)*p,lo=Math.floor(pos),hi=Math.ceil(pos);return sorted[lo]+(sorted[hi]-sorted[lo])*(pos-lo);}
 function rawStats(values){
@@ -164,7 +164,7 @@ function plot(data){
   }
  }else{
   const rows=data.rows,labels=rows.map(r=>r.label),freq=rows.map(r=>r.f),mid=rows.map(r=>r.mid),total=freq.reduce((a,b)=>a+b,0);
-  if(type==='histogram'||type==='bar'){traces.push({x:labels,y:freq,type:'bar',marker:{color:'#397eae'},width:rows.map(r=>(r.hi-r.lo)*.88)});l=layout(title,'Class interval','Frequency');}
+  if(type==='histogram'){traces.push({x:mid,y:rows.map(r=>r.f/(r.hi-r.lo)),width:rows.map(r=>r.hi-r.lo),customdata:rows.map((r)=>[r.label,r.f]),type:'bar',marker:{color:'#397eae'},hovertemplate:'Class: %{customdata[0]}<br>Frequency: %{customdata[1]}<br>Frequency density: %{y:.5g}<extra></extra>'});l=layout(title,'Class boundary / class mark','Frequency density');l.bargap=0;}else if(type==='bar'){traces.push({x:labels,y:freq,type:'bar',marker:{color:'#397eae'}});l=layout(title,'Class interval','Frequency');}
   else if(type==='pie'){traces.push({labels,values:freq,type:'pie',hole:.28,textinfo:'label+percent'});l={title:title,paper_bgcolor:'#fff',font:{family:'Arial,sans-serif',color:'#52657a'},margin:{l:15,r:15,t:50,b:15},showlegend:true};}
   else if(type==='polygon'){traces.push({x:mid,y:freq,type:'scatter',mode:'lines+markers',line:{color:'#2877a8',width:3},marker:{size:8}});l=layout(title,'Class mark','Frequency');}
   else if(type==='less-ogive'){let cum=0;const x=[rows[0].lo],y=[0];rows.forEach(r=>{cum+=r.f;x.push(r.hi);y.push(cum);});traces.push({x,y,type:'scatter',mode:'lines+markers',line:{color:'#2877a8',width:3},marker:{size:7}});l=layout(title,'Upper class boundary','Cumulative frequency');}
