@@ -30,3 +30,42 @@
 .magic-side{display:flex;flex-direction:column;gap:15px}.magic-status{padding:20px;border-radius:15px;background:#f4f8fb;border:1px solid #e4edf4}.magic-status strong{display:block;font-size:18px;color:#0a2540;margin:9px 0 6px}.magic-status p{font-size:12px;line-height:1.7;color:#64748b;margin:0;min-height:42px}.magic-actions{display:grid;gap:8px}.magic-actions button{min-height:43px;border-radius:9px;padding:10px 13px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer}.magic-actions button:focus-visible,.magic-level:focus-visible{outline:3px solid #e8b254;outline-offset:2px}
 @media(max-width:760px){.magic-main{grid-template-columns:1fr;padding:16px;gap:22px}.magic-grid{width:min(100%,390px)}.magic-side{display:grid;grid-template-columns:1fr 1fr;align-items:start}.magic-status{grid-column:1/-1}.magic-actions{grid-column:1/-1;grid-template-columns:1fr 1fr}.magic-actions button:first-child{grid-column:1/-1}.magic-toolbar{align-items:flex-start;flex-direction:column}}
 @media(max-width:430px){.magic-main{padding:10px}.magic-levels{width:100%}.magic-level{flex:1;padding:9px 10px}.magic-side{display:flex}.magic-actions{display:grid;grid-template-columns:1fr 1fr}.magic-actions button:first-child{grid-column:1/-1}}
+
+/* Math 24 Challenge */
+.math24-shell{border:1px solid #dfe7ef;border-radius:21px;background:#fff;box-shadow:0 15px 45px rgba(10,37,64,.07);overflow:hidden}
+.math24-toolbar{padding:17px 20px;border-bottom:1px solid #e8edf2;display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fbfcfe}
+.math24-levels{display:flex;gap:6px;padding:4px;background:#eff3f7;border-radius:11px}
+.math24-level{border:0;background:transparent;color:#5e6c7c;padding:9px 17px;border-radius:8px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.math24-level.active{background:#0a2540;color:#fff}
+.math24-toolbar>span{font-size:12px;color:#78879a}
+.math24-main{padding:25px;display:grid;grid-template-columns:minmax(280px,1.1fr) minmax(210px,.8fr);gap:clamp(22px,5vw,56px);align-items:center;justify-content:center}
+.math24-play{max-width:540px;width:100%;margin:0 auto}
+.math24-target{display:flex;flex-direction:column;align-items:center;margin-bottom:17px}
+.math24-target span,.math24-example>span{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#9a6b27}
+.math24-target strong{font-family:'Cormorant Garamond',serif;font-size:48px;line-height:1.05;color:#0a2540}
+.math24-target small{font-size:11px;color:#78879a}
+.math24-number-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:21px}
+.math24-number{aspect-ratio:1;display:grid;place-items:center;border:1px solid #dce5ed;border-radius:13px;background:linear-gradient(145deg,#f9fbfd,#edf3f8);color:#123d5e;font-size:clamp(27px,5vw,39px);font-weight:800;box-shadow:0 5px 13px rgba(10,37,64,.05)}
+.math24-input-label{display:block;font-size:12px;font-weight:800;color:#294965;margin-bottom:7px}
+.math24-expression{width:100%;min-height:51px;border:1.5px solid #cfdbe6;border-radius:10px;padding:12px 14px;font-family:'DM Sans',Arial,sans-serif;font-size:15px;color:#173c5c;background:#fff;outline:none}
+.math24-expression:focus{border-color:#c9933a;box-shadow:0 0 0 3px rgba(201,147,58,.13)}
+.math24-format-help{font-size:11px;color:#7b8796;line-height:1.6;margin:7px 0 10px}
+.math24-symbols{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.math24-symbols button{width:37px;height:34px;border:1px solid #dce5ed;border-radius:7px;background:#f7f9fb;color:#173c5c;font-size:17px;font-weight:800;cursor:pointer}
+.math24-symbols button:hover{background:#eaf1f6}
+.math24-answer-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.math24-answer-actions button{min-height:43px;border-radius:9px;padding:10px 13px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.math24-answer-actions button:first-child{grid-column:1/-1}
+.math24-feedback{min-height:42px;padding:11px 13px;border-radius:9px;background:#f4f8fb;color:#52677b;font-size:12px;line-height:1.65;margin:13px 0 0}
+.math24-feedback.success{background:#edf8f1;color:#24633b;border:1px solid #cde9d5}
+.math24-feedback.error{background:#fff4ef;color:#91462b;border:1px solid #f2d8ca}
+.math24-side{display:flex;flex-direction:column;gap:14px}
+.math24-status{padding:20px;border-radius:15px;background:#f4f8fb;border:1px solid #e4edf4}
+.math24-status strong{display:block;font-size:17px;color:#0a2540;margin:9px 0 6px}
+.math24-status p{font-size:12px;line-height:1.75;color:#64748b;margin:0}
+.math24-example{padding:17px;border:1px solid #f1e5cb;background:#fff9ed;border-radius:12px;display:flex;flex-direction:column;gap:7px}
+.math24-example strong{font-size:15px;color:#76531f;line-height:1.5}
+.math24-example small{font-size:11px;color:#8b795b}
+.math24-level:focus-visible,.math24-symbols button:focus-visible{outline:3px solid #e8b254;outline-offset:2px}
+@media(max-width:760px){.math24-main{grid-template-columns:1fr;padding:16px;gap:20px}.math24-play{max-width:520px}.math24-side{display:grid;grid-template-columns:1fr 1fr;align-items:start}.math24-status,.math24-example{grid-column:1/-1}.math24-toolbar{align-items:flex-start;flex-direction:column}}
+@media(max-width:430px){.math24-main{padding:11px}.math24-levels{width:100%}.math24-level{flex:1;padding:9px 10px}.math24-number-row{gap:7px}.math24-number{border-radius:10px}.math24-expression{font-size:14px}.math24-side{display:flex}}
