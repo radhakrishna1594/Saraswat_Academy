@@ -107,3 +107,22 @@
 .sequence-level:focus-visible{outline:3px solid #e8b254;outline-offset:2px}
 @media(max-width:760px){.sequence-main{grid-template-columns:1fr;padding:16px;gap:20px}.sequence-play{max-width:540px}.sequence-side{display:grid;grid-template-columns:1fr 1fr;align-items:start}.sequence-status,.sequence-example{grid-column:1/-1}.sequence-toolbar{align-items:flex-start;flex-direction:column}}
 @media(max-width:430px){.sequence-main{padding:11px}.sequence-levels{width:100%}.sequence-level{flex:1;padding:9px 10px}.sequence-list{gap:5px}.sequence-number{font-size:clamp(14px,4vw,19px);border-radius:8px}.sequence-answer-row{grid-template-columns:1fr}.sequence-side{display:flex}}
+
+/* Mind Games catalogue and dedicated game page navigation */
+.mg-back-link{display:inline-flex;align-items:center;margin:0 0 18px;color:#245b83;text-decoration:none;font-size:13px;font-weight:800}
+.mg-back-link:hover{text-decoration:underline}
+.mg-single-game .mg-game-heading{margin-top:12px}
+.mg-single-game .mg-game-heading h1{font-size:clamp(30px,4vw,42px);line-height:1.15;letter-spacing:-.8px;color:var(--mg-navy);margin:0;font-weight:800}
+.mg-catalogue{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mg-game-card{position:relative;min-width:0;display:grid;grid-template-columns:36px 58px minmax(0,1fr) 22px;gap:14px;align-items:center;padding:22px 20px;border:1px solid #e0e8ef;border-radius:16px;background:#fff;text-decoration:none;color:inherit;box-shadow:0 7px 25px rgba(10,37,64,.045);transition:transform .2s,border-color .2s,box-shadow .2s}
+.mg-game-card:hover{transform:translateY(-3px);border-color:#c6d5e2;box-shadow:0 13px 30px rgba(10,37,64,.09)}
+.mg-game-card:focus-visible{outline:3px solid #e8b254;outline-offset:3px}
+.mg-card-number{font-size:11px;font-weight:800;letter-spacing:1px;color:#9a6b27;align-self:start;padding-top:4px}
+.mg-card-icon{width:54px;height:54px;display:grid;place-items:center;border-radius:14px;background:#eef4f8;color:#174768;font-size:24px;font-weight:800}
+.mg-card-content{min-width:0;display:flex;flex-direction:column;gap:5px}
+.mg-card-content strong{font-size:17px;line-height:1.3;color:#0a2540}
+.mg-card-content small{font-size:10px;font-weight:800;letter-spacing:.35px;color:#a47735}
+.mg-card-content>span{font-size:12px;line-height:1.6;color:#718096}
+.mg-card-arrow{font-size:20px;color:#b27a2b;align-self:start}
+@media(max-width:760px){.mg-catalogue{grid-template-columns:1fr;gap:11px}.mg-game-card{padding:18px 15px;grid-template-columns:25px 48px minmax(0,1fr) 18px;gap:11px}.mg-card-icon{width:46px;height:46px}.mg-card-content strong{font-size:16px}}
+@media(max-width:430px){.mg-game-card{grid-template-columns:22px 42px minmax(0,1fr) 16px;gap:9px;padding:15px 12px}.mg-card-icon{width:40px;height:40px;font-size:20px}.mg-card-content>span{font-size:11px}}
