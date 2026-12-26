@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Statistical Graphs Calculator | Histogram, Ogive, Pie Chart - Saraswat Academy</title>
+<meta name="description" content="Create histograms, bar graphs, pie charts, frequency polygons, ogives, line graphs and box plots. Calculate mean, median, mode, variance, standard deviation and quartiles online.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.saraswatacademy.in/calculators/statistical-graphs-calculator.html">
+<meta name="theme-color" content="#0b2545"><link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/assets/styles.css">
+<script src="/config.js" defer></script><script src="/loader.js" defer></script><script src="/header.js" defer></script>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+.sg{max-width:1180px;margin:auto;padding:22px 18px 60px;color:#1b3045;font-family:Arial,Helvetica,sans-serif}
+.sg *{font-family:Arial,Helvetica,sans-serif!important;box-sizing:border-box}
+.sg-crumb{font-size:13px;color:#718096;margin-bottom:17px}.sg-crumb a{color:#245b91;text-decoration:none}
+.sg-head{margin-bottom:19px}.sg-head h1{font-size:clamp(27px,4vw,38px);line-height:1.2;color:#123958;margin:0 0 8px}.sg-head p{color:#617187;line-height:1.65;font-size:14px;margin:0;max-width:850px}
+.sg-layout{display:grid;grid-template-columns:350px minmax(0,1fr);gap:16px;align-items:start}
+.sg-panel,.sg-chart-panel,.sg-stats{background:#fff;border:1px solid #e1e8f0;border-radius:14px;box-shadow:0 4px 18px rgba(20,48,75,.045);min-width:0}
+.sg-panel{padding:18px}.sg-panel h2,.sg-chart-panel h2,.sg-stats h2{font-size:17px;color:#173d5b;margin:0 0 13px}
+.sg-field{margin:12px 0}.sg-field label{display:block;font-size:12px;font-weight:750;color:#43566c;margin:0 0 6px}
+.sg-field select,.sg-field textarea,.sg-field input{width:100%;border:1px solid #ccd7e3;border-radius:8px;background:#fff;color:#20374e;padding:10px 11px;font:14px Arial,sans-serif}
+.sg-field select,.sg-field input{height:42px}.sg-field textarea{height:185px;resize:vertical;line-height:1.55}
+.sg-field select:focus,.sg-field textarea:focus,.sg-field input:focus{outline:3px solid #dcecf9;border-color:#5487b3}
+.sg-help{font-size:11px;color:#758398;line-height:1.6;margin:6px 0 0}
+.sg-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.sg-btn{border:0;border-radius:8px;padding:11px 15px;background:#174f7a;color:#fff;font-size:13px;font-weight:800;cursor:pointer}.sg-btn:hover{background:#103d63}.sg-btn.secondary{background:#edf2f7;color:#29435f}
+.sg-error{display:none;margin-top:12px;padding:10px 12px;background:#fff1ef;border:1px solid #f0d0cc;color:#a52c25;border-radius:8px;font-size:12px;line-height:1.5}.sg-error.show{display:block}
+.sg-chart-panel{padding:13px}.sg-chart-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 5px 8px}.sg-chart-top h2{margin:0}.sg-status{font-size:11px;color:#718096}
+#sg-chart{height:475px;width:100%}.sg-chart-actions{display:flex;gap:7px;flex-wrap:wrap;padding:5px}
+.sg-mini{border:1px solid #dce5ee;background:#f7f9fc;color:#34536f;border-radius:7px;padding:7px 10px;font-size:11px;cursor:pointer}
+.sg-stats{margin-top:16px;padding:17px}.sg-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.sg-stat{background:#f5f8fc;border:1px solid #e7edf4;border-radius:9px;padding:11px;min-width:0}.sg-stat small{display:block;font-size:10px;color:#718096;font-weight:750;text-transform:uppercase;letter-spacing:.4px}.sg-stat strong{display:block;color:#174e79;font-size:19px;margin-top:5px;overflow-wrap:anywhere}
+.sg-table-wrap{overflow-x:auto;margin-top:13px}.sg-table{width:100%;border-collapse:collapse;font-size:12px;min-width:440px}.sg-table th,.sg-table td{padding:9px 10px;border-bottom:1px solid #e8edf3;text-align:right}.sg-table th:first-child,.sg-table td:first-child{text-align:left}.sg-table th{color:#496078;background:#f7f9fc}
+.sg-note{margin-top:15px;padding:15px 17px;border:1px solid #e4ebf2;border-radius:11px;background:#f8fafc;color:#607187;font-size:12px;line-height:1.7}.sg-note strong{color:#294d6b}
+@media(max-width:850px){.sg-layout{grid-template-columns:1fr}.sg-panel{order:1}.sg-chart-panel{order:2}#sg-chart{height:420px}}
+@media(max-width:560px){.sg{padding:15px 11px 42px}.sg-panel,.sg-stats{padding:14px}.sg-chart-panel{padding:6px}.sg-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#sg-chart{height:360px}.sg-chart-top{padding:7px}}
+</style>
+</head>
+<body><div id="header"></div>
+<main class="sg">
+<nav class="sg-crumb"><a href="/index.html">Home</a> › <a href="/calculators.html">Maths Calculators</a> › Statistical Graphs Calculator</nav>
+<header class="sg-head"><h1>Statistical Graphs &amp; Analysis Calculator</h1><p>Enter your data to create statistical graphs and calculate important measures. Choose raw observations or a grouped frequency distribution, then select the graph you need.</p></header>
+<div class="sg-layout">
+<section class="sg-panel">
+<h2>1. Enter your data</h2>
+<div class="sg-field"><label for="sg-mode">Data format</label><select id="sg-mode"><option value="raw">Raw data (individual observations)</option><option value="grouped">Grouped frequency distribution</option></select></div>
+<div class="sg-field"><label for="sg-data" id="sg-data-label">Observations</label><textarea id="sg-data" spellcheck="false">12, 15, 18, 12, 20, 22, 15, 18, 25, 20, 15, 28, 30, 22, 18</textarea><p class="sg-help" id="sg-data-help">Enter numbers separated by commas, spaces or new lines. Example: 12, 15, 18, 20, 22</p></div>
+<div class="sg-field"><label for="sg-chart-type">2. Choose a graph</label><select id="sg-chart-type"><option value="histogram">Histogram</option><option value="bar">Bar graph (frequency)</option><option value="pie">Pie chart</option><option value="line">Line graph (in data order)</option><option value="box">Box-and-whisker plot</option><option value="dot">Dot plot</option><option value="scatter">Scatter plot (observation number vs value)</option></select></div>
+<div class="sg-field"><label for="sg-title">Graph title (optional)</label><input id="sg-title" type="text" maxlength="90" placeholder="My statistical graph"></div>
+<div class="sg-buttons"><button class="sg-btn" id="sg-generate">Generate graph &amp; analysis</button><button class="sg-btn secondary" id="sg-sample">Load sample data</button><button class="sg-btn secondary" id="sg-clear">Clear</button></div>
+<div class="sg-error" id="sg-error" role="alert"></div>
+</section>
+<section class="sg-chart-panel">
+<div class="sg-chart-top"><h2>Graph preview</h2><span class="sg-status" id="sg-status">Ready</span></div>
+<div id="sg-chart" role="img" aria-label="Statistical graph generated from entered data"></div>
+<div class="sg-chart-actions"><button class="sg-mini" id="sg-download">Download graph (PNG)</button><button class="sg-mini" id="sg-reset-view">Reset graph view</button></div>
+</section>
+</div>
+<section class="sg-stats" id="sg-analysis">
+<h2>Statistical analysis</h2>
+<p class="sg-help" id="sg-analysis-help">Enter data and select Generate graph &amp; analysis to see the results.</p>
+<div class="sg-stat-grid" id="sg-stat-grid"></div>
+<div class="sg-table-wrap" id="sg-frequency-table"></div>
+</section>
+<section class="sg-note"><strong>Graph types available:</strong> Histogram, bar graph, pie chart, line graph, box-and-whisker plot, dot plot and scatter plot for raw data. For grouped frequency distributions, the calculator also provides frequency polygon, less-than ogive and more-than ogive. <strong>Note:</strong> grouped-data mean, variance and standard deviation are estimates calculated using class marks (midpoints). Quartiles and median for grouped data are estimated by interpolation.</section>
+</main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+let lastData=null;
+const fmt=n=>Number.isFinite(n)?Number(n.toPrecision(7)).toString():'—';
+function showError(msg){$('sg-error').textContent=msg;$('sg-error').classList.add('show');$('sg-status').textContent='Check data';}
+function clearError(){$('sg-error').textContent='';$('sg-error').classList.remove('show');}
+function updateMode(){
+ const grouped=$('sg-mode').value==='grouped';
+ $('sg-data-label').textContent=grouped?'Class intervals and frequencies':'Observations';
+ $('sg-data-help').textContent=grouped?'Enter one class per line as lower boundary, upper boundary, frequency. Example:\n0, 10, 4\n10, 20, 7\n20, 30, 5':'Enter numbers separated by commas, spaces or new lines. Example: 12, 15, 18, 20, 22';
+ $('sg-data').value=grouped?'0, 10, 4\n10, 20, 7\n20, 30, 5\n30, 40, 3':'12, 15, 18, 12, 20, 22, 15, 18, 25, 20, 15, 28, 30, 22, 18';
+ const select=$('sg-chart-type');
+ const choices=grouped?[
+ ['histogram','Histogram'],['bar','Bar graph (frequency)'],['pie','Pie chart'],['polygon','Frequency polygon'],['less-ogive','Less-than ogive'],['more-ogive','More-than ogive']
+ ]:[
+ ['histogram','Histogram'],['bar','Bar graph (frequency)'],['pie','Pie chart'],['line','Line graph (in data order)'],['box','Box-and-whisker plot'],['dot','Dot plot'],['scatter','Scatter plot (observation number vs value)']
+ ];
+ select.innerHTML=choices.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join('');
+}
+function parseRaw(){
+ const tokens=$('sg-data').value.trim().split(/[\s,;]+/).filter(Boolean);
+ if(!tokens.length)throw Error('Please enter at least one numerical observation.');
+ if(tokens.length>5000)throw Error('Please enter no more than 5,000 observations at a time.');
+ const values=tokens.map(Number);
+ if(values.some(v=>!Number.isFinite(v)))throw Error('Raw data must contain only finite numbers. Check for words or invalid values.');
+ return {mode:'raw',values};
+}
+function parseGrouped(){
+ const lines=$('sg-data').value.trim().split(/\n+/).map(s=>s.trim()).filter(Boolean);
+ if(!lines.length)throw Error('Please enter a grouped frequency table.');
+ if(lines.length>500)throw Error('Please enter no more than 500 class intervals.');
+ const rows=lines.map((line,i)=>{
+  const p=line.split(/[,;\t]+|\s{2,}/).map(s=>s.trim()).filter(Boolean);
+  if(p.length!==3)throw Error('Line '+(i+1)+': enter lower boundary, upper boundary and frequency, separated by commas. Example: 0, 10, 4');
+  const [lo,hi,f]=p.map(Number);
+  if(![lo,hi,f].every(Number.isFinite)||hi<=lo||f<0||!Number.isInteger(f))throw Error('Line '+(i+1)+': boundaries must be finite, upper must exceed lower, and frequency must be a non-negative whole number.');
+  return {lo,hi,f,mid:(lo+hi)/2,label:fmt(lo)+'–'+fmt(hi)};
+ });
+ rows.sort((a,b)=>a.lo-b.lo);
+ for(let i=1;i<rows.length;i++){if(rows[i].lo<rows[i-1].hi)throw Error('Class intervals must not overlap. Please check the boundaries.');}
+ if(rows.reduce((a,r)=>a+r.f,0)<=0)throw Error('The total frequency must be greater than zero.');
+ return {mode:'grouped',rows,values:rows.flatMap(r=>Array(Math.min(r.f,5000)).fill(r.mid))};
+}
+function quantile(sorted,p){const pos=(sorted.length-1)*p,lo=Math.floor(pos),hi=Math.ceil(pos);return sorted[lo]+(sorted[hi]-sorted[lo])*(pos-lo);}
+function rawStats(values){
+ const a=values.slice().sort((x,y)=>x-y),n=a.length,mean=values.reduce((s,x)=>s+x,0)/n,median=quantile(a,.5);
+ const freq=new Map();values.forEach(v=>freq.set(v,(freq.get(v)||0)+1));const maxf=Math.max(...freq.values()),modes=[...freq].filter(x=>x[1]===maxf).map(x=>x[0]);
+ const sumsq=values.reduce((s,x)=>s+(x-mean)**2,0),variance=sumsq/n;
+ return {n,mean,median,mode:maxf===1?'No repeated value':modes.map(x=>fmt(x)).join(', '),min:a[0],max:a[n-1],range:a[n-1]-a[0],q1:quantile(a,.25),q3:quantile(a,.75),variance,sd:Math.sqrt(variance),sampleSd:n>1?Math.sqrt(sumsq/(n-1)):NaN,sorted:a};
+}
+function groupedStats(rows){
+ const n=rows.reduce((s,r)=>s+r.f,0),mean=rows.reduce((s,r)=>s+r.mid*r.f,0)/n;
+ const variance=rows.reduce((s,r)=>s+r.f*(r.mid-mean)**2,0)/n;
+ function groupedQ(p){
+  const target=p*n;let cum=0;
+  for(const r of rows){if(cum+r.f>=target&&r.f>0)return r.lo+((target-cum)/r.f)*(r.hi-r.lo);cum+=r.f;}
+  return rows[rows.length-1].hi;
+ }
+ const q1=groupedQ(.25),median=groupedQ(.5),q3=groupedQ(.75);
+ const maxf=Math.max(...rows.map(r=>r.f));
+ return {n,mean,median,mode:'Modal class: '+rows.filter(r=>r.f===maxf).map(r=>r.label).join(', '),min:rows[0].lo,max:rows[rows.length-1].hi,range:rows[rows.length-1].hi-rows[0].lo,q1,q3,variance,sd:Math.sqrt(variance),sampleSd:n>1?Math.sqrt(variance*n/(n-1)):NaN};
+}
+function showStats(s,grouped){
+ const items=[['Observations',s.n],['Mean',fmt(s.mean)],['Median',fmt(s.median)],['Mode',s.mode],['Minimum',fmt(s.min)],['Maximum',fmt(s.max)],['Range',fmt(s.range)],['First quartile (Q1)',fmt(s.q1)],['Third quartile (Q3)',fmt(s.q3)],['Interquartile range',fmt(s.q3-s.q1)],['Population variance',fmt(s.variance)],['Population standard deviation',fmt(s.sd)],['Sample standard deviation',fmt(s.sampleSd)]];
+ $('sg-stat-grid').innerHTML=items.map(([k,v])=>'<div class="sg-stat"><small>'+k+'</small><strong>'+v+'</strong></div>').join('');
+ $('sg-analysis-help').textContent=grouped?'Results for grouped data are estimates based on class midpoints and interpolation.':'Results are calculated from the entered observations. Variance shown is population variance; sample standard deviation is also provided.';
+}
+function makeFrequencyTable(data){
+ let rows;
+ if(data.mode==='raw'){
+  const map=new Map();data.values.forEach(v=>map.set(v,(map.get(v)||0)+1));
+  rows=[...map].sort((a,b)=>a[0]-b[0]).map(([value,f])=>({label:fmt(value),f}));
+ }else rows=data.rows.map(r=>({label:r.label,f:r.f}));
+ let cum=0;const total=rows.reduce((s,r)=>s+r.f,0);
+ $('sg-frequency-table').innerHTML='<table class="sg-table"><thead><tr><th>'+ (data.mode==='raw'?'Value':'Class interval')+'</th><th>Frequency (f)</th><th>Cumulative frequency (cf)</th><th>Relative frequency</th></tr></thead><tbody>'+rows.map(r=>{cum+=r.f;return '<tr><td>'+r.label+'</td><td>'+r.f+'</td><td>'+cum+'</td><td>'+fmt(r.f/total)+'</td></tr>';}).join('')+'</tbody></table>';
+}
+function layout(title,xTitle,yTitle){return {title:{text:title,font:{size:16,color:'#183b59'}},paper_bgcolor:'#fff',plot_bgcolor:'#fff',font:{family:'Arial, sans-serif',color:'#52657a'},margin:{l:58,r:20,t:55,b:65},xaxis:{title:xTitle,gridcolor:'#e8edf3',zerolinecolor:'#b7c5d3'},yaxis:{title:yTitle,gridcolor:'#e8edf3',rangemode:'tozero'},showlegend:false,autosize:true};}
+function plot(data){
+ const type=$('sg-chart-type').value,title=$('sg-title').value.trim()||'Statistical graph',traces=[];let l;
+ if(data.mode==='raw'){
+  const vals=data.values;
+  if(type==='histogram'){traces.push({x:vals,type:'histogram',marker:{color:'#397eae'},opacity:.85,nbinsx:Math.min(20,Math.max(5,Math.ceil(Math.sqrt(vals.length))))});l=layout(title,'Value','Frequency');}
+  else if(type==='bar'||type==='pie'){
+   const map=new Map();vals.forEach(v=>map.set(v,(map.get(v)||0)+1));const entries=[...map].sort((a,b)=>a[0]-b[0]);
+   if(type==='bar')traces.push({x:entries.map(e=>String(e[0])),y:entries.map(e=>e[1]),type:'bar',marker:{color:'#397eae'}}),l=layout(title,'Value','Frequency');
+   else traces.push({labels:entries.map(e=>String(e[0])),values:entries.map(e=>e[1]),type:'pie',hole:.28,textinfo:'label+percent'}),l={title:title,paper_bgcolor:'#fff',font:{family:'Arial,sans-serif',color:'#52657a'},margin:{l:15,r:15,t:50,b:15},showlegend:true};
+  }else if(type==='line'){
+   traces.push({x:vals.map((_,i)=>i+1),y:vals,type:'scatter',mode:'lines+markers',line:{color:'#2877a8',width:2},marker:{size:7}});l=layout(title,'Observation number','Value');
+  }else if(type==='box'){
+   traces.push({y:vals,type:'box',name:'Data',boxpoints:'outliers',marker:{color:'#397eae'},line:{color:'#174f7a'}});l=layout(title,'','Value');
+  }else if(type==='dot'){
+   const map=new Map();vals.forEach(v=>map.set(v,(map.get(v)||0)+1));const x=[],y=[];[...map].sort((a,b)=>a[0]-b[0]).forEach(([v,f])=>{for(let i=1;i<=f;i++){x.push(v);y.push(i);}});
+   traces.push({x,y,type:'scatter',mode:'markers',marker:{size:11,color:'#2877a8'}});l=layout(title,'Value','Frequency stack');
+  }else if(type==='scatter'){
+   traces.push({x:vals.map((_,i)=>i+1),y:vals,type:'scatter',mode:'markers',marker:{size:9,color:'#2877a8'}});l=layout(title,'Observation number','Value');
+  }
+ }else{
+  const rows=data.rows,labels=rows.map(r=>r.label),freq=rows.map(r=>r.f),mid=rows.map(r=>r.mid),total=freq.reduce((a,b)=>a+b,0);
+  if(type==='histogram'||type==='bar'){traces.push({x:labels,y:freq,type:'bar',marker:{color:'#397eae'},width:rows.map(r=>(r.hi-r.lo)*.88)});l=layout(title,'Class interval','Frequency');}
+  else if(type==='pie'){traces.push({labels,values:freq,type:'pie',hole:.28,textinfo:'label+percent'});l={title:title,paper_bgcolor:'#fff',font:{family:'Arial,sans-serif',color:'#52657a'},margin:{l:15,r:15,t:50,b:15},showlegend:true};}
+  else if(type==='polygon'){traces.push({x:mid,y:freq,type:'scatter',mode:'lines+markers',line:{color:'#2877a8',width:3},marker:{size:8}});l=layout(title,'Class mark','Frequency');}
+  else if(type==='less-ogive'){let cum=0;const x=[rows[0].lo],y=[0];rows.forEach(r=>{cum+=r.f;x.push(r.hi);y.push(cum);});traces.push({x,y,type:'scatter',mode:'lines+markers',line:{color:'#2877a8',width:3},marker:{size:7}});l=layout(title,'Upper class boundary','Cumulative frequency');}
+  else if(type==='more-ogive'){let cum=total;const x=[],y=[];rows.forEach(r=>{x.push(r.lo);y.push(cum);cum-=r.f;});x.push(rows[rows.length-1].hi);y.push(0);traces.push({x,y,type:'scatter',mode:'lines+markers',line:{color:'#2877a8',width:3},marker:{size:7}});l=layout(title,'Lower class boundary','More-than cumulative frequency');}
+ }
+ Plotly.react('sg-chart',traces,l,{responsive:true,displaylogo:false,scrollZoom:true,toImageButtonOptions:{format:'png',filename:'saraswat-academy-statistical-graph',width:1400,height:900,scale:2}});
+}
+function generate(){
+ if(typeof Plotly==='undefined'){showError('The graph library has not loaded. Check your internet connection and refresh the page.');return;}
+ try{
+  const data=$('sg-mode').value==='raw'?parseRaw():parseGrouped();
+  const type=$('sg-chart-type').value;
+  if(data.mode==='grouped'&&!['histogram','bar','pie','polygon','less-ogive','more-ogive'].includes(type))throw Error('Please choose a graph type available for grouped frequency data.');
+  if(data.mode==='raw'&&!['histogram','bar','pie','line','box','dot','scatter'].includes(type))throw Error('Please choose a graph type available for raw data.');
+  if(data.mode==='grouped'&&data.rows.length<2&&['polygon','less-ogive','more-ogive'].includes(type))throw Error('Enter at least two class intervals for this graph.');
+  const stats=data.mode==='raw'?rawStats(data.values):groupedStats(data.rows);
+  plot(data);showStats(stats,data.mode==='grouped');makeFrequencyTable(data);lastData=data;clearError();$('sg-status').textContent='Graph generated';
+ }catch(e){showError(e.message||'Unable to process this data.');}
+}
+$('sg-mode').addEventListener('change',updateMode);
+$('sg-generate').addEventListener('click',generate);
+$('sg-sample').addEventListener('click',()=>{if($('sg-mode').value==='grouped')$('sg-data').value='0, 10, 4\n10, 20, 7\n20, 30, 5\n30, 40, 3';else $('sg-data').value='12, 15, 18, 12, 20, 22, 15, 18, 25, 20, 15, 28, 30, 22, 18';generate();});
+$('sg-clear').addEventListener('click',()=>{$('sg-data').value='';$('sg-stat-grid').innerHTML='';$('sg-frequency-table').innerHTML='';$('sg-analysis-help').textContent='Enter data and select Generate graph & analysis to see the results.';$('sg-status').textContent='Ready';clearError();});
+$('sg-download').addEventListener('click',()=>{if(typeof Plotly!=='undefined'&&lastData)Plotly.downloadImage('sg-chart',{format:'png',filename:'saraswat-academy-statistical-graph',width:1400,height:900,scale:2});else showError('Generate a graph before downloading it.');});
+$('sg-reset-view').addEventListener('click',()=>{if(typeof Plotly!=='undefined'&&lastData)Plotly.relayout('sg-chart',{autosize:true});});
+updateMode();
+if(typeof Plotly!=='undefined')generate();else{let count=0,t=setInterval(()=>{count++;if(typeof Plotly!=='undefined'){clearInterval(t);generate();}else if(count>30){clearInterval(t);showError('Graph library could not load. Please check your internet connection and refresh.');}},300);}
+})();
+</script>
+</body></html>
