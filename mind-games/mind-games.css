@@ -69,3 +69,41 @@
 .math24-level:focus-visible,.math24-symbols button:focus-visible{outline:3px solid #e8b254;outline-offset:2px}
 @media(max-width:760px){.math24-main{grid-template-columns:1fr;padding:16px;gap:20px}.math24-play{max-width:520px}.math24-side{display:grid;grid-template-columns:1fr 1fr;align-items:start}.math24-status,.math24-example{grid-column:1/-1}.math24-toolbar{align-items:flex-start;flex-direction:column}}
 @media(max-width:430px){.math24-main{padding:11px}.math24-levels{width:100%}.math24-level{flex:1;padding:9px 10px}.math24-number-row{gap:7px}.math24-number{border-radius:10px}.math24-expression{font-size:14px}.math24-side{display:flex}}
+
+/* Number Sequence Challenge */
+.sequence-shell{border:1px solid #dfe7ef;border-radius:21px;background:#fff;box-shadow:0 15px 45px rgba(10,37,64,.07);overflow:hidden}
+.sequence-toolbar{padding:17px 20px;border-bottom:1px solid #e8edf2;display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fbfcfe}
+.sequence-levels{display:flex;gap:6px;padding:4px;background:#eff3f7;border-radius:11px}
+.sequence-level{border:0;background:transparent;color:#5e6c7c;padding:9px 17px;border-radius:8px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.sequence-level.active{background:#0a2540;color:#fff}
+.sequence-toolbar>span{font-size:12px;color:#78879a}
+.sequence-main{padding:25px;display:grid;grid-template-columns:minmax(280px,1.1fr) minmax(210px,.8fr);gap:clamp(22px,5vw,56px);align-items:center;justify-content:center}
+.sequence-play{max-width:560px;width:100%;margin:0 auto}
+.sequence-target{display:flex;flex-direction:column;align-items:center;margin-bottom:18px}
+.sequence-target span,.sequence-example>span{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#9a6b27}
+.sequence-target strong{font-family:'Cormorant Garamond',serif;font-size:48px;line-height:1.05;color:#0a2540}
+.sequence-target small{font-size:11px;color:#78879a}
+.sequence-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-bottom:22px}
+.sequence-number{min-width:0;aspect-ratio:1;display:grid;place-items:center;border:1px solid #dce5ed;border-radius:10px;background:linear-gradient(145deg,#f9fbfd,#edf3f8);color:#123d5e;font-size:clamp(16px,3.4vw,25px);font-weight:800}
+.sequence-number.missing{background:#fff8eb;border:1.5px dashed #c9933a;color:#a16c20}
+.sequence-answer-label{display:block;font-size:12px;font-weight:800;color:#294965;margin-bottom:7px}
+.sequence-answer-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.sequence-answer-row input{width:100%;min-width:0;min-height:45px;border:1.5px solid #cfdbe6;border-radius:9px;padding:10px 12px;font-family:inherit;font-size:15px;color:#173c5c;outline:none}
+.sequence-answer-row input:focus{border-color:#c9933a;box-shadow:0 0 0 3px rgba(201,147,58,.13)}
+.sequence-answer-row button,.sequence-actions button{min-height:43px;border-radius:9px;padding:10px 13px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.sequence-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.sequence-actions button:last-child{grid-column:1/-1}
+.sequence-feedback{min-height:43px;padding:11px 13px;border-radius:9px;background:#f4f8fb;color:#52677b;font-size:12px;line-height:1.65;margin:13px 0 0}
+.sequence-feedback.success{background:#edf8f1;color:#24633b;border:1px solid #cde9d5}
+.sequence-feedback.error{background:#fff4ef;color:#91462b;border:1px solid #f2d8ca}
+.sequence-hint-text{padding:11px 13px;border-radius:9px;background:#fff9ed;border:1px solid #f1e5cb;color:#806026;font-size:12px;line-height:1.65;margin:8px 0 0}
+.sequence-side{display:flex;flex-direction:column;gap:14px}
+.sequence-status{padding:20px;border-radius:15px;background:#f4f8fb;border:1px solid #e4edf4}
+.sequence-status strong{display:block;font-size:17px;color:#0a2540;margin:9px 0 6px}
+.sequence-status p{font-size:12px;line-height:1.75;color:#64748b;margin:0}
+.sequence-example{padding:17px;border:1px solid #f1e5cb;background:#fff9ed;border-radius:12px;display:flex;flex-direction:column;gap:7px}
+.sequence-example strong{font-size:15px;color:#76531f;line-height:1.5}
+.sequence-example small{font-size:11px;color:#8b795b}
+.sequence-level:focus-visible{outline:3px solid #e8b254;outline-offset:2px}
+@media(max-width:760px){.sequence-main{grid-template-columns:1fr;padding:16px;gap:20px}.sequence-play{max-width:540px}.sequence-side{display:grid;grid-template-columns:1fr 1fr;align-items:start}.sequence-status,.sequence-example{grid-column:1/-1}.sequence-toolbar{align-items:flex-start;flex-direction:column}}
+@media(max-width:430px){.sequence-main{padding:11px}.sequence-levels{width:100%}.sequence-level{flex:1;padding:9px 10px}.sequence-list{gap:5px}.sequence-number{font-size:clamp(14px,4vw,19px);border-radius:8px}.sequence-answer-row{grid-template-columns:1fr}.sequence-side{display:flex}}
