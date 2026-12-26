@@ -1,273 +1,166 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Online Graphing Calculator | Plot Mathematical Functions - Saraswat Academy</title>
-<meta name="description" content="Plot and explore mathematical functions online with Saraswat Academy's free graphing calculator. Graph multiple functions, trigonometric functions, polynomials, exponentials and more.">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graphing Calculator Online | Saraswat Academy</title>
+<meta name="description" content="Free online graphing calculator by Saraswat Academy. Plot straight lines, curves, equations, functions, circles, trigonometric and exponential graphs.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://www.saraswatacademy.in/calculators/graphing-calculator.html">
-<meta name="theme-color" content="#0b2545">
-<link rel="icon" href="/favicon.png" type="image/png">
+<meta name="theme-color" content="#0b2545"><link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/assets/styles.css">
 <script src="/config.js" defer></script><script src="/loader.js" defer></script><script src="/header.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/14.8.1/math.min.js"></script>
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 <style>
-.gc-page{max-width:1240px;margin:0 auto;padding:24px 20px 68px;color:#172b40}
-.gc-crumb{font-size:13px;color:#718096;margin:0 0 20px}.gc-crumb a{color:#285d98;text-decoration:none}
-.gc-hero{padding:32px 36px;border-radius:20px;background:linear-gradient(120deg,#0b2545,#164b70 72%,#1d6680);color:#fff;margin-bottom:22px}
-.gc-hero h1{font-size:clamp(28px,4vw,40px);line-height:1.18;color:#fff;margin:0 0 10px}.gc-hero p{max-width:820px;color:#e3edf6;line-height:1.75;margin:0;font-size:15px}
-.gc-layout{display:grid;grid-template-columns:minmax(270px,340px) minmax(0,1fr);gap:18px;align-items:start}
-.gc-panel,.gc-plot-card,.gc-info{background:#fff;border:1px solid #e1e8f0;border-radius:16px;box-shadow:0 6px 22px rgba(15,39,68,.055);min-width:0}
-.gc-panel{padding:19px}.gc-panel h2,.gc-plot-card h2{font-size:18px;color:#153656;margin:0 0 13px}
-.gc-function-list{display:flex;flex-direction:column;gap:9px}
-.gc-function{border:1px solid #e2e8f0;border-radius:11px;padding:10px;background:#fbfcfe}
-.gc-function-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
-.gc-function-label{font-size:12px;font-weight:800;color:#52647a}
-.gc-function-remove{border:0;background:transparent;color:#9a5360;font-size:19px;cursor:pointer;padding:2px 6px}
-.gc-function input{box-sizing:border-box;width:100%;min-height:43px;border:1px solid #ccd7e3;border-radius:8px;padding:9px 11px;font:inherit;color:#18354f;background:white}
-.gc-function input:focus,.gc-field input:focus,.gc-field select:focus{outline:3px solid #d9eafa;border-color:#4e85b5}
-.gc-function input[aria-invalid="true"]{border-color:#c4514b;background:#fffafa}
-.gc-field{min-width:0}.gc-field label{display:block;font-size:12px;font-weight:750;color:#43566d;margin-bottom:6px}
-.gc-field input,.gc-field select{box-sizing:border-box;width:100%;min-height:41px;border:1px solid #ccd7e3;border-radius:8px;padding:8px 10px;font:inherit;color:#18354f;background:#fff}
-.gc-range-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}
-.gc-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.gc-btn{border:0;border-radius:9px;padding:11px 14px;background:#174d78;color:#fff;font-weight:800;cursor:pointer;font-size:13px}
-.gc-btn:hover{background:#0e3b62}.gc-btn.secondary{background:#edf2f7;color:#29435f}.gc-btn.secondary:hover{background:#e1eaf3}
-.gc-message{display:none;margin-top:12px;padding:10px 12px;border-radius:9px;font-size:12px;line-height:1.6}
-.gc-message.error{display:block;color:#a52c25;background:#fff1ef;border:1px solid #f0d0cc}
-.gc-message.note{display:block;color:#52647a;background:#f6f8fb;border:1px solid #e5ebf2}
-.gc-presets{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
-.gc-preset{border:1px solid #dbe4ed;background:#f7f9fc;color:#31516f;border-radius:20px;padding:7px 10px;font-size:11px;font-weight:750;cursor:pointer}
-.gc-preset:hover{background:#eaf2fa}
-.gc-plot-card{padding:14px}
-.gc-plot-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:3px 5px 10px;flex-wrap:wrap}
-.gc-plot-head h2{margin:0}.gc-plot-status{font-size:11px;color:#8491a2}
-#gc-plot{width:100%;height:540px;min-height:360px}
-.gc-plot-help{font-size:11px;color:#8290a2;line-height:1.6;padding:3px 7px 8px}
-.gc-table-wrap{overflow-x:auto;margin-top:15px;border:1px solid #e4eaf1;border-radius:11px}
-.gc-table{width:100%;border-collapse:collapse;font-size:12px;min-width:430px}
-.gc-table th,.gc-table td{padding:9px 10px;border-bottom:1px solid #e8edf3;text-align:right;white-space:nowrap}
-.gc-table th:first-child,.gc-table td:first-child{text-align:left}
-.gc-table th{background:#f5f8fb;color:#38536e;font-weight:800}
-.gc-table tr:last-child td{border-bottom:0}
-.gc-table input{width:75px;border:1px solid #d5dee8;border-radius:6px;padding:5px}
-.gc-info{margin-top:19px;padding:18px 20px}
-.gc-info h2{font-size:18px;color:#173b5d;margin:0 0 9px}
-.gc-info p,.gc-info li{font-size:13px;color:#5f7085;line-height:1.8}
-.gc-info p{margin:6px 0}.gc-info ul{margin:7px 0;padding-left:20px}
-.gc-examples{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
-.gc-chip{border:1px solid #e0e8f0;background:#f8fafc;color:#38536e;border-radius:8px;padding:7px 9px;font-size:12px}
-.gc-legend-note{font-size:12px;color:#6b7b90;line-height:1.7;margin-top:11px}
-@media(max-width:900px){.gc-layout{grid-template-columns:1fr}.gc-panel{order:1}.gc-plot-card{order:2}#gc-plot{height:480px}}
-@media(max-width:600px){.gc-page{padding:16px 12px 45px}.gc-hero{padding:25px 21px;border-radius:16px}.gc-panel{padding:15px}.gc-plot-card{padding:7px}#gc-plot{height:390px;min-height:330px}.gc-plot-head{padding:8px}.gc-range-grid{gap:8px}.gc-btn{flex:1}.gc-info{padding:15px}}
+.gp{max-width:1160px;margin:auto;padding:22px 18px 60px;color:#183047}
+.gp-crumb{font-size:13px;color:#738196;margin-bottom:16px}.gp-crumb a{color:#245b91;text-decoration:none}
+.gp-head{margin-bottom:18px}.gp-head h1{font-size:clamp(27px,4vw,38px);color:#123958;margin:0 0 7px}.gp-head p{color:#617187;line-height:1.65;margin:0;font-size:14px}
+.gp-work{display:grid;grid-template-columns:310px minmax(0,1fr);gap:15px;align-items:start}
+.gp-controls,.gp-visual{background:#fff;border:1px solid #e1e8f0;border-radius:15px;box-shadow:0 5px 20px rgba(20,48,75,.05);min-width:0}
+.gp-controls{padding:17px}.gp-controls h2,.gp-visual h2{font-size:17px;color:#173d5b;margin:0 0 12px}
+.gp-label{font-size:12px;font-weight:750;color:#42566d;display:block;margin:12px 0 6px}
+.gp-equation{display:flex;gap:7px;align-items:center}
+.gp-equation input{width:100%;min-width:0;height:47px;border:1px solid #cbd7e3;border-radius:9px;padding:10px 12px;font-size:17px;color:#18354f;box-sizing:border-box}
+.gp-equation input:focus,.gp-field input:focus{outline:3px solid #dcecf9;border-color:#5487b3}
+.gp-hint{font-size:11px;color:#7b8999;line-height:1.55;margin:7px 0 0}
+.gp-examples{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.gp-example{border:1px solid #dce5ee;background:#f6f9fc;color:#31536f;border-radius:7px;padding:7px 9px;font-size:12px;cursor:pointer}
+.gp-example:hover{background:#eaf2fa}
+.gp-range{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.gp-field input{width:100%;box-sizing:border-box;height:39px;border:1px solid #cbd7e3;border-radius:8px;padding:7px 9px;font:inherit;color:#18354f}
+.gp-actions{display:flex;gap:8px;margin-top:14px}
+.gp-btn{border:0;border-radius:9px;padding:12px 15px;background:#174f7a;color:white;font-weight:800;font-size:13px;cursor:pointer;flex:1}
+.gp-btn:hover{background:#103d63}.gp-btn.light{background:#edf2f7;color:#29435f}
+.gp-error{display:none;margin-top:11px;padding:10px;border-radius:8px;background:#fff1ef;border:1px solid #f0d0cc;color:#a52c25;font-size:12px;line-height:1.5}.gp-error.show{display:block}
+.gp-visual{padding:12px}.gp-vhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 5px 8px}.gp-vhead h2{margin:0}.gp-status{font-size:11px;color:#78889a}
+#gp-plot{height:540px;width:100%}
+.gp-tools{display:flex;gap:7px;flex-wrap:wrap;padding:5px 5px 2px}
+.gp-tool{border:1px solid #dce5ee;background:#f7f9fc;color:#34536f;border-radius:7px;padding:7px 10px;font-size:11px;cursor:pointer}
+.gp-below{font-size:11px;color:#7c8999;line-height:1.6;padding:9px 5px 2px}
+.gp-help{margin-top:16px;padding:17px 19px;border:1px solid #e1e8f0;border-radius:13px;background:#f8fafc}
+.gp-help h2{font-size:16px;color:#173d5b;margin:0 0 8px}.gp-help p{font-size:13px;color:#5f7085;line-height:1.7;margin:5px 0}
+.gp-help strong{color:#294d6b}
 body,body *{font-family:Arial,Helvetica,sans-serif!important}
+@media(max-width:800px){.gp-work{grid-template-columns:1fr}.gp-controls{order:1}.gp-visual{order:2}#gp-plot{height:440px}}
+@media(max-width:520px){.gp{padding:15px 11px 42px}.gp-controls{padding:14px}.gp-visual{padding:6px}.gp-actions .gp-btn{padding:12px 8px}#gp-plot{height:360px}.gp-head p{font-size:13px}}
 </style>
 </head>
-<body>
-<div id="header"></div>
-<main class="gc-page">
-<nav class="gc-crumb" aria-label="Breadcrumb"><a href="/index.html">Home</a> › <a href="/calculators.html">Maths Calculators</a> › <span aria-current="page">Graphing Calculator</span></nav>
-<header class="gc-hero">
-<h1>Graphing Calculator</h1>
-<p>Plot mathematical functions, compare curves and explore how equations behave. Enter one or more functions of x, adjust the viewing window, and use the graph to investigate intercepts, turning points, periodic behaviour and more.</p>
-</header>
-<div class="gc-layout">
-<section class="gc-panel" aria-labelledby="gc-controls-title">
-<h2 id="gc-controls-title">Functions and settings</h2>
-<div id="gc-functions" class="gc-function-list" aria-live="polite"></div>
-<div class="gc-actions">
-<button type="button" class="gc-btn secondary" id="gc-add">+ Add function</button>
-<button type="button" class="gc-btn" id="gc-draw">Plot graph</button>
+<body><div id="header"></div>
+<main class="gp">
+<nav class="gp-crumb"><a href="/index.html">Home</a> › <a href="/calculators.html">Maths Calculators</a> › Graphing Calculator</nav>
+<header class="gp-head"><h1>Graphing Calculator</h1><p>Type a mathematical equation and see its graph instantly. Start with a ready-made example or enter your own equation.</p></header>
+<div class="gp-work">
+<section class="gp-controls">
+<h2>Enter your equation</h2>
+<label class="gp-label" for="gp-equation">Equation or function</label>
+<div class="gp-equation"><input id="gp-equation" type="text" value="y = 2*x + 3" placeholder="Example: y = 2*x + 3" autocomplete="off" spellcheck="false"></div>
+<p class="gp-hint">Use x and y, numbers, brackets and normal maths functions. You can type equations like y = 2x + 3 or x^2 + y^2 = 25.</p>
+<div class="gp-examples">
+<button class="gp-example" data-eq="y = 2*x + 3">Straight line</button>
+<button class="gp-example" data-eq="y = x^2">Parabola</button>
+<button class="gp-example" data-eq="y = x^3">Cubic</button>
+<button class="gp-example" data-eq="y = sin(x)">Sine curve</button>
+<button class="gp-example" data-eq="x^2 + y^2 = 25">Circle</button>
+<button class="gp-example" data-eq="y = 1/x">1 / x</button>
+<button class="gp-example" data-eq="y = sqrt(x)">Square root</button>
+<button class="gp-example" data-eq="y = |x|">Absolute value</button>
 </div>
-<div id="gc-message" class="gc-message" role="status" aria-live="polite"></div>
-<div class="gc-presets" aria-label="Example functions">
-<button type="button" class="gc-preset" data-fn="x^2">x²</button>
-<button type="button" class="gc-preset" data-fn="x^3">x³</button>
-<button type="button" class="gc-preset" data-fn="sin(x)">sin x</button>
-<button type="button" class="gc-preset" data-fn="cos(x)">cos x</button>
-<button type="button" class="gc-preset" data-fn="sqrt(x)">√x</button>
-<button type="button" class="gc-preset" data-fn="1/x">1/x</button>
-<button type="button" class="gc-preset" data-fn="abs(x)">|x|</button>
-<button type="button" class="gc-preset" data-fn="e^x">eˣ</button>
+<label class="gp-label">Graph window</label>
+<div class="gp-range">
+<div class="gp-field"><label class="gp-label" for="gp-xmin">X minimum</label><input id="gp-xmin" type="number" value="-10" step="any"></div>
+<div class="gp-field"><label class="gp-label" for="gp-xmax">X maximum</label><input id="gp-xmax" type="number" value="10" step="any"></div>
+<div class="gp-field"><label class="gp-label" for="gp-ymin">Y minimum</label><input id="gp-ymin" type="number" value="-10" step="any"></div>
+<div class="gp-field"><label class="gp-label" for="gp-ymax">Y maximum</label><input id="gp-ymax" type="number" value="10" step="any"></div>
 </div>
-<div class="gc-range-grid">
-<div class="gc-field"><label for="gc-xmin">x minimum</label><input id="gc-xmin" type="number" step="any" value="-10"></div>
-<div class="gc-field"><label for="gc-xmax">x maximum</label><input id="gc-xmax" type="number" step="any" value="10"></div>
-<div class="gc-field"><label for="gc-ymin">y minimum</label><input id="gc-ymin" type="number" step="any" value="-10"></div>
-<div class="gc-field"><label for="gc-ymax">y maximum</label><input id="gc-ymax" type="number" step="any" value="10"></div>
-<div class="gc-field"><label for="gc-angle">Angle unit</label><select id="gc-angle"><option value="rad">Radians (RAD)</option><option value="deg">Degrees (DEG)</option></select></div>
-<div class="gc-field"><label for="gc-samples">Graph detail</label><select id="gc-samples"><option value="1000">Standard</option><option value="1800" selected>High</option><option value="3000">Very high</option></select></div>
-</div>
-<div class="gc-actions">
-<button type="button" class="gc-btn secondary" id="gc-reset">Reset view</button>
-<button type="button" class="gc-btn secondary" id="gc-clear">Clear all</button>
-</div>
-<p class="gc-legend-note">You can also zoom with the mouse wheel or pinch on a touch screen, drag to pan, and use the graph toolbar to reset or save the graph as a PNG image.</p>
+<div class="gp-actions"><button class="gp-btn" id="gp-draw">Draw graph</button><button class="gp-btn light" id="gp-reset">Reset</button></div>
+<div class="gp-error" id="gp-error" role="alert"></div>
 </section>
-<section class="gc-plot-card" aria-labelledby="gc-plot-title">
-<div class="gc-plot-head"><h2 id="gc-plot-title">Function graph</h2><span class="gc-plot-status" id="gc-status">Ready to plot</span></div>
-<div id="gc-plot" role="img" aria-label="Interactive coordinate graph of the entered functions"></div>
-<div class="gc-plot-help">Hover over a curve to inspect coordinates. Use the toolbar to zoom, pan, autoscale, or download the graph.</div>
-<div class="gc-table-wrap">
-<table class="gc-table" aria-label="Function value table">
-<thead><tr><th>x</th><th id="gc-th-1">f₁(x)</th><th id="gc-th-2">f₂(x)</th><th id="gc-th-3">f₃(x)</th></tr></thead>
-<tbody id="gc-values"><tr><td colspan="4">Plot a function to view sample values.</td></tr></tbody>
-</table>
+<section class="gp-visual">
+<div class="gp-vhead"><h2>Your graph</h2><span class="gp-status" id="gp-status">Ready</span></div>
+<div id="gp-plot" role="img" aria-label="Interactive graph of the entered mathematical equation"></div>
+<div class="gp-tools">
+<button class="gp-tool" id="gp-zoom">Zoom in</button><button class="gp-tool" id="gp-out">Zoom out</button><button class="gp-tool" id="gp-home">Reset graph view</button><button class="gp-tool" id="gp-save">Download graph</button>
 </div>
+<p class="gp-below">Move your finger or mouse over the graph to read coordinates. Drag the graph to move it. Pinch or use the zoom buttons to explore.</p>
 </section>
 </div>
-<section class="gc-info">
-<h2>How to use the graphing calculator</h2>
-<p>Type an expression in terms of <strong>x</strong>, such as <strong>x^2 - 4</strong>, and select <strong>Plot graph</strong>. Add more expressions to compare their graphs on the same coordinate plane. Change the minimum and maximum values to focus on a particular part of the graph.</p>
-<div class="gc-examples">
-<span class="gc-chip">Quadratic: x^2 - 4</span><span class="gc-chip">Cubic: x^3 - 3x</span><span class="gc-chip">Trigonometric: sin(x)</span><span class="gc-chip">Exponential: 2^x</span><span class="gc-chip">Rational: (x+1)/(x-2)</span>
-</div>
-<h2 style="margin-top:18px">Supported mathematical functions</h2>
-<ul>
-<li><strong>Basic operations:</strong> addition (+), subtraction (−), multiplication (* or ×), division (/ or ÷), powers (^), brackets and modulo (%).</li>
-<li><strong>Common functions:</strong> sin, cos, tan, asin, acos, atan, sqrt, cbrt, abs, ln, log, log10, log2, exp, floor, ceil and round.</li>
-<li><strong>Constants:</strong> pi (π) and e. Write multiplication explicitly, for example <strong>2*x</strong> or <strong>2sin(x)</strong> is not accepted; use <strong>2*sin(x)</strong>.</li>
-</ul>
-<p><strong>Note:</strong> A graph may have gaps where a function is undefined, such as 1/x at x = 0 or tan(x) at its vertical asymptotes. These gaps are mathematically meaningful and are not necessarily plotting errors. The calculator plots real-valued functions and does not display complex-number branches.</p>
+<section class="gp-help">
+<h2>What equations can I plot?</h2>
+<p><strong>Straight lines:</strong> y = 2x + 3, y = -x + 5, x = 4</p>
+<p><strong>Polynomial equations:</strong> y = x², y = x³ - 2x, y = x⁴ - 3x²</p>
+<p><strong>Trigonometric functions:</strong> y = sin(x), y = cos(x), y = tan(x)</p>
+<p><strong>Other functions:</strong> y = √x, y = |x|, y = 1/x, y = e^x, y = log(x)</p>
+<p><strong>Relations involving x and y:</strong> x² + y² = 25 (circle), x + y = 6 (line), and other implicit equations.</p>
+<p>Use * for multiplication if needed, for example 2*x. Trigonometric functions use radians. The calculator plots real-valued graphs; equations with complex-number solutions are not displayed.</p>
 </section>
 </main>
 <script>
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
-const functionHost=$('gc-functions'),message=$('gc-message'),status=$('gc-status');
-let nextId=0,lastFunctions=[];
-const COLORS=['#1769aa','#d04a35','#16835b','#8b5bb5','#c18119'];
-function showMessage(text,type){message.className='gc-message'+(type?' '+type:'');message.textContent=text;}
-function addFunction(value='x^2'){
- if(functionHost.children.length>=5){showMessage('You can plot up to five functions at the same time.','note');return;}
- const id=++nextId,wrap=document.createElement('div');wrap.className='gc-function';wrap.dataset.id=id;
- const top=document.createElement('div');top.className='gc-function-top';
- const label=document.createElement('label');label.className='gc-function-label';label.htmlFor='gc-fn-'+id;label.textContent='f'+functionHost.children.length+'(x)';
- const remove=document.createElement('button');remove.type='button';remove.className='gc-function-remove';remove.textContent='×';remove.setAttribute('aria-label','Remove function');remove.addEventListener('click',()=>{wrap.remove();relabel();});
- top.append(label,remove);
- const input=document.createElement('input');input.id='gc-fn-'+id;input.type='text';input.autocomplete='off';input.spellcheck=false;input.placeholder='For example: x^2 - 4';input.value=value;input.setAttribute('aria-label','Function expression');
- wrap.append(top,input);functionHost.appendChild(wrap);relabel();input.addEventListener('keydown',e=>{if(e.key==='Enter')plot();});
- return input;
+const input=$('gp-equation'),error=$('gp-error'),status=$('gp-status');
+let currentRange={x:[-10,10],y:[-10,10]};
+function fail(msg){error.textContent=msg;error.classList.add('show');status.textContent='Check equation';}
+function clearError(){error.textContent='';error.classList.remove('show');}
+function rangeValues(){
+ const a=['gp-xmin','gp-xmax','gp-ymin','gp-ymax'].map(id=>{const el=$(id);if(!el.value.trim())throw Error('Please enter all four graph boundaries.');return Number(el.value);});
+ if(!a.every(Number.isFinite)||a[0]>=a[1]||a[2]>=a[3])throw Error('Minimum values must be smaller than maximum values.');
+ if(a[1]-a[0]>500||a[3]-a[2]>500)throw Error('Please choose a graph window with a width of 500 units or less.');
+ return {x:[a[0],a[1]],y:[a[2],a[3]]};
 }
-function relabel(){Array.from(functionHost.children).forEach((el,i)=>{const l=el.querySelector('label');l.textContent='f'+(i+1)+'(x)';});}
-function tokenize(source){
- const s=source.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/π/g,'pi').replace(/²/g,'^2').replace(/³/g,'^3');
- const tokens=[];let i=0;
- while(i<s.length){
-  if(/\s/.test(s[i])){i++;continue;}
-  const rest=s.slice(i),num=rest.match(/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i);
-  if(num){tokens.push({type:'number',value:Number(num[0])});i+=num[0].length;continue;}
-  const id=rest.match(/^[a-z_][a-z_0-9]*/i);
-  if(id){tokens.push({type:'id',value:id[0].toLowerCase()});i+=id[0].length;continue;}
-  if('+-*/^()%!,'.includes(s[i])){tokens.push({type:s[i],value:s[i]});i++;continue;}
-  throw Error('Unrecognised character "'+s[i]+'".');
- }
- return tokens;
+function cleanEquation(s){return s.trim().replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/π/g,'pi').replace(/²/g,'^2').replace(/³/g,'^3').replace(/√/g,'sqrt').replace(/\|([^|]+)\|/g,'abs($1)').replace(/(\d)(x|y|pi|e\b|\()/gi,'$1*$2').replace(/(x|y|pi|e\))(?=(x|y|pi|e\b|\()/gi,'$1*$2');}
+function parseEquation(raw){
+ let s=cleanEquation(raw),parts=s.split('=');
+ if(parts.length>2)throw Error('Please use only one equals sign in an equation.');
+ if(parts.length===1){if(/[xy]/i.test(s)&&!/^y\s*=/.test(s))throw Error('For a relation involving x and y, enter an equation with =, such as x + y = 6.');return {kind:'explicit',expr:s};}
+ const left=parts[0].trim(),right=parts[1].trim();
+ if(!left||!right)throw Error('Please complete both sides of the equation.');
+ if(left.toLowerCase()==='y')return {kind:'explicit',expr:right};
+ if(right.toLowerCase()==='y')return {kind:'explicit',expr:left};
+ return {kind:'implicit',expr:'('+left+')-('+right+')'};
 }
-function compile(source,angle){
- if(!source.trim())throw Error('Enter a function first.');
- const t=tokenize(source);let pos=0;
- const peek=()=>t[pos];
- const take=type=>peek()&&peek().type===type?t[pos++]:null;
- const need=(type,msg)=>{if(!take(type))throw Error(msg||'Check the expression.');};
- const functions={
-  sin:x=>Math.sin(angle==='deg'?x*Math.PI/180:x),cos:x=>Math.cos(angle==='deg'?x*Math.PI/180:x),
-  tan:x=>Math.tan(angle==='deg'?x*Math.PI/180:x),
-  asin:x=>angle==='deg'?Math.asin(x)*180/Math.PI:Math.asin(x),
-  acos:x=>angle==='deg'?Math.acos(x)*180/Math.PI:Math.acos(x),
-  atan:x=>angle==='deg'?Math.atan(x)*180/Math.PI:Math.atan(x),
-  sinh:Math.sinh,cosh:Math.cosh,tanh:Math.tanh,asinh:Math.asinh,acosh:Math.acosh,atanh:Math.atanh,
-  sqrt:Math.sqrt,cbrt:Math.cbrt,abs:Math.abs,ln:Math.log,log:Math.log10,log10:Math.log10,log2:Math.log2,
-  exp:Math.exp,floor:Math.floor,ceil:Math.ceil,round:Math.round,sign:Math.sign
- };
- function expr(){let v=term();while(peek()&&(peek().type==='+'||peek().type==='-')){let op=t[pos++].type,b=term();v=op==='+'?v+b:v-b;}return v;}
- function term(){let v=unary();while(peek()&&['*','/','%'].includes(peek().type)){let op=t[pos++].type,b=unary();v=op==='*'?v*b:op==='/'?v/b:v%b;}return v;}
- function unary(){if(take('+'))return unary();if(take('-'))return -unary();return power();}
- function power(){let v=postfix();if(take('^'))v=Math.pow(v,unary());return v;}
- function postfix(){let v=primary();while(peek()&&(peek().type==='!'||peek().type==='%')){let op=t[pos++].type;if(op==='!'){if(v<0||!Number.isInteger(v)||v>170)throw Error('Factorial requires an integer from 0 to 170.');let q=1;for(let j=2;j<=v;j++)q*=j;v=q;}else v/=100;}return v;}
- function primary(){
-  const n=take('number');if(n)return n.value;
-  if(take('(')){let v=expr();need(')','Please close the parenthesis.');return v;}
-  const id=take('id');if(id){
-   if(id.value==='x')return X;
-   if(id.value==='pi')return Math.PI;if(id.value==='e')return Math.E;
-   if(!functions[id.value])throw Error('Unknown variable or function: '+id.value+'.');
-   need('(','A function name must be followed by parentheses.');
-   const v=expr();need(')','Please close the function parenthesis.');
-   return functions[id.value](v);
+function compile(expr){try{return math.compile(expr);}catch(e){throw Error('I could not understand this equation. Check brackets, operators and function names.');}}
+function draw(){
+ if(typeof math==='undefined'||typeof Plotly==='undefined'){fail('The graph engine is still loading. Please wait a moment and try again.');return;}
+ try{
+  const r=rangeValues(),parsed=parseEquation(input.value);
+  if(!input.value.trim())throw Error('Please type an equation first.');
+  const compiled=compile(parsed.expr);
+  const traces=[];
+  if(parsed.kind==='explicit'){
+   const n=1800,x=[],y=[],step=(r.x[1]-r.x[0])/(n-1);
+   for(let i=0;i<n;i++){
+    const xv=r.x[0]+i*step;let yv;
+    try{yv=compiled.evaluate({x:xv});}catch(e){yv=NaN;}
+    const valid=Number.isFinite(yv)&&Math.abs(yv)<1e7&&yv>r.y[0]-4*(r.y[1]-r.y[0])&&yv<r.y[1]+4*(r.y[1]-r.y[0]);
+    x.push(valid?xv:null);y.push(valid?yv:null);
+   }
+   traces.push({x,y,type:'scatter',mode:'lines',name:input.value,line:{color:'#1769aa',width:3},connectgaps:false,hovertemplate:'x = %{x:.5g}<br>y = %{y:.5g}<extra></extra>'});
+  }else{
+   const n=180,z=[],xs=[],ys=[];
+   for(let i=0;i<n;i++)xs.push(r.x[0]+(r.x[1]-r.x[0])*i/(n-1));
+   for(let j=0;j<n;j++){
+    const yv=r.y[1]-(r.y[1]-r.y[0])*j/(n-1);ys.push(yv);
+    const row=[];
+    for(let i=0;i<n;i++){let v;try{v=compiled.evaluate({x:xs[i],y:yv});}catch(e){v=NaN;}row.push(Number.isFinite(v)?Math.max(-1e8,Math.min(1e8,v)):NaN);}
+    z.push(row);
+   }
+   traces.push({x:xs,y:ys,z,type:'contour',name:input.value,showscale:false,connectgaps:false,colorscale:[[0,'#1769aa'],[1,'#1769aa']],contours:{start:0,end:0,size:1,coloring:'lines',showlabels:false},line:{width:3},hoverinfo:'skip'});
   }
-  throw Error('Expected a number, x, or a mathematical function.');
- }
- if(!t.length)throw Error('Enter a function first.');
- // The variable is supplied separately for every sample.
- let X=0;
- return function(x){X=x;pos=0;try{const value=expr();if(pos<t.length)return NaN;return Number.isFinite(value)?value:NaN;}catch(e){return NaN;}};
+  const layout={autosize:true,margin:{l:55,r:15,t:10,b:48},paper_bgcolor:'#fff',plot_bgcolor:'#fff',font:{family:'Arial, sans-serif',color:'#53657a',size:11},xaxis:{title:'x',range:r.x,zeroline:true,zerolinecolor:'#687f95',zerolinewidth:1.5,gridcolor:'#e8edf3',showline:true,linecolor:'#c6d1dc',mirror:true},yaxis:{title:'y',range:r.y,zeroline:true,zerolinecolor:'#687f95',zerolinewidth:1.5,gridcolor:'#e8edf3',showline:true,linecolor:'#c6d1dc',mirror:true,scaleanchor:'x',scaleratio:1},showlegend:false,dragmode:'pan'};
+  Plotly.react('gp-plot',traces,layout,{responsive:true,displaylogo:false,scrollZoom:true,modeBarButtonsToRemove:['lasso2d','select2d'],toImageButtonOptions:{format:'png',filename:'saraswat-academy-graph',width:1400,height:1400,scale:2}});
+  currentRange=r;clearError();status.textContent=parsed.kind==='implicit'?'Equation plotted':'Graph plotted';
+ }catch(e){fail(e.message||'Unable to plot this equation.');}
 }
-function readRange(){
- const ids=['gc-xmin','gc-xmax','gc-ymin','gc-ymax'],v=ids.map(id=>Number($(id).value));
- if(ids.some((id,i)=>$(id).value.trim()===''||!Number.isFinite(v[i])))throw Error('Enter valid finite values for all four graph boundaries.');
- if(v[0]>=v[1]||v[2]>=v[3])throw Error('The minimum value must be smaller than the maximum value on each axis.');
- if(v[1]-v[0]>1e6||v[3]-v[2]>1e6)throw Error('Please use a viewing window no wider than 1,000,000 units.');
- return v;
-}
-function plot(){
- if(typeof Plotly==='undefined'){showMessage('The graph library could not be loaded. Check your internet connection and refresh the page.','error');return;}
- let range;try{range=readRange();}catch(e){showMessage(e.message,'error');return;}
- const inputs=Array.from(functionHost.querySelectorAll('input')),angle=$('gc-angle').value;
- if(!inputs.length){showMessage('Add at least one function to plot.','error');return;}
- const rows=inputs.map((input,i)=>({input,expression:input.value.trim(),index:i}));
- if(rows.some(r=>!r.expression)){showMessage('Please fill in every function box or remove the empty one.','error');return;}
- let compiled=[];
- try{compiled=rows.map(r=>compile(r.expression,angle));inputs.forEach(el=>el.removeAttribute('aria-invalid'));showMessage('','');}
- catch(e){const bad=rows.find(r=>{try{compile(r.expression,angle);return false;}catch(_){return true;}});if(bad)bad.input.setAttribute('aria-invalid','true');showMessage(e.message,'error');return;}
- const [xmin,xmax,ymin,ymax]=range,n=Number($('gc-samples').value),step=(xmax-xmin)/(n-1);
- const traces=rows.map((row,i)=>{
-  const fn=compiled[i],xs=[],ys=[];
-  for(let j=0;j<n;j++){
-   const x=xmin+j*step,y=fn(x);
-   // Split curves at discontinuities and extreme jumps to avoid false connecting lines.
-   const valid=Number.isFinite(y)&&Math.abs(y)<1e8&&y>ymin-5*(ymax-ymin)&&y<ymax+5*(ymax-ymin);
-   xs.push(valid?x:null);ys.push(valid?y:null);
-  }
-  return {x:xs,y:ys,type:'scatter',mode:'lines',name:row.expression,line:{color:COLORS[i%COLORS.length],width:2.7},connectgaps:false,hovertemplate:'x = %{x:.5g}<br>y = %{y:.5g}<extra>'+row.expression+'</extra>'};
- });
- const layout={
-  autosize:true,margin:{l:60,r:22,t:22,b:52},paper_bgcolor:'#fff',plot_bgcolor:'#fff',
-  font:{family:'Arial, sans-serif',color:'#44566c',size:12},
-  xaxis:{title:{text:'x',standoff:10},range:[xmin,xmax],zeroline:true,zerolinecolor:'#657b91',zerolinewidth:1.5,gridcolor:'#e8edf3',minor:{showgrid:true,gridcolor:'#f3f5f8'},showline:true,linecolor:'#bdc9d6',mirror:true},
-  yaxis:{title:{text:'y',standoff:10},range:[ymin,ymax],zeroline:true,zerolinecolor:'#657b91',zerolinewidth:1.5,gridcolor:'#e8edf3',minor:{showgrid:true,gridcolor:'#f3f5f8'},showline:true,linecolor:'#bdc9d6',mirror:true},
-  legend:{orientation:'h',y:1.12,x:0},hovermode:'closest',showlegend:rows.length>1,
-  dragmode:'pan'
- };
- Plotly.react('gc-plot',traces,layout,{responsive:true,displaylogo:false,scrollZoom:true,toImageButtonOptions:{format:'png',filename:'saraswat-academy-function-graph',height:900,width:1400,scale:2},modeBarButtonsToRemove:['lasso2d','select2d']});
- lastFunctions=rows;
- $('gc-status').textContent=rows.length+' function'+(rows.length===1?'':'s')+' plotted';
- renderTable(rows,compiled,range);
-}
-function renderTable(rows,compiled,range){
- const [xmin,xmax]=range;const body=$('gc-values');body.innerHTML='';
- const count=7;
- for(let j=0;j<count;j++){
-  const x=xmin+(xmax-xmin)*j/(count-1),tr=document.createElement('tr');
-  const td=document.createElement('td');td.textContent=Number(x.toPrecision(6)).toString();tr.appendChild(td);
-  rows.slice(0,3).forEach((row,i)=>{const cell=document.createElement('td'),y=compiled[i](x);cell.textContent=Number.isFinite(y)?(Math.abs(y)<1e9?Number(y.toPrecision(6)).toString():y.toExponential(3)):'Undefined';tr.appendChild(cell);});
-  body.appendChild(tr);
- }
- for(let i=1;i<=3;i++)$('gc-th-'+i).textContent=rows[i-1]?'f'+i+'(x) = '+rows[i-1].expression:'—';
-}
-$('gc-add').addEventListener('click',()=>{const input=addFunction('');if(input)input.focus();});
-$('gc-draw').addEventListener('click',plot);
-$('gc-reset').addEventListener('click',()=>{['gc-xmin','gc-ymin'].forEach(id=>$(id).value='-10');['gc-xmax','gc-ymax'].forEach(id=>$(id).value='10');plot();if(window.Plotly)Plotly.relayout('gc-plot',{'xaxis.autorange':false,'yaxis.autorange':false,'xaxis.range':[-10,10],'yaxis.range':[-10,10]});});
-$('gc-clear').addEventListener('click',()=>{functionHost.innerHTML='';addFunction('');showMessage('All additional functions have been cleared.','note');});
-document.querySelectorAll('.gc-preset').forEach(btn=>btn.addEventListener('click',()=>{let empty=Array.from(functionHost.querySelectorAll('input')).find(el=>!el.value.trim());if(empty)empty.value=btn.dataset.fn;else{const field=addFunction(btn.dataset.fn);if(!field)return;}plot();}));
-$('gc-angle').addEventListener('change',()=>{if(lastFunctions.length)plot();});
-$('gc-samples').addEventListener('change',()=>{if(lastFunctions.length)plot();});
-['gc-xmin','gc-xmax','gc-ymin','gc-ymax'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')plot();}));
-addFunction('x^2');
-if(typeof Plotly!=='undefined')plot();else{$('gc-status').textContent='Loading graph library…';setTimeout(()=>{if(typeof Plotly!=='undefined')plot();},1200);}
+$('gp-draw').addEventListener('click',draw);
+input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();draw();}});
+document.querySelectorAll('.gp-example').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.eq;draw();}));
+$('gp-reset').addEventListener('click',()=>{input.value='y = 2*x + 3';['gp-xmin','gp-ymin'].forEach(id=>$(id).value='-10');['gp-xmax','gp-ymax'].forEach(id=>$(id).value='10');draw();});
+$('gp-home').addEventListener('click',()=>{if(typeof Plotly!=='undefined')Plotly.relayout('gp-plot',{'xaxis.range':currentRange.x,'yaxis.range':currentRange.y});});
+$('gp-zoom').addEventListener('click',()=>{const x=currentRange.x,y=currentRange.y,cx=(x[0]+x[1])/2,cy=(y[0]+y[1])/2;Plotly.relayout('gp-plot',{'xaxis.range':[cx-(x[1]-x[0])*.35,cx+(x[1]-x[0])*.35],'yaxis.range':[cy-(y[1]-y[0])*.35,cy+(y[1]-y[0])*.35]});});
+$('gp-out').addEventListener('click',()=>{const x=currentRange.x,y=currentRange.y,cx=(x[0]+x[1])/2,cy=(y[0]+y[1])/2;Plotly.relayout('gp-plot',{'xaxis.range':[cx-(x[1]-x[0])*.7,cx+(x[1]-x[0])*.7],'yaxis.range':[cy-(y[1]-y[0])*.7,cy+(y[1]-y[0])*.7]});});
+$('gp-save').addEventListener('click',()=>{if(typeof Plotly!=='undefined')Plotly.downloadImage('gp-plot',{format:'png',filename:'saraswat-academy-graph',width:1400,height:1400,scale:2});});
+if(typeof Plotly!=='undefined'&&typeof math!=='undefined')draw();else{status.textContent='Loading graph…';let tries=0,timer=setInterval(()=>{tries++;if(typeof Plotly!=='undefined'&&typeof math!=='undefined'){clearInterval(timer);draw();}else if(tries>30){clearInterval(timer);fail('Graph engine did not load. Please check your internet connection and refresh.');}},300);}
 })();
 </script>
-</body>
-</html>
+</body></html>
