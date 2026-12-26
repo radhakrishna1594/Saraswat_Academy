@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mind Games for Students | Saraswat Academy</title>
-  <meta name="description" content="Enjoy free maths mind games at Saraswat Academy. Play Sudoku, Magic Square and Math 24 to build number sense, logical thinking and problem-solving skills.">
+  <meta name="description" content="Enjoy free maths mind games at Saraswat Academy. Play Sudoku, Magic Square, Math 24 and number sequence puzzles to build logical thinking and problem-solving skills.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://www.saraswatacademy.in/mind-games/index.html">
   <meta name="theme-color" content="#0a2540">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Saraswat Academy">
   <meta property="og:title" content="Mind Games for Students | Saraswat Academy">
-  <meta property="og:description" content="Play Sudoku, Magic Square and Math 24. Enjoy free maths puzzles and sharpen your logical thinking with Saraswat Academy.">
+  <meta property="og:description" content="Play Sudoku, Magic Square, Math 24 and Number Sequence Challenge. Enjoy free maths puzzles and sharpen your logical thinking with Saraswat Academy.">
   <meta property="og:url" content="https://www.saraswatacademy.in/mind-games/index.html">
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="stylesheet" href="/assets/styles.css">
@@ -26,6 +26,7 @@
   <script src="/mind-games/sudoku.js" defer></script>
   <script src="/mind-games/magic-square.js" defer></script>
   <script src="/mind-games/math-24.js" defer></script>
+  <script src="/mind-games/number-sequence.js" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebPage","name":"Mind Games for Students","url":"https://www.saraswatacademy.in/mind-games/index.html","isPartOf":{"@type":"WebSite","name":"Saraswat Academy","url":"https://www.saraswatacademy.in/"}}
   </script>
@@ -193,6 +194,57 @@
         </div>
       </div>
       <p class="mg-game-footnote">The answer checker follows standard arithmetic rules and checks that every displayed number is used exactly once.</p>
+    </section>
+
+
+    <section class="mg-game-section mg-second-game" id="number-sequence" aria-labelledby="sequence-title">
+      <div class="mg-game-heading">
+        <div><span class="mg-section-kicker">GAME 04 · PATTERN RECOGNITION</span><h2 id="sequence-title">Number Sequence Challenge</h2>
+          <p>Look carefully at the numbers, discover the rule and find what comes next. Some patterns are simple; others need a little more thought!</p>
+          <details class="mg-help"><summary>How to play Number Sequence Challenge</summary>
+            <ol><li>Study the numbers shown in the sequence.</li><li>Look for a rule connecting one number to the next. Check whether numbers are added, subtracted, multiplied, divided or follow a familiar pattern.</li><li>Enter the next number in the answer box.</li><li>Press <strong>Check my answer</strong> to see whether you have found the intended pattern.</li><li>Use <strong>Show a hint</strong> for a clue about the rule. Choose <strong>New sequence</strong> for another question.</li></ol>
+          </details>
+        </div>
+        <div class="mg-game-badge" aria-hidden="true">1, 2, 3…</div>
+      </div>
+      <div class="sequence-shell">
+        <div class="sequence-toolbar">
+          <div class="sequence-levels" role="group" aria-label="Choose sequence difficulty">
+            <button type="button" class="sequence-level active" data-seq-level="easy" aria-pressed="true">Easy</button>
+            <button type="button" class="sequence-level" data-seq-level="medium" aria-pressed="false">Medium</button>
+            <button type="button" class="sequence-level" data-seq-level="hard" aria-pressed="false">Hard</button>
+          </div>
+          <span id="sequence-level-note">Warm up with simple patterns</span>
+        </div>
+        <div class="sequence-main">
+          <div class="sequence-play">
+            <div class="sequence-target"><span>FIND THE NEXT NUMBER</span><strong>?</strong><small>Observe · Think · Solve</small></div>
+            <div class="sequence-list" id="sequence-list" aria-label="Number sequence"></div>
+            <label class="sequence-answer-label" for="sequence-answer">What comes next?</label>
+            <div class="sequence-answer-row">
+              <input id="sequence-answer" type="number" inputmode="numeric" step="1" placeholder="Enter the missing number" autocomplete="off">
+              <button type="button" class="sudoku-action-primary" id="sequence-check">Check answer</button>
+            </div>
+            <div class="sequence-actions">
+              <button type="button" class="sudoku-action-secondary" id="sequence-hint">Show a hint</button>
+              <button type="button" class="sudoku-action-secondary" id="sequence-reset">Clear answer</button>
+              <button type="button" class="sudoku-action-text" id="sequence-new">New sequence ↗</button>
+            </div>
+            <p class="sequence-feedback" id="sequence-feedback" role="status" aria-live="polite">A new sequence is ready. Can you spot the rule?</p>
+            <p class="sequence-hint-text" id="sequence-hint-text" hidden></p>
+          </div>
+          <aside class="sequence-side">
+            <div class="sequence-status">
+              <span class="sudoku-mini-label">THINK LIKE A MATHEMATICIAN</span>
+              <strong>Patterns tell a story.</strong>
+              <p>Try comparing consecutive terms. If the differences are not constant, check the ratios or the differences between the differences.</p>
+            </div>
+            <div class="sudoku-tip"><span aria-hidden="true">💡</span><p><strong>Strategy</strong> Write the differences between neighbouring terms. A repeated difference often reveals an arithmetic sequence.</p></div>
+            <div class="sequence-example"><span>QUICK EXAMPLE</span><strong>3, 6, 9, 12, 15, ?</strong><small>Add 3 each time, so the next number is 18.</small></div>
+          </aside>
+        </div>
+      </div>
+      <p class="mg-game-footnote">Each question has a defined mathematical rule. The hint explains the intended pattern without immediately giving away the answer.</p>
     </section>
 
     <section class="mg-coming" aria-label="More games coming soon">
