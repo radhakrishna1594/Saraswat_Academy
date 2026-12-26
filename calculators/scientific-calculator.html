@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scientific Calculator Online | Free Advanced Calculator - Saraswat Academy</title>
+<meta name="description" content="Use Saraswat Academy's free online scientific calculator for trigonometry, logarithms, powers, roots, factorials, percentages and advanced mathematical calculations.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.saraswatacademy.in/calculators/scientific-calculator.html">
+<meta name="theme-color" content="#0b2545">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="/assets/styles.css">
+<script src="/config.js" defer></script><script src="/loader.js" defer></script><script src="/header.js" defer></script>
+<style>
+.sc-page{max-width:1180px;margin:0 auto;padding:24px 22px 68px;color:#17243a}
+.sc-crumb{font-size:13px;color:#718096;margin:0 0 22px}.sc-crumb a{color:#285d98;text-decoration:none}
+.sc-hero{padding:35px 38px;border-radius:22px;background:linear-gradient(120deg,#0b2545,#164b70 72%,#1d6680);color:#fff;margin-bottom:25px;position:relative;overflow:hidden}
+.sc-hero:after{content:"∑  π  √  ∫";position:absolute;right:25px;bottom:-19px;font:700 76px Georgia,serif;letter-spacing:8px;color:rgba(255,255,255,.08);pointer-events:none}
+.sc-kicker{font-size:11px;font-weight:850;letter-spacing:1.6px;text-transform:uppercase;color:#f0d49a}
+.sc-hero h1{font-size:clamp(29px,4vw,42px);line-height:1.15;color:#fff;margin:10px 0}.sc-hero p{max-width:720px;color:#e3edf6;line-height:1.75;margin:0;font-size:15px}
+.sc-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.75fr);gap:22px;align-items:start}
+.sc-calculator,.sc-side-card{background:#fff;border:1px solid #e2e8f0;border-radius:19px;box-shadow:0 10px 30px rgba(15,39,68,.07)}
+.sc-calculator{padding:22px;min-width:0}.sc-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.sc-brand{font-weight:850;color:#153657;font-size:14px;letter-spacing:.2px}.sc-status{font-size:11px;color:#748399}
+.sc-screen{background:linear-gradient(145deg,#f5f8fc,#edf3f8);border:1px solid #dce5ef;border-radius:14px;padding:16px 18px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;margin-bottom:15px;overflow:hidden}
+.sc-expression{width:100%;min-height:27px;color:#66778d;font-size:17px;text-align:right;overflow-wrap:anywhere;line-height:1.5}
+.sc-output{width:100%;min-height:42px;color:#102d4c;font-size:clamp(28px,4vw,38px);font-weight:800;text-align:right;overflow-wrap:anywhere;line-height:1.25}
+.sc-screen.sc-error .sc-output{font-size:16px;color:#b42318}
+.sc-toolbar{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:0 0 13px;flex-wrap:wrap}
+.sc-mode{display:flex;align-items:center;gap:6px;background:#f1f5f9;border-radius:10px;padding:4px}
+.sc-mode button,.sc-tool-btn{border:0;background:transparent;border-radius:7px;padding:8px 11px;font-size:12px;font-weight:800;color:#53657b;cursor:pointer}
+.sc-mode button.active{background:#163e65;color:#fff;box-shadow:0 2px 6px rgba(16,45,76,.15)}
+.sc-tool-actions{display:flex;gap:5px;flex-wrap:wrap}.sc-tool-btn:hover{background:#edf2f7;color:#183c60}
+.sc-keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.sc-key{min-width:0;min-height:48px;border:1px solid #e0e7ef;border-radius:10px;background:#f8fafc;color:#263d57;font-size:15px;font-weight:700;cursor:pointer;transition:background .15s,border-color .15s,transform .1s;user-select:none}
+.sc-key:hover{background:#edf4fb;border-color:#bfd1e3}.sc-key:active{transform:scale(.97)}.sc-key:focus-visible,.sc-mode button:focus-visible,.sc-tool-btn:focus-visible{outline:3px solid #a6c8e8;outline-offset:2px}
+.sc-key.fn{background:#edf3f9;color:#174b78;border-color:#e0e9f2;font-size:13px}
+.sc-key.operator{background:#f0f4f8;color:#173c60;font-size:19px}
+.sc-key.utility{background:#fff5e8;color:#925b15;border-color:#f2e2c9;font-size:12px}
+.sc-key.equals{background:#155184;color:#fff;border-color:#155184;font-size:20px}.sc-key.equals:hover{background:#0e3d68}
+.sc-key.clear{background:#fff0ef;color:#ad3029;border-color:#f3d6d3}
+.sc-key sup{font-size:9px}
+.sc-below{margin-top:13px;display:flex;justify-content:space-between;gap:10px;align-items:center;color:#8290a2;font-size:11px;flex-wrap:wrap}
+.sc-side-card{padding:21px;margin-bottom:16px}.sc-side-card h2{font-size:17px;color:#163656;margin:0 0 12px}.sc-side-card p{font-size:13px;color:#68788d;line-height:1.75;margin:0}
+.sc-history{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto}.sc-history-empty{font-size:13px;color:#8793a3;line-height:1.6}.sc-history-item{border:1px solid #e8edf3;border-radius:9px;padding:9px 10px;background:#fbfcfe;text-align:left;cursor:pointer;width:100%}.sc-history-item:hover{border-color:#bfd1e3;background:#f5f9fd}.sc-history-expression{display:block;font-size:11px;color:#8190a2;overflow-wrap:anywhere}.sc-history-result{display:block;font-size:15px;font-weight:800;color:#214c75;margin-top:3px;overflow-wrap:anywhere}
+.sc-features{margin-top:23px}.sc-features h2{font-size:22px;color:#143454;margin:0 0 12px}.sc-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.sc-feature{border:1px solid #e5ebf2;border-radius:12px;padding:15px;background:#fff}.sc-feature strong{display:block;color:#244766;font-size:13px;margin-bottom:5px}.sc-feature span{display:block;color:#758397;font-size:12px;line-height:1.6}
+.sc-info{margin-top:20px;border-radius:13px;background:#f7f9fc;border:1px solid #e8edf4;padding:17px 19px}.sc-info p{margin:0;color:#64748b;font-size:13px;line-height:1.8}.sc-info strong{color:#28445f}
+@media(max-width:850px){.sc-layout{grid-template-columns:1fr}.sc-side{display:grid;grid-template-columns:1fr 1fr;gap:14px}.sc-side-card{margin:0}}
+@media(max-width:600px){.sc-page{padding:17px 13px 45px}.sc-hero{padding:28px 22px;border-radius:17px}.sc-hero:after{font-size:48px;right:12px}.sc-calculator{padding:13px;border-radius:15px}.sc-keys{gap:6px}.sc-key{min-height:45px;border-radius:8px;font-size:14px}.sc-key.fn{font-size:11px}.sc-side{grid-template-columns:1fr}.sc-feature-grid{grid-template-columns:1fr 1fr}.sc-screen{padding:13px}.sc-expression{font-size:15px}}
+@media(max-width:370px){.sc-keys{gap:4px}.sc-key{min-height:42px;font-size:12px}.sc-key.fn{font-size:10px}.sc-mode button,.sc-tool-btn{padding:7px 8px}}
+</style>
+</head>
+<body>
+<div id="header"></div>
+<main class="sc-page">
+<nav class="sc-crumb" aria-label="Breadcrumb"><a href="/index.html">Home</a> › <a href="/calculators.html">Maths Calculators</a> › <span aria-current="page">Scientific Calculator</span></nav>
+<header class="sc-hero"><span class="sc-kicker">Free online mathematics tool</span><h1>Scientific Calculator</h1><p>Perform everyday and advanced mathematical calculations in one place. Use trigonometric functions, logarithms, powers, roots, factorials and mathematical constants with a clear, responsive keypad.</p></header>
+<div class="sc-layout">
+<section class="sc-calculator" aria-label="Scientific calculator">
+<div class="sc-topline"><span class="sc-brand">SARASWAT ACADEMY <span style="color:#9aabc0">/ SCIENTIFIC</span></span><span class="sc-status">Advanced calculation mode</span></div>
+<div class="sc-screen" id="sc-screen" aria-live="polite">
+<div class="sc-expression" id="sc-expression">0</div><div class="sc-output" id="sc-output">0</div>
+</div>
+<div class="sc-toolbar">
+<div class="sc-mode" aria-label="Angle unit"><button type="button" id="sc-deg" class="active" aria-pressed="true">DEG</button><button type="button" id="sc-rad" aria-pressed="false">RAD</button></div>
+<div class="sc-tool-actions"><button class="sc-tool-btn" type="button" id="sc-copy" title="Copy result">Copy</button><button class="sc-tool-btn" type="button" id="sc-history-clear">Clear history</button></div>
+</div>
+<div class="sc-keys" id="sc-keys">
+<button class="sc-key utility" data-action="second" type="button" id="sc-second">2nd</button>
+<button class="sc-key fn" data-insert="(" type="button">(</button>
+<button class="sc-key fn" data-insert=")" type="button">)</button>
+<button class="sc-key fn" data-insert="%" type="button">%</button>
+<button class="sc-key fn" data-action="backspace" type="button">⌫</button>
+<button class="sc-key clear" data-action="clear" type="button">AC</button>
+
+<button class="sc-key fn" data-insert="sin(" data-second="asin(" type="button">sin</button>
+<button class="sc-key fn" data-insert="cos(" data-second="acos(" type="button">cos</button>
+<button class="sc-key fn" data-insert="tan(" data-second="atan(" type="button">tan</button>
+<button class="sc-key fn" data-insert="ln(" type="button">ln</button>
+<button class="sc-key fn" data-insert="log(" type="button">log</button>
+<button class="sc-key fn" data-insert="sqrt(" type="button">√x</button>
+
+<button class="sc-key fn" data-insert="sinh(" data-second="asinh(" type="button">sinh</button>
+<button class="sc-key fn" data-insert="cosh(" data-second="acosh(" type="button">cosh</button>
+<button class="sc-key fn" data-insert="tanh(" data-second="atanh(" type="button">tanh</button>
+<button class="sc-key fn" data-insert="log2(" type="button">log₂</button>
+<button class="sc-key fn" data-insert="exp(" type="button">eˣ</button>
+<button class="sc-key fn" data-insert="cbrt(" type="button">∛x</button>
+
+<button class="sc-key fn" data-insert="^2" type="button">x²</button>
+<button class="sc-key fn" data-insert="^3" type="button">x³</button>
+<button class="sc-key fn" data-insert="^" type="button">xʸ</button>
+<button class="sc-key fn" data-insert="10^(" type="button">10ˣ</button>
+<button class="sc-key fn" data-insert="pi" type="button">π</button>
+<button class="sc-key fn" data-insert="e" type="button">e</button>
+
+<button class="sc-key operator" data-insert="7" type="button">7</button>
+<button class="sc-key operator" data-insert="8" type="button">8</button>
+<button class="sc-key operator" data-insert="9" type="button">9</button>
+<button class="sc-key operator" data-insert="÷" type="button">÷</button>
+<button class="sc-key fn" data-insert="!" type="button">x!</button>
+<button class="sc-key fn" data-insert="abs(" type="button">|x|</button>
+
+<button class="sc-key operator" data-insert="4" type="button">4</button>
+<button class="sc-key operator" data-insert="5" type="button">5</button>
+<button class="sc-key operator" data-insert="6" type="button">6</button>
+<button class="sc-key operator" data-insert="×" type="button">×</button>
+<button class="sc-key fn" data-insert="^(-1)" type="button">x⁻¹</button>
+<button class="sc-key fn" data-insert="floor(" type="button">floor</button>
+
+<button class="sc-key operator" data-insert="1" type="button">1</button>
+<button class="sc-key operator" data-insert="2" type="button">2</button>
+<button class="sc-key operator" data-insert="3" type="button">3</button>
+<button class="sc-key operator" data-insert="-" type="button">−</button>
+<button class="sc-key fn" data-insert="ceil(" type="button">ceil</button>
+<button class="sc-key fn" data-insert="round(" type="button">round</button>
+
+<button class="sc-key operator" data-insert="0" type="button">0</button>
+<button class="sc-key operator" data-insert="." type="button">.</button>
+<button class="sc-key utility" data-action="ans" type="button">Ans</button>
+<button class="sc-key operator" data-insert="+" type="button">+</button>
+<button class="sc-key fn" data-insert="mod" type="button">mod</button>
+<button class="sc-key equals" data-action="equals" type="button">=</button>
+</div>
+<div class="sc-below"><span>Keyboard supported · Enter to calculate · Esc to clear</span><span id="sc-memory-label">Memory: 0</span></div>
+</section>
+<aside class="sc-side">
+<section class="sc-side-card"><h2>Calculation history</h2><div class="sc-history" id="sc-history"><p class="sc-history-empty">Your recent calculations will appear here.</p></div></section>
+<section class="sc-side-card"><h2>Memory functions</h2><p>MC clears stored memory, MR recalls it, M+ adds the displayed result and M− subtracts it. Use Ans to insert your previous answer into a new expression.</p><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:13px"><button class="sc-tool-btn" type="button" data-action="mc">MC</button><button class="sc-tool-btn" type="button" data-action="mr">MR</button><button class="sc-tool-btn" type="button" data-action="mplus">M+</button><button class="sc-tool-btn" type="button" data-action="mminus">M−</button></div></section>
+</aside>
+</div>
+<section class="sc-features"><h2>Scientific functions included</h2><div class="sc-feature-grid">
+<div class="sc-feature"><strong>Trigonometry</strong><span>sin, cos, tan and inverse trigonometric functions with DEG/RAD modes.</span></div>
+<div class="sc-feature"><strong>Hyperbolic functions</strong><span>sinh, cosh, tanh and their inverse functions.</span></div>
+<div class="sc-feature"><strong>Logarithms & exponentials</strong><span>ln, log₁₀, log₂, eˣ and powers of 10.</span></div>
+<div class="sc-feature"><strong>Powers & roots</strong><span>Squares, cubes, arbitrary powers, square roots and cube roots.</span></div>
+<div class="sc-feature"><strong>Number functions</strong><span>Factorial, absolute value, floor, ceiling, rounding and modulo.</span></div>
+<div class="sc-feature"><strong>Calculation tools</strong><span>Parentheses, percentage, constants π and e, answer recall and memory.</span></div>
+</div></section>
+<div class="sc-info"><p><strong>Important:</strong> Trigonometric functions use degrees (DEG) by default. Select RAD to work in radians. Factorial is defined here for non-negative integers only. Results are calculated using JavaScript's double-precision number format, so extremely large or very precise values may be rounded.</p></div>
+</main>
+<script>
+(function(){
+'use strict';
+const expressionEl=document.getElementById('sc-expression');
+const outputEl=document.getElementById('sc-output');
+const screen=document.getElementById('sc-screen');
+const historyEl=document.getElementById('sc-history');
+let expression='',answer=0,memory=0,angleMode='DEG',secondMode=false,history=[];
+const MAX=Number.MAX_VALUE;
+function fmt(n){
+ if(!Number.isFinite(n)) throw Error('Result is outside the calculator range.');
+ if(Object.is(n,-0)) n=0;
+ if(Math.abs(n)!==0&&(Math.abs(n)>=1e12||Math.abs(n)<1e-9)) return n.toExponential(8).replace(/.?0+e/,'e').replace('e+','e');
+ return Number(n.toPrecision(12)).toString();
+}
+function factorial(n){
+ if(n<0||!Number.isInteger(n)) throw Error('Factorial is defined only for non-negative integers.');
+ if(n>170) throw Error('The result is too large for this calculator.');
+ let r=1;for(let i=2;i<=n;i++)r*=i;return r;
+}
+function tokenize(source){
+ const s=source.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/π/g,'pi');
+ const tokens=[];let i=0;
+ while(i<s.length){
+  if(/\s/.test(s[i])){i++;continue;}
+  const rest=s.slice(i);
+  const num=rest.match(/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i);
+  if(num){tokens.push({type:'number',value:Number(num[0])});i+=num[0].length;continue;}
+  const id=rest.match(/^[a-z_][a-z_0-9]*/i);
+  if(id){tokens.push({type:'id',value:id[0].toLowerCase()});i+=id[0].length;continue;}
+  if('+-*/^()%!,'.includes(s[i])){tokens.push({type:s[i],value:s[i]});i++;continue;}
+  throw Error('Unrecognised character: '+s[i]);
+ }
+ return tokens;
+}
+function evaluate(source){
+ const t=tokenize(source);let pos=0;
+ function peek(){return t[pos];}
+ function take(type){if(peek()&&peek().type===type){return t[pos++];}return null;}
+ function need(type,msg){if(!take(type))throw Error(msg||'Check the expression and brackets.');}
+ function expr(){let v=term();while(peek()&&(peek().type==='+'||peek().type==='-')){const op=t[pos++].type,b=term();v=op==='+'?v+b:v-b;}return v;}
+ function term(){let v=unary();while(peek()&&['*','/','%'].includes(peek().type)){const op=t[pos++].type,b=unary();if((op==='/'||op==='%')&&b===0)throw Error('Cannot divide by zero.');v=op==='*'?v*b:op==='/'?v/b:v%b;}return v;}
+ function unary(){if(take('+'))return unary();if(take('-'))return -unary();return power();}
+ function power(){let v=postfix();if(take('^')){const b=unary();v=Math.pow(v,b);}return v;}
+ function postfix(){let v=primary();while(peek()&&(peek().type==='!'||peek().type==='%')){const op=t[pos++].type;v=op==='!'?factorial(v):v/100;}return v;}
+ function primary(){
+  const n=take('number');if(n)return n.value;
+  if(take('(')){const v=expr();need(')', 'Please close the parenthesis.');return v;}
+  const ident=take('id');if(ident){
+   const name=ident.value;
+   if(name==='pi')return Math.PI;if(name==='e')return Math.E;if(name==='ans')return answer;
+   need('(', 'A function name must be followed by parentheses.');
+   const x=expr();need(')', 'Please close the function parenthesis.');
+   const toRad=v=>angleMode==='DEG'?v*Math.PI/180:v;
+   const fromRad=v=>angleMode==='DEG'?v*180/Math.PI:v;
+   const f={
+    sin:v=>Math.sin(toRad(v)),cos:v=>Math.cos(toRad(v)),tan:v=>{const r=toRad(v);if(Math.abs(Math.cos(r))<1e-14)throw Error('Tangent is undefined at this angle.');return Math.tan(r);},
+    asin:v=>fromRad(Math.asin(v)),acos:v=>fromRad(Math.acos(v)),atan:v=>fromRad(Math.atan(v)),
+    sinh:Math.sinh,cosh:Math.cosh,tanh:Math.tanh,asinh:Math.asinh,acosh:Math.acosh,atanh:Math.atanh,
+    sqrt:v=>{if(v<0)throw Error('Square root of a negative number is not real.');return Math.sqrt(v);},
+    cbrt:Math.cbrt,abs:Math.abs,ln:v=>{if(v<=0)throw Error('Natural logarithm requires a positive number.');return Math.log(v);},
+    log:v=>{if(v<=0)throw Error('Logarithm requires a positive number.');return Math.log10(v);},
+    log2:v=>{if(v<=0)throw Error('Logarithm requires a positive number.');return Math.log2(v);},
+    exp:Math.exp,floor:Math.floor,ceil:Math.ceil,round:Math.round,sign:Math.sign
+   };
+   if(!f[name])throw Error('Unknown function: '+name);
+   return f[name](x);
+  }
+  throw Error('Enter a number or a valid mathematical function.');
+ }
+ if(!t.length)throw Error('Enter an expression first.');
+ const value=expr();if(pos<t.length)throw Error('There is an extra or misplaced symbol in the expression.');
+ if(Number.isNaN(value))throw Error('This expression has no real-valued result.');
+ if(!Number.isFinite(value)||Math.abs(value)>MAX)throw Error('Result is outside the calculator range.');
+ return value;
+}
+function render(){
+ expressionEl.textContent=expression||'0';
+ document.getElementById('sc-memory-label').textContent='Memory: '+fmt(memory);
+}
+function insert(value){
+ if(expression==='Error')expression='';
+ expression+=value;render();screen.classList.remove('sc-error');
+}
+function showError(message){
+ outputEl.textContent=message;screen.classList.add('sc-error');
+}
+function calculate(){
+ if(!expression.trim()){showError('Enter an expression first.');return;}
+ try{
+  const value=evaluate(expression);answer=value;outputEl.textContent=fmt(value);screen.classList.remove('sc-error');
+  history.unshift({expression:expression,result:fmt(value),value:value});history=history.slice(0,12);renderHistory();
+ }catch(err){showError(err.message||'Unable to calculate this expression.');}
+}
+function renderHistory(){
+ if(!history.length){historyEl.innerHTML='<p class="sc-history-empty">Your recent calculations will appear here.</p>';return;}
+ historyEl.innerHTML='';
+ history.forEach(item=>{
+  const b=document.createElement('button');b.type='button';b.className='sc-history-item';
+  const a=document.createElement('span');a.className='sc-history-expression';a.textContent=item.expression+' =';
+  const r=document.createElement('span');r.className='sc-history-result';r.textContent=item.result;
+  b.append(a,r);b.addEventListener('click',()=>{expression=item.expression;outputEl.textContent=item.result;render();screen.classList.remove('sc-error');});historyEl.appendChild(b);
+ });
+}
+function clearAll(){expression='';outputEl.textContent='0';screen.classList.remove('sc-error');render();}
+function wrapExpression(prefix,suffix){if(!expression)return;expression=prefix+expression+suffix;render();}
+function handleAction(action){
+ switch(action){
+  case 'clear':clearAll();break;
+  case 'backspace':expression=expression.slice(0,-1);render();break;
+  case 'equals':calculate();break;
+  case 'ans':insert('ans');break;
+  case 'second':secondMode=!secondMode;document.getElementById('sc-second').classList.toggle('active',secondMode);document.querySelectorAll('[data-second]').forEach(b=>{b.textContent=secondMode?b.dataset.second.replace('(','⁻¹'):b.dataset.insert.replace('(','');});break;
+  case 'mc':memory=0;render();break;
+  case 'mr':insert('('+fmt(memory)+')');break;
+  case 'mplus':try{memory+=evaluate(expression||String(answer));render();}catch(e){showError(e.message);}break;
+  case 'mminus':try{memory-=evaluate(expression||String(answer));render();}catch(e){showError(e.message);}break;
+ }
+}
+document.getElementById('sc-keys').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.action){handleAction(b.dataset.action);return;}
+ if(b.dataset.insert!==undefined){insert(secondMode&&b.dataset.second?b.dataset.second:b.dataset.insert);if(secondMode&&b.dataset.second){secondMode=false;document.getElementById('sc-second').classList.remove('active');document.querySelectorAll('[data-second]').forEach(x=>x.textContent=x.dataset.insert.replace('(',''));}}
+});
+document.querySelectorAll('[data-action="mc"],[data-action="mr"],[data-action="mplus"],[data-action="mminus"]').forEach(b=>b.addEventListener('click',()=>handleAction(b.dataset.action)));
+document.getElementById('sc-deg').addEventListener('click',()=>{angleMode='DEG';document.getElementById('sc-deg').classList.add('active');document.getElementById('sc-rad').classList.remove('active');document.getElementById('sc-deg').setAttribute('aria-pressed','true');document.getElementById('sc-rad').setAttribute('aria-pressed','false');});
+document.getElementById('sc-rad').addEventListener('click',()=>{angleMode='RAD';document.getElementById('sc-rad').classList.add('active');document.getElementById('sc-deg').classList.remove('active');document.getElementById('sc-rad').setAttribute('aria-pressed','true');document.getElementById('sc-deg').setAttribute('aria-pressed','false');});
+document.getElementById('sc-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(outputEl.textContent);document.getElementById('sc-copy').textContent='Copied';setTimeout(()=>document.getElementById('sc-copy').textContent='Copy',1200);}catch(e){document.getElementById('sc-copy').textContent='Select result';}});
+document.getElementById('sc-history-clear').addEventListener('click',()=>{history=[];renderHistory();});
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(/^[0-9.]$/.test(e.key)){insert(e.key);return;}
+ const map={'+':'+','-':'-','*':'×','/':'÷','^':'^','(': '(',')':')','%':'%','!':'!'};if(map[e.key]){e.preventDefault();insert(map[e.key]);return;}
+ if(e.key==='Enter'||e.key==='='){e.preventDefault();calculate();return;}
+ if(e.key==='Backspace'){e.preventDefault();handleAction('backspace');return;}
+ if(e.key==='Escape'){clearAll();}
+});
+render();renderHistory();
+})();
+</script>
+</body>
+</html>
