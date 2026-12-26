@@ -54,10 +54,10 @@ body,body *{font-family:Arial,Helvetica,sans-serif!important}
 <h2>Enter your equation</h2>
 <label class="gp-label" for="gp-equation">Equation or function</label>
 <div class="gp-equation"><input id="gp-equation" type="text" value="y = 2*x + 3" placeholder="Example: y = 2*x + 3" autocomplete="off" spellcheck="false"></div>
-<p class="gp-hint">Use x and y, numbers, brackets and normal maths functions. You can type equations like y = 2x + 3 or x^2 + y^2 = 25.</p>
+<p class="gp-hint">Use x, numbers, brackets and standard functions. Examples: y = 2x + 3, f(x) = x^2, or x^2 + y^2 = 25.</p>
 <div class="gp-examples">
 <button class="gp-example" data-eq="y = 2*x + 3">Straight line</button>
-<button class="gp-example" data-eq="y = x^2">Parabola</button>
+<button class="gp-example" data-eq="f(x) = x^2">Parabola</button>
 <button class="gp-example" data-eq="y = x^3">Cubic</button>
 <button class="gp-example" data-eq="y = sin(x)">Sine curve</button>
 <button class="gp-example" data-eq="x^2 + y^2 = 25">Circle</button>
@@ -108,19 +108,40 @@ function rangeValues(){
  if(a[1]-a[0]>500||a[3]-a[2]>500)throw Error('Please choose a graph window with a width of 500 units or less.');
  return {x:[a[0],a[1]],y:[a[2],a[3]]};
 }
-function cleanEquation(s){return s.trim().replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/π/g,'pi').replace(/²/g,'^2').replace(/³/g,'^3').replace(/√/g,'sqrt').replace(/\|([^|]+)\|/g,'abs($1)').replace(/(\d)(x|y|pi|e\b|\()/gi,'$1*$2').replace(/(x|y|pi|e\))(?=(x|y|pi|e\b|\()/gi,'$1*$2');}
+function cleanEquation(s){
+ return s.trim()
+  .replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-')
+  .replace(/π/g,'pi').replace(/²/g,'^2').replace(/³/g,'^3')
+  .replace(/√/g,'sqrt').replace(/\|([^|]+)\|/g,'abs($1)')
+  // Accept textbook-style multiplication without damaging explicit operators.
+  .replace(/(\d)\s*(?=(?:x|y|pi\b|e\b|\())/gi,'$1*')
+  .replace(/(\d)\s*(?=(?:sin|cos|tan|asin|acos|atan|sqrt|abs|log|ln|exp)\b)/gi,'$1*')
+  .replace(/([xy])\s*(?=\()/gi,'$1*')
+  .replace(/(pi|e)\s*(?=x|y|\()/gi,'$1*');
+}
 function parseEquation(raw){
  let s=cleanEquation(raw),parts=s.split('=');
  if(parts.length>2)throw Error('Please use only one equals sign in an equation.');
- if(parts.length===1){if(/[xy]/i.test(s)&&!/^y\s*=/.test(s))throw Error('For a relation involving x and y, enter an equation with =, such as x + y = 6.');return {kind:'explicit',expr:s};}
+ if(parts.length===1)return {kind:'explicit',expr:s};
  const left=parts[0].trim(),right=parts[1].trim();
  if(!left||!right)throw Error('Please complete both sides of the equation.');
- if(left.toLowerCase()==='y')return {kind:'explicit',expr:right};
+ // Accept both y = expression and f(x) = expression.
+ if(left.toLowerCase()==='y'||/^[a-z]\w*\s*\(\s*x\s*\)$/i.test(left))return {kind:'explicit',expr:right};
  if(right.toLowerCase()==='y')return {kind:'explicit',expr:left};
  return {kind:'implicit',expr:'('+left+')-('+right+')'};
 }
-function compile(expr){try{return math.compile(expr);}catch(e){throw Error('I could not understand this equation. Check brackets, operators and function names.');}}
-function draw(){
+function compile(expr){
+ try{
+  const compiled=math.compile(expr);
+  // Catch unsupported identifiers before attempting to draw thousands of points.
+  const test=compiled.evaluate({x:1,y:1});
+  if(typeof test!=='number'||!Number.isFinite(test))throw Error('not a finite real number');
+  return compiled;
+ }catch(e){
+  throw Error('I could not evaluate this expression. Check the function name and use forms such as sin(x), sqrt(x), log(x), or x^2.');
+ }
+}
+async function draw(){
  if(typeof math==='undefined'||typeof Plotly==='undefined'){fail('The graph engine is still loading. Please wait a moment and try again.');return;}
  try{
   const r=rangeValues(),parsed=parseEquation(input.value);
@@ -148,7 +169,7 @@ function draw(){
    traces.push({x:xs,y:ys,z,type:'contour',name:input.value,showscale:false,connectgaps:false,colorscale:[[0,'#1769aa'],[1,'#1769aa']],contours:{start:0,end:0,size:1,coloring:'lines',showlabels:false},line:{width:3},hoverinfo:'skip'});
   }
   const layout={autosize:true,margin:{l:55,r:15,t:10,b:48},paper_bgcolor:'#fff',plot_bgcolor:'#fff',font:{family:'Arial, sans-serif',color:'#53657a',size:11},xaxis:{title:'x',range:r.x,zeroline:true,zerolinecolor:'#687f95',zerolinewidth:1.5,gridcolor:'#e8edf3',showline:true,linecolor:'#c6d1dc',mirror:true},yaxis:{title:'y',range:r.y,zeroline:true,zerolinecolor:'#687f95',zerolinewidth:1.5,gridcolor:'#e8edf3',showline:true,linecolor:'#c6d1dc',mirror:true,scaleanchor:'x',scaleratio:1},showlegend:false,dragmode:'pan'};
-  Plotly.react('gp-plot',traces,layout,{responsive:true,displaylogo:false,scrollZoom:true,modeBarButtonsToRemove:['lasso2d','select2d'],toImageButtonOptions:{format:'png',filename:'saraswat-academy-graph',width:1400,height:1400,scale:2}});
+  await Plotly.react('gp-plot',traces,layout,{responsive:true,displaylogo:false,scrollZoom:true,modeBarButtonsToRemove:['lasso2d','select2d'],toImageButtonOptions:{format:'png',filename:'saraswat-academy-graph',width:1400,height:1400,scale:2}});
   currentRange=r;clearError();status.textContent=parsed.kind==='implicit'?'Equation plotted':'Graph plotted';
  }catch(e){fail(e.message||'Unable to plot this equation.');}
 }
