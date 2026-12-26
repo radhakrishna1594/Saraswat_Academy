@@ -19,7 +19,7 @@
 .gp-controls,.gp-visual{background:#fff;border:1px solid #e1e8f0;border-radius:15px;box-shadow:0 5px 20px rgba(20,48,75,.05);min-width:0}
 .gp-controls{padding:17px}.gp-controls h2,.gp-visual h2{font-size:17px;color:#173d5b;margin:0 0 12px}
 .gp-label{font-size:12px;font-weight:750;color:#42566d;display:block;margin:12px 0 6px}
-.gp-equation{display:flex;gap:7px;align-items:center}
+.gp-equation-row{display:grid;grid-template-columns:12px minmax(0,1fr) 30px;gap:7px;align-items:center;margin:9px 0}.gp-dot{width:10px;height:10px;border-radius:50%;display:block}.gp-equation-row input{width:100%;min-width:0;height:43px;border:1px solid #cbd7e3;border-radius:8px;padding:8px 10px;font-size:15px;color:#18354f;box-sizing:border-box}.gp-equation-row input:focus{outline:3px solid #dcecf9;border-color:#5487b3}.gp-remove{border:0;background:#f1f4f7;color:#8b3c35;border-radius:7px;height:30px;font-size:20px;cursor:pointer}.gp-remove:disabled{opacity:.3;cursor:not-allowed}.gp-legend{display:flex;flex-wrap:wrap;gap:8px;padding:8px 5px}.gp-legend-item{font-size:12px;display:flex;align-items:center;gap:5px;color:#40566d}.gp-legend-item button{border:1px solid #dce5ee;border-radius:6px;background:#f8fafc;padding:4px 7px;color:inherit;cursor:pointer}
 .gp-equation input{width:100%;min-width:0;height:47px;border:1px solid #cbd7e3;border-radius:9px;padding:10px 12px;font-size:17px;color:#18354f;box-sizing:border-box}
 .gp-equation input:focus,.gp-field input:focus{outline:3px solid #dcecf9;border-color:#5487b3}
 .gp-hint{font-size:11px;color:#7b8999;line-height:1.55;margin:7px 0 0}
@@ -48,35 +48,35 @@ body,body *{font-family:Arial,Helvetica,sans-serif!important}
 <body><div id="header"></div>
 <main class="gp">
 <nav class="gp-crumb"><a href="/index.html">Home</a> › <a href="/calculators.html">Maths Calculators</a> › Graphing Calculator</nav>
-<header class="gp-head"><h1>Graphing Calculator</h1><p>Type a mathematical equation and see its graph instantly. Start with a ready-made example or enter your own equation.</p></header>
+<header class="gp-head"><h1>Graphing Calculator</h1><p>Plot several mathematical functions and equations together. Compare lines, curves, trigonometric functions and relations on one interactive graph.</p></header>
 <div class="gp-work">
 <section class="gp-controls">
-<h2>Enter your equation</h2>
-<label class="gp-label" for="gp-equation">Equation or function</label>
-<div class="gp-equation"><input id="gp-equation" type="text" value="y = 2*x + 3" placeholder="Example: y = 2*x + 3" autocomplete="off" spellcheck="false"></div>
-<p class="gp-hint">Use x, numbers, brackets and standard functions. Examples: y = 2x + 3, f(x) = x^2, or x^2 + y^2 = 25.</p>
+<h2>Plot multiple equations</h2>
+<p class="gp-hint">Add as many functions as you need. Every active equation appears on the same graph in a different colour.</p>
+<div id="gp-equations">
+<div class="gp-equation-row"><span class="gp-dot" style="background:#1769aa"></span><input class="gp-eq-input" type="text" value="y = 2*x + 3" placeholder="e.g. y = x^2" autocomplete="off" spellcheck="false"><button class="gp-remove" type="button" aria-label="Remove equation" disabled>×</button></div>
+<div class="gp-equation-row"><span class="gp-dot" style="background:#e4572e"></span><input class="gp-eq-input" type="text" value="y = x^2" placeholder="Enter another function" autocomplete="off" spellcheck="false"><button class="gp-remove" type="button" aria-label="Remove equation">×</button></div>
+</div>
+<div class="gp-actions"><button class="gp-btn light" id="gp-add" type="button">＋ Add equation</button><button class="gp-btn" id="gp-draw">Plot all graphs</button></div>
+<p class="gp-hint">Tip: Press Enter in an equation box to plot all. You can hide a graph using its coloured visibility button.</p>
 <div class="gp-examples">
-<button class="gp-example" data-eq="y = 2*x + 3">Straight line</button>
-<button class="gp-example" data-eq="f(x) = x^2">Parabola</button>
-<button class="gp-example" data-eq="y = x^3">Cubic</button>
-<button class="gp-example" data-eq="y = sin(x)">Sine curve</button>
-<button class="gp-example" data-eq="x^2 + y^2 = 25">Circle</button>
-<button class="gp-example" data-eq="y = 1/x">1 / x</button>
-<button class="gp-example" data-eq="y = sqrt(x)">Square root</button>
-<button class="gp-example" data-eq="y = |x|">Absolute value</button>
+<button class="gp-example" data-set="y = 2*x + 3|y = -x + 5">Compare two lines</button>
+<button class="gp-example" data-set="y = x^2|y = x^2 + 3|y = (x-2)^2">Parabola transformations</button>
+<button class="gp-example" data-set="y = sin(x)|y = cos(x)">Sine and cosine</button>
+<button class="gp-example" data-set="y = x|y = x^2|y = x^3">Compare functions</button>
+<button class="gp-example" data-set="y = 2^x|y = log(x)|y = ln(x)">Exponential and logarithm</button>
+<button class="gp-example" data-set="x^2 + y^2 = 25|y = x">Circle and line</button>
 </div>
 <label class="gp-label">Graph window</label>
 <div class="gp-range">
-<div class="gp-field"><label class="gp-label" for="gp-xmin">X minimum</label><input id="gp-xmin" type="number" value="-10" step="any"></div>
-<div class="gp-field"><label class="gp-label" for="gp-xmax">X maximum</label><input id="gp-xmax" type="number" value="10" step="any"></div>
-<div class="gp-field"><label class="gp-label" for="gp-ymin">Y minimum</label><input id="gp-ymin" type="number" value="-10" step="any"></div>
-<div class="gp-field"><label class="gp-label" for="gp-ymax">Y maximum</label><input id="gp-ymax" type="number" value="10" step="any"></div>
+<div class="gp-field"><label class="gp-label" for="gp-xmin">X minimum</label><input id="gp-xmin" type="number" value="-10" step="any"></div><div class="gp-field"><label class="gp-label" for="gp-xmax">X maximum</label><input id="gp-xmax" type="number" value="10" step="any"></div>
+<div class="gp-field"><label class="gp-label" for="gp-ymin">Y minimum</label><input id="gp-ymin" type="number" value="-10" step="any"></div><div class="gp-field"><label class="gp-label" for="gp-ymax">Y maximum</label><input id="gp-ymax" type="number" value="10" step="any"></div>
 </div>
-<div class="gp-actions"><button class="gp-btn" id="gp-draw">Draw graph</button><button class="gp-btn light" id="gp-reset">Reset</button></div>
 <div class="gp-error" id="gp-error" role="alert"></div>
 </section>
+
 <section class="gp-visual">
-<div class="gp-vhead"><h2>Your graph</h2><span class="gp-status" id="gp-status">Ready</span></div>
+<div class="gp-vhead"><h2>Your graph</h2><span class="gp-status" id="gp-status">Ready</span></div><div class="gp-legend" id="gp-legend"></div>
 <div id="gp-plot" role="img" aria-label="Interactive graph of the entered mathematical equation"></div>
 <div class="gp-tools">
 <button class="gp-tool" id="gp-zoom">Zoom in</button><button class="gp-tool" id="gp-out">Zoom out</button><button class="gp-tool" id="gp-home">Reset graph view</button><button class="gp-tool" id="gp-save">Download graph</button>
@@ -90,7 +90,7 @@ body,body *{font-family:Arial,Helvetica,sans-serif!important}
 <p><strong>Polynomial equations:</strong> y = x², y = x³ - 2x, y = x⁴ - 3x²</p>
 <p><strong>Trigonometric functions:</strong> y = sin(x), y = cos(x), y = tan(x)</p>
 <p><strong>Other functions:</strong> y = √x, y = |x|, y = 1/x, y = e^x, y = log(x)</p>
-<p><strong>Relations involving x and y:</strong> x² + y² = 25 (circle), x + y = 6 (line), and other implicit equations.</p>
+<p><strong>Relations involving x and y:</strong> x² + y² = 25 (circle), x + y = 6 (line), and other implicit equations. You can add multiple equations and compare all curves on the same coordinate plane.</p>
 <p>Use * for multiplication if needed, for example 2*x. Trigonometric functions use radians. The calculator plots real-valued graphs; equations with complex-number solutions are not displayed.</p>
 </section>
 </main>
@@ -98,84 +98,77 @@ body,body *{font-family:Arial,Helvetica,sans-serif!important}
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
-const input=$('gp-equation'),error=$('gp-error'),status=$('gp-status');
-let currentRange={x:[-10,10],y:[-10,10]};
-function fail(msg){error.textContent=msg;error.classList.add('show');status.textContent='Check equation';}
-function clearError(){error.textContent='';error.classList.remove('show');}
-function rangeValues(){
- const a=['gp-xmin','gp-xmax','gp-ymin','gp-ymax'].map(id=>{const el=$(id);if(!el.value.trim())throw Error('Please enter all four graph boundaries.');return Number(el.value);});
- if(!a.every(Number.isFinite)||a[0]>=a[1]||a[2]>=a[3])throw Error('Minimum values must be smaller than maximum values.');
- if(a[1]-a[0]>500||a[3]-a[2]>500)throw Error('Please choose a graph window with a width of 500 units or less.');
- return {x:[a[0],a[1]],y:[a[2],a[3]]};
+const colors=['#1769aa','#e4572e','#2a9d67','#8b5cf6','#d49a16','#0f9ca6','#c04488','#596579'];
+let currentRange={x:[-10,10],y:[-10,10]},hidden=new Set();
+function rows(){return [...document.querySelectorAll('.gp-equation-row')];}
+function inputs(){return rows().map(r=>r.querySelector('.gp-eq-input'));}
+function addRow(value=''){
+ if(rows().length>=12){showError('You can plot up to 12 equations at a time.');return;}
+ const i=rows().length,row=document.createElement('div');row.className='gp-equation-row';
+ const dot=document.createElement('span');dot.className='gp-dot';dot.style.background=colors[i%colors.length];
+ const input=document.createElement('input');input.className='gp-eq-input';input.type='text';input.placeholder='Enter a function, e.g. y = sin(x)';input.autocomplete='off';input.spellcheck=false;input.value=value;
+ const remove=document.createElement('button');remove.type='button';remove.className='gp-remove';remove.textContent='×';remove.setAttribute('aria-label','Remove equation');remove.onclick=()=>{row.remove();hidden.clear();refreshRemove();draw();};
+ row.append(dot,input,remove);$('gp-equations').append(row);refreshRemove();input.focus();
 }
-function cleanEquation(s){
- return s.trim()
-  .replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-')
-  .replace(/π/g,'pi').replace(/²/g,'^2').replace(/³/g,'^3')
-  .replace(/√/g,'sqrt').replace(/\|([^|]+)\|/g,'abs($1)')
-  // Accept textbook-style multiplication without damaging explicit operators.
-  .replace(/(\d)\s*(?=(?:x|y|pi\b|e\b|\())/gi,'$1*')
-  .replace(/(\d)\s*(?=(?:sin|cos|tan|asin|acos|atan|sqrt|abs|log|ln|exp)\b)/gi,'$1*')
-  .replace(/([xy])\s*(?=\()/gi,'$1*')
-  .replace(/(pi|e)\s*(?=x|y|\()/gi,'$1*');
+function refreshRemove(){const r=rows();r.forEach(x=>x.querySelector('.gp-remove').disabled=r.length===1);}
+function showError(msg){$('gp-error').textContent=msg;$('gp-error').classList.add('show');$('gp-status').textContent='Check equations';}
+function clearError(){$('gp-error').textContent='';$('gp-error').classList.remove('show');}
+function getRange(){
+ const v=['gp-xmin','gp-xmax','gp-ymin','gp-ymax'].map(id=>{if(!$ (id).value.trim())throw Error('Enter all four graph boundaries.');return Number($(id).value);});
+ if(!v.every(Number.isFinite)||v[0]>=v[1]||v[2]>=v[3])throw Error('Each minimum must be smaller than its maximum.');
+ if(v[1]-v[0]>500||v[3]-v[2]>500)throw Error('Please use a graph window no wider than 500 units.');
+ return{x:[v[0],v[1]],y:[v[2],v[3]]};
 }
-function parseEquation(raw){
- let s=cleanEquation(raw),parts=s.split('=');
- if(parts.length>2)throw Error('Please use only one equals sign in an equation.');
- if(parts.length===1)return {kind:'explicit',expr:s};
- const left=parts[0].trim(),right=parts[1].trim();
- if(!left||!right)throw Error('Please complete both sides of the equation.');
- // Accept both y = expression and f(x) = expression.
- if(left.toLowerCase()==='y'||/^[a-z]\w*\s*\(\s*x\s*\)$/i.test(left))return {kind:'explicit',expr:right};
- if(right.toLowerCase()==='y')return {kind:'explicit',expr:left};
- return {kind:'implicit',expr:'('+left+')-('+right+')'};
+function clean(s){return s.trim().replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/π/g,'pi').replace(/²/g,'^2').replace(/³/g,'^3').replace(/√/g,'sqrt').replace(/\|([^|]+)\|/g,'abs($1)').replace(/(\d)\s*(?=(?:x|y|pi\b|e\b|\())/gi,'$1*').replace(/(\d)\s*(?=(?:sin|cos|tan|asin|acos|atan|sqrt|abs|log|ln|exp)\b)/gi,'$1*').replace(/([xy])\s*(?=\()/gi,'$1*').replace(/(pi|e)\s*(?=x|y|\()/gi,'$1*');}
+function parse(raw){
+ const s=clean(raw),p=s.split('=');if(p.length>2)throw Error('Use only one equals sign in each equation.');
+ if(p.length===1){if(!s)throw Error('Empty equation');return{kind:'explicit',expr:s};}
+ const l=p[0].trim(),r=p[1].trim();if(!l||!r)throw Error('Complete both sides of the equation.');
+ if(l.toLowerCase()==='y'||/^[a-z]\w*\s*\(\s*x\s*\)$/i.test(l))return{kind:'explicit',expr:r};
+ if(r.toLowerCase()==='y')return{kind:'explicit',expr:l};
+ return{kind:'implicit',expr:'('+l+')-('+r+')'};
 }
-function compile(expr){
- try{return math.compile(expr);}
- catch(e){throw Error('I could not understand this expression. Check brackets, operators and function names.');}
-}
-async function draw(){
- if(typeof math==='undefined'||typeof Plotly==='undefined'){fail('The graph engine is still loading. Please wait a moment and try again.');return;}
+function draw(){
+ if(typeof math==='undefined'||typeof Plotly==='undefined'){showError('Graph engine is loading. Please try again in a moment.');return;}
  try{
-  const r=rangeValues(),parsed=parseEquation(input.value);
-  if(!input.value.trim())throw Error('Please type an equation first.');
-  const compiled=compile(parsed.expr);
-  const traces=[];
+ clearError();const range=getRange(),all=inputs().map(x=>x.value.trim()).filter(Boolean);
+ if(!all.length)throw Error('Enter at least one equation.');
+ if(all.length>12)throw Error('A maximum of 12 equations is supported.');
+ const traces=[],legend=[];
+ all.forEach((raw,index)=>{
+  const parsed=parse(raw),compiled=math.compile(parsed.expr),color=colors[index%colors.length],visible=!hidden.has(index);
+  if(!visible)return;
   if(parsed.kind==='explicit'){
-   const n=1800,x=[],y=[],step=(r.x[1]-r.x[0])/(n-1);
-   for(let i=0;i<n;i++){
-    const xv=r.x[0]+i*step;let yv;
-    try{yv=compiled.evaluate({x:xv});}catch(e){yv=NaN;}
-    const valid=Number.isFinite(yv)&&Math.abs(yv)<1e7&&yv>r.y[0]-4*(r.y[1]-r.y[0])&&yv<r.y[1]+4*(r.y[1]-r.y[0]);
-    x.push(valid?xv:null);y.push(valid?yv:null);
-   }
-   traces.push({x,y,type:'scatter',mode:'lines',name:input.value,line:{color:'#1769aa',width:3},connectgaps:false,hovertemplate:'x = %{x:.5g}<br>y = %{y:.5g}<extra></extra>'});
-   if(!x.some(v=>v!==null))throw Error('No real-valued part of this function was found in the selected X and Y ranges. Try changing the graph window.');
+   const n=1800,x=[],y=[],step=(range.x[1]-range.x[0])/(n-1);
+   for(let i=0;i<n;i++){const xv=range.x[0]+i*step;let yv;try{yv=compiled.evaluate({x:xv});}catch(e){yv=NaN;}
+    const valid=Number.isFinite(yv)&&Math.abs(yv)<1e7&&yv>range.y[0]-4*(range.y[1]-range.y[0])&&yv<range.y[1]+4*(range.y[1]-range.y[0]);x.push(valid?xv:null);y.push(valid?yv:null);}
+   if(!x.some(v=>v!==null))throw Error('No visible real-valued part found for: '+raw+'. Try a different graph window.');
+   traces.push({x,y,type:'scatter',mode:'lines',name:raw,line:{color,width:2.8},connectgaps:false,hovertemplate:'x = %{x:.5g}<br>y = %{y:.5g}<extra>'+raw+'</extra>'});
   }else{
-   const n=180,z=[],xs=[],ys=[];
-   for(let i=0;i<n;i++)xs.push(r.x[0]+(r.x[1]-r.x[0])*i/(n-1));
-   for(let j=0;j<n;j++){
-    const yv=r.y[1]-(r.y[1]-r.y[0])*j/(n-1);ys.push(yv);
-    const row=[];
-    for(let i=0;i<n;i++){let v;try{v=compiled.evaluate({x:xs[i],y:yv});}catch(e){v=NaN;}row.push(Number.isFinite(v)?Math.max(-1e8,Math.min(1e8,v)):NaN);}
-    z.push(row);
-   }
-   traces.push({x:xs,y:ys,z,type:'contour',name:input.value,showscale:false,connectgaps:false,colorscale:[[0,'#1769aa'],[1,'#1769aa']],contours:{start:0,end:0,size:1,coloring:'lines',showlabels:false},line:{width:3},hoverinfo:'skip'});
+   const n=260,xs=Array.from({length:n},(_,i)=>range.x[0]+(range.x[1]-range.x[0])*i/(n-1)),ys=Array.from({length:n},(_,j)=>range.y[1]-(range.y[1]-range.y[0])*j/(n-1)),z=[];
+   for(const yv of ys){const line=[];for(const xv of xs){let v;try{v=compiled.evaluate({x:xv,y:yv});}catch(e){v=NaN;}line.push(Number.isFinite(v)?Math.max(-1e8,Math.min(1e8,v)):NaN);}z.push(line);}
+   traces.push({x:xs,y:ys,z,type:'contour',name:raw,showscale:false,connectgaps:false,colorscale:[[0,color],[1,color]],contours:{start:0,end:0,size:1,coloring:'lines'},line:{width:2.5},hoverinfo:'skip'});
   }
-  const layout={autosize:true,margin:{l:55,r:15,t:10,b:48},paper_bgcolor:'#fff',plot_bgcolor:'#fff',font:{family:'Arial, sans-serif',color:'#53657a',size:11},xaxis:{title:'x',range:r.x,zeroline:true,zerolinecolor:'#687f95',zerolinewidth:1.5,gridcolor:'#e8edf3',showline:true,linecolor:'#c6d1dc',mirror:true},yaxis:{title:'y',range:r.y,zeroline:true,zerolinecolor:'#687f95',zerolinewidth:1.5,gridcolor:'#e8edf3',showline:true,linecolor:'#c6d1dc',mirror:true,scaleanchor:'x',scaleratio:1},showlegend:false,dragmode:'pan'};
-  await Plotly.react('gp-plot',traces,layout,{responsive:true,displaylogo:false,scrollZoom:true,modeBarButtonsToRemove:['lasso2d','select2d'],toImageButtonOptions:{format:'png',filename:'saraswat-academy-graph',width:1400,height:1400,scale:2}});
-  currentRange=r;clearError();status.textContent=parsed.kind==='implicit'?'Equation plotted':'Graph plotted';
- }catch(e){fail(e.message||'Unable to plot this equation.');}
+ });
+ if(!traces.length)throw Error('All graphs are hidden. Turn on at least one equation.');
+ const layout={autosize:true,margin:{l:55,r:15,t:10,b:48},paper_bgcolor:'#fff',plot_bgcolor:'#fff',font:{family:'Arial,sans-serif',color:'#53657a',size:11},xaxis:{title:'x',range:range.x,zeroline:true,zerolinecolor:'#687f95',zerolinewidth:1.5,gridcolor:'#e8edf3',showline:true,linecolor:'#c6d1dc',mirror:true},yaxis:{title:'y',range:range.y,zeroline:true,zerolinecolor:'#687f95',zerolinewidth:1.5,gridcolor:'#e8edf3',showline:true,linecolor:'#c6d1dc',mirror:true,scaleanchor:'x',scaleratio:1},showlegend:true,legend:{orientation:'h',y:-.2},dragmode:'pan'};
+ Plotly.react('gp-plot',traces,layout,{responsive:true,displaylogo:false,scrollZoom:true,modeBarButtonsToRemove:['lasso2d','select2d'],toImageButtonOptions:{format:'png',filename:'saraswat-academy-graphs',width:1400,height:1400,scale:2}});
+ currentRange=range;$('gp-status').textContent=traces.length+' graph(s) plotted';
+ $('gp-legend').innerHTML='';
+ all.forEach((raw,i)=>{const item=document.createElement('span');item.className='gp-legend-item';const b=document.createElement('button');b.type='button';b.textContent=hidden.has(i)?'Show':'Hide';b.style.borderLeft='4px solid '+colors[i%colors.length];b.onclick=()=>{hidden.has(i)?hidden.delete(i):hidden.add(i);draw();};const label=document.createElement('span');label.textContent=raw;item.append(b,label);$('gp-legend').append(item);});
+ }catch(e){showError(e.message||'Unable to draw the equations.');}
 }
-$('gp-draw').addEventListener('click',draw);
-input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();draw();}});
-document.querySelectorAll('.gp-example').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.eq;draw();}));
-$('gp-reset').addEventListener('click',()=>{input.value='y = 2*x + 3';['gp-xmin','gp-ymin'].forEach(id=>$(id).value='-10');['gp-xmax','gp-ymax'].forEach(id=>$(id).value='10');draw();});
-$('gp-home').addEventListener('click',()=>{if(typeof Plotly!=='undefined')Plotly.relayout('gp-plot',{'xaxis.range':currentRange.x,'yaxis.range':currentRange.y});});
-$('gp-zoom').addEventListener('click',()=>{const x=currentRange.x,y=currentRange.y,cx=(x[0]+x[1])/2,cy=(y[0]+y[1])/2;Plotly.relayout('gp-plot',{'xaxis.range':[cx-(x[1]-x[0])*.35,cx+(x[1]-x[0])*.35],'yaxis.range':[cy-(y[1]-y[0])*.35,cy+(y[1]-y[0])*.35]});});
-$('gp-out').addEventListener('click',()=>{const x=currentRange.x,y=currentRange.y,cx=(x[0]+x[1])/2,cy=(y[0]+y[1])/2;Plotly.relayout('gp-plot',{'xaxis.range':[cx-(x[1]-x[0])*.7,cx+(x[1]-x[0])*.7],'yaxis.range':[cy-(y[1]-y[0])*.7,cy+(y[1]-y[0])*.7]});});
-$('gp-save').addEventListener('click',()=>{if(typeof Plotly!=='undefined')Plotly.downloadImage('gp-plot',{format:'png',filename:'saraswat-academy-graph',width:1400,height:1400,scale:2});});
-if(typeof Plotly!=='undefined'&&typeof math!=='undefined')draw();else{status.textContent='Loading graph…';let tries=0,timer=setInterval(()=>{tries++;if(typeof Plotly!=='undefined'&&typeof math!=='undefined'){clearInterval(timer);draw();}else if(tries>30){clearInterval(timer);fail('Graph engine did not load. Please check your internet connection and refresh.');}},300);}
+$('gp-add').onclick=()=>addRow();
+$('gp-draw').onclick=draw;
+$('gp-equations').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();draw();}});
+document.querySelectorAll('.gp-example').forEach(b=>b.onclick=()=>{ $('gp-equations').innerHTML='';hidden.clear();b.dataset.set.split('|').forEach((v)=>addRow(v));draw();});
+$('gp-reset').onclick=()=>{ $('gp-equations').innerHTML='';hidden.clear();addRow('y = 2*x + 3');addRow('y = x^2');['gp-xmin','gp-ymin'].forEach(id=>$(id).value='-10');['gp-xmax','gp-ymax'].forEach(id=>$(id).value='10');draw();};
+$('gp-home').onclick=()=>Plotly.relayout('gp-plot',{'xaxis.range':currentRange.x,'yaxis.range':currentRange.y});
+$('gp-zoom').onclick=()=>{const x=currentRange.x,y=currentRange.y,cx=(x[0]+x[1])/2,cy=(y[0]+y[1])/2;Plotly.relayout('gp-plot',{'xaxis.range':[cx-(x[1]-x[0])*.35,cx+(x[1]-x[0])*.35],'yaxis.range':[cy-(y[1]-y[0])*.35,cy+(y[1]-y[0])*.35]});};
+$('gp-out').onclick=()=>{const x=currentRange.x,y=currentRange.y,cx=(x[0]+x[1])/2,cy=(y[0]+y[1])/2;Plotly.relayout('gp-plot',{'xaxis.range':[cx-(x[1]-x[0])*.7,cx+(x[1]-x[0])*.7],'yaxis.range':[cy-(y[1]-y[0])*.7,cy+(y[1]-y[0])*.7]});};
+$('gp-save').onclick=()=>Plotly.downloadImage('gp-plot',{format:'png',filename:'saraswat-academy-graphs',width:1400,height:1400,scale:2});
+refreshRemove();
+if(typeof Plotly!=='undefined'&&typeof math!=='undefined')draw();else{$('gp-status').textContent='Loading graph…';let tries=0,t=setInterval(()=>{if(typeof Plotly!=='undefined'&&typeof math!=='undefined'){clearInterval(t);draw();}else if(++tries>30){clearInterval(t);showError('Graph engine could not load. Refresh the page or check your connection.');}},300);}
 })();
 </script>
 </body></html>
