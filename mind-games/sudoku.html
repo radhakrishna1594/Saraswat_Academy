@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sudoku | Saraswat Academy Mind Games</title>
+  <meta name="description" content="Play Sudoku online at Saraswat Academy. Solve easy, medium and hard number puzzles with hints and instant answer checking.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://www.saraswatacademy.in/mind-games/sudoku.html">
+  <meta name="theme-color" content="#0a2540">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/header.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/mind-games/mind-games.css">
+  <script src="/config.js" defer></script>
+  <script src="/loader.js" defer></script>
+  <script src="/header.js" defer></script>
+  <script src="/mind-games/sudoku.js" defer></script>
+</head>
+<body>
+  <a class="mg-skip" href="#main-content">Skip to main content</a>
+  <div id="header"></div>
+  <main id="main-content" class="mg-page mg-single-game">
+    <nav class="mg-breadcrumb" aria-label="Breadcrumb"><a href="/index.html">Home</a><span aria-hidden="true">›</span><a href="/mind-games/index.html">Mind Games</a><span aria-hidden="true">›</span><span aria-current="page">Sudoku</span></nav>
+    <a class="mg-back-link" href="/mind-games/index.html">← All Mind Games</a>
+
+    <section class="mg-game-section" id="sudoku" aria-labelledby="sudoku-title">
+      <div class="mg-game-heading"><div><span class="mg-section-kicker">GAME 01 · NUMBER LOGIC</span><h1 id="sudoku-title">Sudoku</h1><p>Fill every row, column and 3 × 3 box with the numbers 1 to 9. Each number must appear exactly once in each row, column and box.</p>
+        <details class="mg-help"><summary>How to play Sudoku</summary><ol><li>Select any empty square.</li><li>Enter a number from 1 to 9 using the keypad or your keyboard.</li><li>Do not repeat a number in the same row, column or 3 × 3 box.</li><li>Use <strong>Get a hint</strong> if you get stuck, and choose <strong>Check my solution</strong> when you finish.</li></ol></details></div><div class="mg-game-badge" aria-hidden="true">９×９</div></div>
+      <div class="sudoku-shell">
+        <div class="sudoku-toolbar"><div class="sudoku-levels" role="group" aria-label="Choose Sudoku difficulty"><button type="button" class="level-btn active" data-level="easy" aria-pressed="true">Easy</button><button type="button" class="level-btn" data-level="medium" aria-pressed="false">Medium</button><button type="button" class="level-btn" data-level="hard" aria-pressed="false">Hard</button></div><div class="sudoku-toolbar-note" id="sudoku-level-note">A gentle start · Great for beginners</div></div>
+        <div class="sudoku-main"><div class="sudoku-board-wrap"><div class="sudoku-board" id="sudoku-board" role="group" aria-label="Sudoku puzzle grid"></div><div class="sudoku-number-pad" id="sudoku-number-pad" aria-label="Number keypad"><button type="button" data-number="1">1</button><button type="button" data-number="2">2</button><button type="button" data-number="3">3</button><button type="button" data-number="4">4</button><button type="button" data-number="5">5</button><button type="button" data-number="6">6</button><button type="button" data-number="7">7</button><button type="button" data-number="8">8</button><button type="button" data-number="9">9</button><button type="button" class="pad-clear" data-number="clear" aria-label="Clear selected cell">⌫</button></div></div>
+          <aside class="sudoku-side"><div class="sudoku-status-card"><span class="sudoku-mini-label">YOUR CHALLENGE</span><strong id="sudoku-status-title">Ready when you are!</strong><p id="sudoku-status-text" role="status" aria-live="polite">Choose an empty square and enter a number. Fixed numbers cannot be changed.</p><div class="sudoku-progress"><span id="sudoku-progress-bar"></span></div><div class="sudoku-progress-label"><span id="sudoku-filled">0</span><span> / 81 cells filled</span></div></div>
+            <div class="sudoku-actions"><button type="button" class="sudoku-action-primary" id="sudoku-check">Check my solution</button><button type="button" class="sudoku-action-secondary" id="sudoku-hint">Get a hint</button><button type="button" class="sudoku-action-secondary" id="sudoku-reset">Reset puzzle</button><button type="button" class="sudoku-action-text" id="sudoku-new">New puzzle ↗</button></div>
+            <div class="sudoku-tip"><span aria-hidden="true">💡</span><p><strong>Hint</strong> Look for a row, column or box with only one missing number.</p></div></aside>
+        </div>
+      </div>
+      <p class="mg-game-footnote">Choose a difficulty and enjoy solving. Your entries stay on this page while you play.</p>
+    </section>
+  </main>
+  <div id="footer"></div>
+</body>
+</html>
