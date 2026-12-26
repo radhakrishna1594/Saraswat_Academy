@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Age Calculator - Calculate Your Exact Age | Saraswat Academy</title>
+<meta name="description" content="Calculate your exact age in years, months and days. Find your age in total days, weeks and hours, and see when your next birthday will be.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.saraswatacademy.in/calculators/age-calculator.html">
+<meta name="theme-color" content="#0b2545">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/assets/styles.css">
+<script src="/config.js" defer></script>
+<script src="/loader.js" defer></script>
+<script src="/header.js" defer></script>
+<style>
+.age-page{max-width:1050px;margin:auto;padding:24px 20px 65px;color:#192a40}
+.age-crumb{font-size:13px;color:#748197;margin-bottom:20px}.age-crumb a{color:#245c95;text-decoration:none}
+.age-hero{padding:30px 34px;border-radius:20px;background:linear-gradient(120deg,#0b2545,#164b70);color:white;margin-bottom:22px}
+.age-hero small{color:#f1d59d;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+.age-hero h1{font-size:clamp(28px,4vw,40px);color:white;margin:9px 0}
+.age-hero p{color:#e2edf7;line-height:1.7;margin:0;max-width:800px}
+.age-card{background:#fff;border:1px solid #e1e8f0;border-radius:17px;padding:23px;box-shadow:0 8px 25px #17395d0d;margin-bottom:18px;min-width:0}
+.age-card h2{font-size:19px;color:#153656;margin:0 0 15px}
+.age-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.age-field label{display:block;font-size:13px;font-weight:750;color:#41536a;margin-bottom:7px}
+.age-field input{box-sizing:border-box;width:100%;min-height:45px;border:1px solid #cfd9e5;border-radius:9px;padding:10px 12px;font:inherit;color:#1c2f45;background:#fff}
+.age-field input:focus{outline:3px solid #d9eafa;border-color:#4e85b5}
+.age-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+.age-btn{border:0;border-radius:9px;padding:12px 19px;background:#174d78;color:#fff;font-weight:800;cursor:pointer}
+.age-btn.alt{background:#edf2f7;color:#29435f}
+.age-error{color:#ad3029;background:#fff1ef;border:1px solid #f0d0cc;border-radius:9px;padding:10px 12px;margin-top:12px;display:none;font-size:13px}
+.age-error.show{display:block}
+.age-results{display:none;margin-top:20px}
+.age-main-result{background:linear-gradient(140deg,#f2f7fc,#fff);border:1px solid #dbe7f2;border-radius:13px;padding:20px;margin-bottom:14px}
+.age-main-result strong{display:block;color:#63758a;text-transform:uppercase;font-size:11px;letter-spacing:1px}
+.age-big{font-size:clamp(26px,5vw,38px);font-weight:850;color:#145080;margin:8px 0}
+.age-sub{font-size:14px;color:#52647a;line-height:1.8}
+.age-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.age-stat{background:#f8fafc;border:1px solid #e5ebf2;border-radius:11px;padding:15px;min-width:0}
+.age-stat span{display:block;color:#68798e;font-size:12px;margin-bottom:6px}
+.age-stat b{display:block;color:#183e63;font-size:21px;overflow-wrap:anywhere}
+.age-info{padding:15px 18px;border-radius:11px;background:#f7f9fc;border:1px solid #e6edf4;color:#64748b;font-size:13px;line-height:1.8;margin-top:16px}
+@media(max-width:680px){.age-page{padding:17px 13px 45px}.age-hero{padding:25px 21px}.age-card{padding:17px}.age-grid{grid-template-columns:1fr}.age-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.age-actions .age-btn{flex:1}}
+</style>
+</head>
+<body>
+<div id="header"></div>
+<main class="age-page">
+<nav class="age-crumb"><a href="/index.html">Home</a> › <a href="/calculators.html">Maths Calculators</a> › Age Calculator</nav>
+<header class="age-hero"><small>Saraswat Academy · Free online tool</small><h1>Age Calculator</h1><p>Calculate your exact age from your date of birth. Find the difference in years, months and days, along with your total days lived and the date of your next birthday.</p></header>
+<section class="age-card">
+<h2>Enter your date of birth</h2>
+<div class="age-grid">
+<div class="age-field"><label for="birthDate">Date of birth</label><input type="date" id="birthDate" autocomplete="bday"></div>
+<div class="age-field"><label for="asOfDate">Calculate age on</label><input type="date" id="asOfDate"></div>
+</div>
+<div class="age-actions"><button type="button" class="age-btn" id="calculateAge">Calculate age</button><button type="button" class="age-btn alt" id="resetAge">Reset</button></div>
+<div id="ageError" class="age-error" role="alert"></div>
+<div id="ageResults" class="age-results" aria-live="polite">
+<div class="age-main-result"><strong>Your exact age</strong><div class="age-big" id="exactAge">—</div><div class="age-sub" id="ageSummary"></div></div>
+<h2>Age in other units</h2>
+<div class="age-stats">
+<div class="age-stat"><span>Total months (completed)</span><b id="totalMonths">—</b></div>
+<div class="age-stat"><span>Total weeks (completed)</span><b id="totalWeeks">—</b></div>
+<div class="age-stat"><span>Total days</span><b id="totalDays">—</b></div>
+<div class="age-stat"><span>Approx. total hours</span><b id="totalHours">—</b></div>
+<div class="age-stat"><span>Next birthday</span><b id="nextBirthday">—</b></div>
+<div class="age-stat"><span>Days until birthday</span><b id="daysToBirthday">—</b></div>
+</div>
+</div>
+<div class="age-info">The calculation uses calendar dates, so months and years account for their actual lengths and leap years. The “hours” figure is an estimate based on 24 hours per calendar day. For a 29 February birth date, the next birthday is shown as 1 March in a non-leap year.</div>
+</section>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const dateString=d=>d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate());
+const parseDate=value=>{
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+ const [y,m,d]=value.split('-').map(Number);
+ const date=new Date(Date.UTC(y,m-1,d));
+ return date.getUTCFullYear()===y&&date.getUTCMonth()===m-1&&date.getUTCDate()===d?date:null;
+};
+const dayMs=86400000;
+const dayDiff=(a,b)=>Math.round((b-a)/dayMs);
+const formatDate=d=>new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(d);
+const birthdayInYear=(birth,year)=>new Date(Date.UTC(year,birth.getUTCMonth(),birth.getUTCDate()));
+const today=new Date();
+const todayUTC=new Date(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()));
+$('asOfDate').value=dateString(todayUTC);
+$('birthDate').max=dateString(todayUTC);
+function calculate(){
+ const birth=parseDate($('birthDate').value),asOf=parseDate($('asOfDate').value),err=$('ageError'),results=$('ageResults');
+ err.classList.remove('show');results.style.display='none';
+ if(!birth){err.textContent='Please enter a valid date of birth.';err.classList.add('show');return}
+ if(!asOf){err.textContent='Please select a valid calculation date.';err.classList.add('show');return}
+ if(birth>asOf){err.textContent='Date of birth cannot be later than the calculation date.';err.classList.add('show');return}
+ let years=asOf.getUTCFullYear()-birth.getUTCFullYear();
+ let anniversary=birthdayInYear(birth,asOf.getUTCFullYear());
+ if(anniversary>asOf) years--;
+ let months=0;
+ const addBirthMonths=count=>{
+  const monthIndex=birth.getUTCMonth()+count;
+  const targetYear=birth.getUTCFullYear()+years+Math.floor(monthIndex/12);
+  const targetMonth=monthIndex%12;
+  const lastDay=new Date(Date.UTC(targetYear,targetMonth+1,0)).getUTCDate();
+  return new Date(Date.UTC(targetYear,targetMonth,Math.min(birth.getUTCDate(),lastDay)));
+ };
+ while(months<11&&addBirthMonths(months+1)<=asOf)months++;
+ const cursor=addBirthMonths(months);
+ const days=dayDiff(cursor,asOf);
+ const totalDays=dayDiff(birth,asOf);
+ let nextYear=asOf.getUTCFullYear();
+ let next=birthdayInYear(birth,nextYear);
+ if(next<=asOf){nextYear++;next=birthdayInYear(birth,nextYear)}
+ const until=dayDiff(asOf,next);
+ const totalMonths=years*12+months;
+ $('exactAge').textContent=years+' years, '+months+' months, '+days+' days';
+ $('ageSummary').textContent='On '+formatDate(asOf)+', you have completed '+years+' year'+(years===1?'':'s')+', '+months+' month'+(months===1?'':'s')+' and '+days+' day'+(days===1?'':'s')+'.';
+ $('totalMonths').textContent=totalMonths.toLocaleString('en-IN');
+ $('totalWeeks').textContent=Math.floor(totalDays/7).toLocaleString('en-IN');
+ $('totalDays').textContent=totalDays.toLocaleString('en-IN');
+ $('totalHours').textContent=(totalDays*24).toLocaleString('en-IN');
+ $('nextBirthday').textContent=formatDate(next);
+ $('daysToBirthday').textContent=until.toLocaleString('en-IN');
+ results.style.display='block';
+}
+$('calculateAge').addEventListener('click',calculate);
+$('resetAge').addEventListener('click',()=>{$('birthDate').value='';$('asOfDate').value=dateString(todayUTC);$('ageError').classList.remove('show');$('ageResults').style.display='none'});
+})();
+</script>
+</body>
+</html>
