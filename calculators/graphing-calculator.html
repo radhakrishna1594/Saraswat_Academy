@@ -131,17 +131,10 @@ function parseEquation(raw){
  return {kind:'implicit',expr:'('+left+')-('+right+')'};
 }
 function compile(expr){
- try{
-  const compiled=math.compile(expr);
-  // Catch unsupported identifiers before attempting to draw thousands of points.
-  const test=compiled.evaluate({x:1,y:1});
-  if(typeof test!=='number'||!Number.isFinite(test))throw Error('not a finite real number');
-  return compiled;
- }catch(e){
-  throw Error('I could not evaluate this expression. Check the function name and use forms such as sin(x), sqrt(x), log(x), or x^2.');
- }
+ try{return math.compile(expr);}
+ catch(e){throw Error('I could not understand this expression. Check brackets, operators and function names.');}
 }
-async function draw(){
+function draw(){
  if(typeof math==='undefined'||typeof Plotly==='undefined'){fail('The graph engine is still loading. Please wait a moment and try again.');return;}
  try{
   const r=rangeValues(),parsed=parseEquation(input.value);
@@ -157,6 +150,7 @@ async function draw(){
     x.push(valid?xv:null);y.push(valid?yv:null);
    }
    traces.push({x,y,type:'scatter',mode:'lines',name:input.value,line:{color:'#1769aa',width:3},connectgaps:false,hovertemplate:'x = %{x:.5g}<br>y = %{y:.5g}<extra></extra>'});
+   if(!x.some(v=>v!==null))throw Error('No real-valued part of this function was found in the selected X and Y ranges. Try changing the graph window.');
   }else{
    const n=180,z=[],xs=[],ys=[];
    for(let i=0;i<n;i++)xs.push(r.x[0]+(r.x[1]-r.x[0])*i/(n-1));
