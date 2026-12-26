@@ -167,7 +167,7 @@ function tokenize(source){
   const num=rest.match(/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i);
   if(num){tokens.push({type:'number',value:Number(num[0])});i+=num[0].length;continue;}
   const id=rest.match(/^[a-z_][a-z_0-9]*/i);
-  if(id){tokens.push({type:'id',value:id[0].toLowerCase()});i+=id[0].length;continue;}
+  if(id){const word=id[0].toLowerCase();tokens.push(word==='mod'?{type:'mod',value:'mod'}:{type:'id',value:word});i+=id[0].length;continue;}
   if('+-*/^()%!,'.includes(s[i])){tokens.push({type:s[i],value:s[i]});i++;continue;}
   throw Error('Unrecognised character: '+s[i]);
  }
@@ -179,7 +179,7 @@ function evaluate(source){
  function take(type){if(peek()&&peek().type===type){return t[pos++];}return null;}
  function need(type,msg){if(!take(type))throw Error(msg||'Check the expression and brackets.');}
  function expr(){let v=term();while(peek()&&(peek().type==='+'||peek().type==='-')){const op=t[pos++].type,b=term();v=op==='+'?v+b:v-b;}return v;}
- function term(){let v=unary();while(peek()&&['*','/','%'].includes(peek().type)){const op=t[pos++].type,b=unary();if((op==='/'||op==='%')&&b===0)throw Error('Cannot divide by zero.');v=op==='*'?v*b:op==='/'?v/b:v%b;}return v;}
+ function term(){let v=unary();while(peek()&&['*','/','mod'].includes(peek().type)){const op=t[pos++].type,b=unary();if((op==='/'||op==='mod')&&b===0)throw Error('Cannot divide by zero.');v=op==='*'?v*b:op==='/'?v/b:v%b;}return v;}
  function unary(){if(take('+'))return unary();if(take('-'))return -unary();return power();}
  function power(){let v=postfix();if(take('^')){const b=unary();v=Math.pow(v,b);}return v;}
  function postfix(){let v=primary();while(peek()&&(peek().type==='!'||peek().type==='%')){const op=t[pos++].type;v=op==='!'?factorial(v):v/100;}return v;}
