@@ -134,7 +134,7 @@ function compile(expr){
  try{return math.compile(expr);}
  catch(e){throw Error('I could not understand this expression. Check brackets, operators and function names.');}
 }
-function draw(){
+async function draw(){
  if(typeof math==='undefined'||typeof Plotly==='undefined'){fail('The graph engine is still loading. Please wait a moment and try again.');return;}
  try{
   const r=rangeValues(),parsed=parseEquation(input.value);
