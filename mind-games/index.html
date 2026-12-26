@@ -24,6 +24,7 @@
   <script src="/loader.js" defer></script>
   <script src="/header.js" defer></script>
   <script src="/mind-games/sudoku.js" defer></script>
+  <script src="/mind-games/magic-square.js" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebPage","name":"Mind Games for Students","url":"https://www.saraswatacademy.in/mind-games/index.html","isPartOf":{"@type":"WebSite","name":"Saraswat Academy","url":"https://www.saraswatacademy.in/"}}
   </script>
@@ -54,7 +55,7 @@
     </section>
     <section class="mg-game-section" id="sudoku" aria-labelledby="sudoku-title">
       <div class="mg-game-heading">
-        <div><span class="mg-section-kicker">GAME 01 · NUMBER LOGIC</span><h2 id="sudoku-title">Sudoku</h2><p>Fill every row, column and 3 × 3 box with the numbers 1 to 9. Each number must appear exactly once in each row, column and box.</p></div>
+        <div><span class="mg-section-kicker">GAME 01 · NUMBER LOGIC</span><h2 id="sudoku-title">Sudoku</h2><p>Fill every row, column and 3 × 3 box with the numbers 1 to 9. Each number must appear exactly once in each row, column and box.</p><details class="mg-help"><summary>How to play Sudoku</summary><ol><li>Select any empty square.</li><li>Enter a number from 1 to 9 using the keypad or your keyboard.</li><li>Do not repeat a number in the same row, column or 3 × 3 box.</li><li>Use <strong>Get a hint</strong> if you get stuck, and choose <strong>Check my solution</strong> when you finish.</li></ol></details></div>
         <div class="mg-game-badge" aria-hidden="true">９×９</div>
       </div>
       <div class="sudoku-shell">
@@ -90,12 +91,57 @@
               <button type="button" class="sudoku-action-secondary" id="sudoku-reset">Reset puzzle</button>
               <button type="button" class="sudoku-action-text" id="sudoku-new">New puzzle ↗</button>
             </div>
-            <div class="sudoku-tip"><span aria-hidden="true">💡</span><p><strong>Quick tip</strong> Look for a row, column or box where only one number is missing. Start there!</p></div>
+            <div class="sudoku-tip"><span aria-hidden="true">💡</span><p><strong>Hint</strong> Tap “Get a hint” to reveal one correct empty square. For a strategy, look for a row, column or box with only one missing number.</p></div>
           </aside>
         </div>
       </div>
       <p class="mg-game-footnote">A new puzzle is generated when you select a level or choose “New puzzle”. Your entries stay on this page while you play.</p>
     </section>
+
+    <section class="mg-game-section mg-second-game" id="magic-square" aria-labelledby="magic-title">
+      <div class="mg-game-heading">
+        <div><span class="mg-section-kicker">GAME 02 · NUMBER PATTERNS</span><h2 id="magic-title">Magic Square</h2>
+          <p>Arrange the numbers 1 to 9 so that every row, every column and both diagonals add up to 15. Can you find the hidden pattern?</p>
+          <details class="mg-help"><summary>How to play Magic Square</summary>
+            <ol><li>Fill all nine boxes using each number from 1 to 9 exactly once.</li><li>Every horizontal row must total 15.</li><li>Every vertical column must total 15.</li><li>Both diagonals must also total 15.</li><li>Use the hint if you need help, then check your answer.</li></ol>
+          </details>
+        </div>
+        <div class="mg-game-badge" aria-hidden="true">Σ 15</div>
+      </div>
+      <div class="magic-shell">
+        <div class="magic-toolbar">
+          <div class="magic-levels" role="group" aria-label="Choose Magic Square difficulty">
+            <button type="button" class="magic-level active" data-magic-level="easy" aria-pressed="true">Easy</button>
+            <button type="button" class="magic-level" data-magic-level="medium" aria-pressed="false">Medium</button>
+            <button type="button" class="magic-level" data-magic-level="hard" aria-pressed="false">Hard</button>
+          </div>
+          <span id="magic-level-note">More clues · A friendly start</span>
+        </div>
+        <div class="magic-main">
+          <div class="magic-play-area">
+            <div class="magic-target"><span>MAGIC TOTAL</span><strong>15</strong><small>Every row, column &amp; diagonal</small></div>
+            <div class="magic-grid" id="magic-grid" role="group" aria-label="Magic Square 3 by 3 grid"></div>
+            <div class="magic-progress-text" id="magic-progress" aria-live="polite">0 of 9 boxes filled</div>
+          </div>
+          <aside class="magic-side">
+            <div class="magic-status">
+              <span class="sudoku-mini-label">YOUR CHALLENGE</span>
+              <strong id="magic-status-title">Ready to find the pattern?</strong>
+              <p id="magic-status-text" role="status" aria-live="polite">Enter numbers in the empty boxes. Each number from 1 to 9 can be used only once.</p>
+            </div>
+            <div class="magic-actions">
+              <button type="button" class="sudoku-action-primary" id="magic-check">Check my square</button>
+              <button type="button" class="sudoku-action-secondary" id="magic-hint">Get a hint</button>
+              <button type="button" class="sudoku-action-secondary" id="magic-reset">Reset puzzle</button>
+              <button type="button" class="sudoku-action-text" id="magic-new">New puzzle ↗</button>
+            </div>
+            <div class="sudoku-tip"><span aria-hidden="true">💡</span><p><strong>Hint</strong> The centre of a 3 × 3 magic square using 1 to 9 is always 5. Try building around it!</p></div>
+          </aside>
+        </div>
+      </div>
+      <p class="mg-game-footnote">This classic 3 × 3 magic square uses the numbers 1–9 once each. Its magic total is always 15.</p>
+    </section>
+
     <section class="mg-coming" aria-label="More games coming soon">
       <div class="mg-coming-icon" aria-hidden="true">＋</div>
       <div><span class="mg-section-kicker">MORE CHALLENGES AHEAD</span><h2>More mind games are on the way.</h2><p>We’re building a collection of number puzzles, logic challenges and mathematical games for curious minds.</p></div>
