@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mind Games for Students | Saraswat Academy</title>
+  <meta name="description" content="Take a refreshing study break with maths-based mind games at Saraswat Academy. Play Sudoku at easy, medium and hard levels and sharpen your logical thinking.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://www.saraswatacademy.in/mind-games/index.html">
+  <meta name="theme-color" content="#0a2540">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Saraswat Academy">
+  <meta property="og:title" content="Mind Games for Students | Saraswat Academy">
+  <meta property="og:description" content="Give your brain a refreshing challenge. Play Sudoku and explore maths-based mind games.">
+  <meta property="og:url" content="https://www.saraswatacademy.in/mind-games/index.html">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/header.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/mind-games/mind-games.css">
+  <script src="/config.js" defer></script>
+  <script src="/loader.js" defer></script>
+  <script src="/header.js" defer></script>
+  <script src="/mind-games/sudoku.js" defer></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebPage","name":"Mind Games for Students","url":"https://www.saraswatacademy.in/mind-games/index.html","isPartOf":{"@type":"WebSite","name":"Saraswat Academy","url":"https://www.saraswatacademy.in/"}}
+  </script>
+</head>
+<body>
+  <a class="mg-skip" href="#main-content">Skip to main content</a>
+  <div id="header"></div>
+  <main id="main-content" class="mg-page">
+    <nav class="mg-breadcrumb" aria-label="Breadcrumb">
+      <a href="/index.html">Home</a><span aria-hidden="true">›</span><span aria-current="page">Mind Games</span>
+    </nav>
+    <section class="mg-hero">
+      <div class="mg-hero-copy">
+        <span class="mg-eyebrow"><span></span> A LITTLE PLAY. A LOT OF THINKING.</span>
+        <h1>Give your <em>brain</em><br> a fun challenge.</h1>
+        <p>Step away from your books for a little while. Enjoy puzzles that make you think, test your logic and bring mathematics to life.</p>
+        <a class="mg-hero-link" href="#sudoku">Play Sudoku <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="mg-hero-art" aria-hidden="true">
+        <div class="mg-orbit mg-orbit-one"></div><div class="mg-orbit mg-orbit-two"></div>
+        <div class="mg-art-card"><span>9</span><span>×</span><span>4</span><b>?</b></div>
+        <div class="mg-art-note note-one">π</div><div class="mg-art-note note-two">√</div><div class="mg-art-note note-three">∑</div>
+      </div>
+    </section>
+    <section class="mg-intro" aria-labelledby="mg-intro-title">
+      <div><span class="mg-section-kicker">SMART BREAKS</span><h2 id="mg-intro-title">Refresh your mind, one puzzle at a time.</h2></div>
+      <p>These games are made for students. Choose a challenge, take your time and enjoy solving it. No marks, no pressure—just curious thinking.</p>
+    </section>
+    <section class="mg-game-section" id="sudoku" aria-labelledby="sudoku-title">
+      <div class="mg-game-heading">
+        <div><span class="mg-section-kicker">GAME 01 · NUMBER LOGIC</span><h2 id="sudoku-title">Sudoku</h2><p>Fill every row, column and 3 × 3 box with the numbers 1 to 9. Each number must appear exactly once in each row, column and box.</p></div>
+        <div class="mg-game-badge" aria-hidden="true">９×９</div>
+      </div>
+      <div class="sudoku-shell">
+        <div class="sudoku-toolbar">
+          <div class="sudoku-levels" role="group" aria-label="Choose Sudoku difficulty">
+            <button type="button" class="level-btn active" data-level="easy" aria-pressed="true">Easy</button>
+            <button type="button" class="level-btn" data-level="medium" aria-pressed="false">Medium</button>
+            <button type="button" class="level-btn" data-level="hard" aria-pressed="false">Hard</button>
+          </div>
+          <div class="sudoku-toolbar-note" id="sudoku-level-note">A gentle start · Great for beginners</div>
+        </div>
+        <div class="sudoku-main">
+          <div class="sudoku-board-wrap">
+            <div class="sudoku-board" id="sudoku-board" role="group" aria-label="Sudoku puzzle grid"></div>
+            <div class="sudoku-number-pad" id="sudoku-number-pad" aria-label="Number keypad">
+              <button type="button" data-number="1">1</button><button type="button" data-number="2">2</button><button type="button" data-number="3">3</button>
+              <button type="button" data-number="4">4</button><button type="button" data-number="5">5</button><button type="button" data-number="6">6</button>
+              <button type="button" data-number="7">7</button><button type="button" data-number="8">8</button><button type="button" data-number="9">9</button>
+              <button type="button" class="pad-clear" data-number="clear" aria-label="Clear selected cell">⌫</button>
+            </div>
+          </div>
+          <aside class="sudoku-side">
+            <div class="sudoku-status-card">
+              <span class="sudoku-mini-label">YOUR CHALLENGE</span>
+              <strong id="sudoku-status-title">Ready when you are!</strong>
+              <p id="sudoku-status-text" role="status" aria-live="polite">Choose an empty square and enter a number. Fixed numbers cannot be changed.</p>
+              <div class="sudoku-progress"><span id="sudoku-progress-bar"></span></div>
+              <div class="sudoku-progress-label"><span id="sudoku-filled">0</span><span> / 81 cells filled</span></div>
+            </div>
+            <div class="sudoku-actions">
+              <button type="button" class="sudoku-action-primary" id="sudoku-check">Check my solution</button>
+              <button type="button" class="sudoku-action-secondary" id="sudoku-hint">Get a hint</button>
+              <button type="button" class="sudoku-action-secondary" id="sudoku-reset">Reset puzzle</button>
+              <button type="button" class="sudoku-action-text" id="sudoku-new">New puzzle ↗</button>
+            </div>
+            <div class="sudoku-tip"><span aria-hidden="true">💡</span><p><strong>Quick tip</strong> Look for a row, column or box where only one number is missing. Start there!</p></div>
+          </aside>
+        </div>
+      </div>
+      <p class="mg-game-footnote">A new puzzle is generated when you select a level or choose “New puzzle”. Your entries stay on this page while you play.</p>
+    </section>
+    <section class="mg-coming" aria-label="More games coming soon">
+      <div class="mg-coming-icon" aria-hidden="true">＋</div>
+      <div><span class="mg-section-kicker">MORE CHALLENGES AHEAD</span><h2>More mind games are on the way.</h2><p>We’re building a collection of number puzzles, logic challenges and mathematical games for curious minds.</p></div>
+    </section>
+  </main>
+  <div id="footer"></div>
+</body>
+</html>
